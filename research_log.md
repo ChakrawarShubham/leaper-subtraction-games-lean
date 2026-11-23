@@ -193,3 +193,14 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   neighbourhoods occur in the interior of the band (12 games), and the identity holds on all 20.
 - What a general proof would need: either a closed form for the band, or a proof that only those 20 neighbourhoods occur.
   Neither is in hand.
+
+## 2026-11-23 ≈19:40–20:15 UTC — second general-proof attempt (Fable 5.2): structure found, proof not completed
+- Parity-bit decomposition as in the king game: tested 7 candidate features, none predicts either bit. Dropped.
+- Key observation: G(x,y) depends only on the lattice sets {(I,J): aI+bJ <= x}, {.. <= y}. Formalized as
+  ThreeMove.class_transfer (compiled first try).
+- experiments/three_types.py: for 3a<b<4a the certificate window has exactly 5 distinct cell tables over 166 coprime pairs,
+  separated at b/a = 13/4, 10/3, 7/2, 11/3. Breakpoints fit common forms i*alpha + j*beta within a range.
+- Rigorous route via class_transfer + Farey cells: needs sign agreement for coefficient differences up to ~36, i.e. ~400 cells
+  with representatives of size a~70, b~250 (10M-cell windows each): infeasible. Also a strict/weak inequality subtlety at the
+  band edge (needs the closed band and the diagonal from x >= 0).
+- Feasible route: symbolic certificates for the five tables. Needs a symbolic checker (new Lean framework). Not built.

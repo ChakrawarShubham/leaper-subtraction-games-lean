@@ -90,3 +90,16 @@ sub-band of width `c` (`experiments/three_tiles.py`). This refines T2c. Conseque
 In the interior of the band below the diagonal, the six values at `Q−2u, Q−u−v, Q−2v, Q−2u−v, Q−u−2v, Q−2u−2v` take only 20 of
 the 4096 possible combinations. The local shift rule is consistent with the mex rule on all 20, and inconsistent on 375 of the
 4096 that do not occur. A proof that only these 20 occur would give T2a–T2c for all `a, b` in the linear regimes.
+
+### Five board shapes for `3a < b < 4a` (2026-11-23, tested; `experiments/three_types.py`, `data/three_types_m2.txt`)
+**Proved (Lean, `ThreeMove.class_transfer`):** `G(x,y)` depends on `x` and `y` only through the sets
+`{(I,J) : aI+bJ ≤ x}` and `{(I,J) : aI+bJ ≤ y}`; two games agree at positions that see the same sets.
+**Observed:** on the whole window used by the certificates, the table of values (cells between consecutive breakpoints)
+takes exactly **5** forms over all 166 coprime pairs with `5 ≤ a ≤ 23`, `3a < b < 4a`, one for each range of `b/a`:
+`(3, 13/4)`, `(13/4, 10/3)`, `(10/3, 7/2)`, `(7/2, 11/3)`, `(11/3, 4)` (about 137 × 137 cells each). Within a range every
+breakpoint is a fixed combination `iα + jβ` of `α = b−3a`, `β = 4a−b`.
+**Conjecture T4:** this holds for all `a, b` in the regime, so the regime is described by five fixed symbolic tables.
+**Proof route (not carried out):** a symbolic version of the certificate (cells with breakpoints `iα+jβ`, checked for all
+`α, β` in the cone of each range) together with `reduce` would prove T2a and T2b for every `3a < b < 4a`. A cruder rigorous
+route through `class_transfer` and Farey intervals is sound but needs several hundred large certificates, which is infeasible
+with the present checker.

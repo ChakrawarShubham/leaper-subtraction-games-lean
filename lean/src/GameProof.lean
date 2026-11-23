@@ -9,3 +9,4 @@ import GameProof.ThreeCert
 import GameProof.ThreeInst_1_3
 import GameProof.ThreeInst_1_4
 import GameProof.ThreeInst_1_5
+import GameProof.ThreeClasses

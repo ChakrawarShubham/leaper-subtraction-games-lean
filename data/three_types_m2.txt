@@ -1,0 +1,6 @@
+166 coprime pairs, 5 <= a <= 23; 5 distinct cell tables
+  table 28c5643bdf (138 x 137 cells):  42 pairs, b/a from 3.0435 to 3.2381   e.g. [(23, 70), (22, 67), (21, 64)]
+  table e95ea74111 (138 x 137 cells):  13 pairs, b/a from 3.2609 to 3.3182   e.g. [(23, 75), (19, 62), (15, 49)]
+  table 5a2880c9f5 (137 x 137 cells):  28 pairs, b/a from 3.3478 to 3.4783   e.g. [(23, 77), (20, 67), (17, 57)]
+  table 3293855d5e (135 x 135 cells):  28 pairs, b/a from 3.5217 to 3.6522   e.g. [(23, 81), (21, 74), (19, 67)]
+  table 08b45d922b (134 x 134 cells):  55 pairs, b/a from 3.6818 to 3.9565   e.g. [(22, 81), (19, 70), (16, 59)]

@@ -30,3 +30,5 @@ import GameProof
 #print axioms ThreeMove.three_1_3
 #print axioms ThreeMove.three_1_4
 #print axioms ThreeMove.three_1_5
+#check @ThreeMove.class_transfer
+#print axioms ThreeMove.class_transfer
