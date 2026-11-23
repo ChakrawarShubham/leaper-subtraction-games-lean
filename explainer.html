@@ -191,7 +191,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
 
   <h2>7. What we found</h2>
   <p>Two labels are used from here on, and they mean different things:</p>
-  <p class="key"><span><span class="tagp pv">Proved</span> A computer checked every step of the reasoning. It is certain.</span><span><span class="tagp ts">Tested</span> It was right every time we tried it, but nobody has proved it. It could still turn out wrong.</span></p>
+  <p class="key"><span><span class="tagp pv">Proved</span> A computer checked every step of the reasoning. It is certain.</span><span><span class="tagp ts">Tested</span> It was right every time we tried it, but nobody has proved it. It could still turn out wrong. Part 10 explains why such findings are still worth a lot.</span></p>
   <div class="tiers">
     <div class="tier ext">
       <span class="lab">We finished what was started</span>
@@ -235,7 +235,16 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <p><span class="tagp pv">Proved</span> We proved the reason this can happen: a board only depends on how the two sizes compare with each other, not on how big they are.</p>
   <p><span class="tagp ts">Tested</span> That there are exactly five layouts is not proved. We found five in 166 games, and they predicted 33 more games perfectly.</p>
 
-  <h2>10. Does this matter?</h2>
+  <h2>10. Why the "Tested" findings matter too</h2>
+  <p>A tested finding is not certain, so why put it on the page? Three reasons.</p>
+  <ul>
+    <li><strong>It tells you the answer before the proof exists.</strong> With the five layouts, anyone can work out the board of a game they have never seen, with ratio between 3 and 4. So far that has been right every single time. For most uses, knowing the answer is what counts.</li>
+    <li><strong>It made predictions that could have failed, and did not.</strong> We built the five layouts from 108 games. Then we used them on 33 bigger games we had not looked at. If the idea were wrong, some of those 33 boards would almost surely have come out different. None did. A lucky guess does not survive a test like that.</li>
+    <li><strong>It tells the next person exactly what to prove.</strong> In mathematics, a precise statement that passes every test is called a <strong>conjecture</strong>. Finding the right conjecture is often the hardest step. Before, the hard three-jump game was "complicated pictures". Now it is a short list of exact statements waiting for a proof.</li>
+  </ul>
+  <p><strong>Why we still keep the two labels apart.</strong> Passing tests is strong evidence, not certainty. Patterns in mathematics have held for millions of cases and then failed. We saw a small version of that ourselves: an early formula for the two-jump game worked on every game where the big size is at most double the small size, and failed on all 1,260 games we tried beyond that. Only a proof rules out that kind of surprise. That is why "Tested" never gets called "Proved" on this page.</p>
+
+  <h2>11. Does this matter?</h2>
   <p>Honestly: it matters a little, to a small group of people, and it is interesting for one bigger reason.</p>
   <ul>
     <li><strong>It is not useful in daily life.</strong> This game does not model anything in physics, engineering or money. It is a puzzle in pure mathematics.</li>
@@ -245,14 +254,14 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   </ul>
   <p>It is not a famous unsolved problem, and nobody will win a prize for it. It is a real piece of new mathematics, small and carefully checked.</p>
 
-  <h2>11. What is still unknown</h2>
+  <h2>12. What is still unknown</h2>
   <ul>
     <li><strong>One proof for all hard three-jump games at once.</strong> We solve them one by one with a computer. One proof that covers every game in a range does not exist yet.</li>
     <li><strong>Hard three-jump games with ratio between 2 and 3, 4 and 5, or 6 and 7.</strong> These follow a different pattern. None of them is solved. Sizes 2 and 5 is one of them; you can see its board above.</li>
     <li><strong>Whether experts agree this is new.</strong> We read the research papers closest to this and did not find these results. No expert has checked our work yet.</li>
   </ul>
 
-  <h2>12. How we did it</h2>
+  <h2>13. How we did it</h2>
   <ol>
     <li><strong>Computed.</strong> A program filled in boards with hundreds of millions of squares, using only the rules of the game.</li>
     <li><strong>Guessed.</strong> We looked for patterns and wrote them down as exact rules. Several guesses were wrong.</li>
