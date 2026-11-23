@@ -171,3 +171,11 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   parametric proof needs a closed form for it (not found). But (A) translation and (B) band period propagate by induction from a
   finite window: (A) at P with 0<=d<c follows from (A) at P-(q,q) plus (B); (B) follows by option matching from (A),(B).
   Plan: prove this reduction parametrically in Lean, then certify instances by finite computation.
+
+## 2026-11-23 ≈17:10–17:35 UTC — reduction theorem and certified instances (Fable 5.2)
+- ThreeReduce.lean: `reduce` compiled after one fix (explicit G in G_congr rewrites). Strong induction on the size of the larger
+  point; (A) near the diagonal is transferred from one diagonal period earlier using (B); (B) near the top of the band uses (A) twice.
+- ThreeCert.lean: `sat`, `window`, `certified` compiled first try. Table packed base 4 into one Nat; checks via `decide +kernel`.
+- (1,3): certificate accepted in 3.6 s; corrupted table rejected. Axioms [propext, Quot.sound].
+- Batch of 60 games (a<=5, m=2,3,4), detached. First launch failed for 56 (Python int->str digit limit); fixed by emitting hex.
+  46 passed within ~10 min, 0 failed, 14 large ones still running at the time of writing (60-80 GB RSS each).

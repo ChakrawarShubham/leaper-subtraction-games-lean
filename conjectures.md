@@ -60,7 +60,7 @@ before formalizing.)
 
 Setting: `(2m−1)a ≤ b ≤ 2ma`, `m ≥ 2`, `c = b−a`, `w₁ = 2m·u+v = (2ma+b, 2mb+a)`, `q = (2m+1)(a+b)`, `W = (2m−1)c`.
 Tested exhaustively on 1500×1500 tables for all 105 pairs with `m ∈ {2,3,4}`, `a ≤ 7` (`experiments/three_linear_structure.py`,
-output in `data/three_linear_structure.txt`). **All conjectural; nothing here is proved.**
+output in `data/three_linear_structure.txt`). **Status (evening update):** T2a and T2b are now Lean-proved for individual games (see `results.md`, certified instances) and reduced, for every `a ≤ b`, to a finite check (`ThreeMove.reduce`); they remain conjectures for general `a, b`. T2c and the local shift rule are tested only.
 
 | ID | Statement | Evidence |
 |----|-----------|----------|

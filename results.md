@@ -121,3 +121,43 @@ for `u = (1,2,0)`, `v = (2,0,1)` on the 6×6×6 box: no mismatches. All three th
 `[propext, Classical.choice, Quot.sound]`; `bash scripts/verify_lean.sh` passes (2026-11-23). A sample row also matches an
 independent Python brute force. Known ingredients (DET Lemma 3.2, LSY Lemma 2) already hold in any dimension, so this is a
 routine extension.
+
+---
+
+# Addendum (2026-11-23, evening): three-move game beyond `b ≤ 2a`
+
+**New Lean theorems** (`lean/src/ThreeReduce.lean`, `ThreeCert.lean`, `ThreeInst_a_b.lean`). Game
+`{(a,b),(b,a),(a+b,a+b)}`, any `1 ≤ a ≤ b`; `G` any Sprague–Grundy function; `w = (p,r)` any vector with `p ≥ a+b`,
+`r−p ≥ 2(b−a)`; `q = p+r`.
+
+* (A) `G(x+p, y+r) = G(x,y)` for all `y ≥ x`  (translation on and above the diagonal);
+* (B) `G(x+q, y+q) = G(x,y)` for `p ≤ x ≤ y < x+(r−p)`  (diagonal period in the band).
+
+```lean
+theorem reduce (ha : 0 < a) (hab : a ≤ b) (p r : ℕ) (hp : a + b ≤ p) (hr : p + 2 * (b - a) ≤ r) (hG : IsSG a b G)
+    (H1 : ∀ x y, x < a + b → x ≤ y → G (x + p) (y + r) = G x y)
+    (H2 : ∀ x y, a + b ≤ x → x < 2 * p + r + (a + b) → x ≤ y → y < x + (b - a) → G (x + p) (y + r) = G x y)
+    (H3 : ∀ x y, p ≤ x → x < 2 * p + b → x ≤ y → y < x + (r - p) → G (x + (p + r)) (y + (p + r)) = G x y) :
+    (∀ x y, x ≤ y → G (x + p) (y + r) = G x y) ∧
+    (∀ x y, p ≤ x → x ≤ y → y < x + (r - p) → G (x + (p + r)) (y + (p + r)) = G x y)
+```
+`reduce` is parametric in `a, b, p, r`: (A) and (B) hold everywhere as soon as they hold on the wall strip `x < a+b` and on
+two finite sets. `sat` (once `y ≥ b⌊x/a⌋` the second coordinate no longer matters) makes the wall strip finite too, and
+`certified` turns all hypotheses into decidable checks on a literal table, which Lean's kernel evaluates (`decide +kernel`;
+no `native_decide`).
+
+**Certified instances.** With `(p,r) = (2ma+b, 2mb+a)` in the linear regime `(2m−1)a ≤ b ≤ 2ma`, `m ≥ 2`, the theorem
+`three_a_b : IsSG a b G → (A) ∧ (B)` is proved for these 46 games (of 60 attempted: all pairs with `a ≤ 5`, `m ∈ {2,3,4}`):
+(1,3) (1,4) (1,5) (1,6) (1,7) (1,8) (2,6) (2,7) (2,8) (2,10) (2,11) (2,12) (2,14) (2,15) (2,16) (3,9) (3,10) (3,11) (3,12) (3,15) (3,16) (3,17) (3,18) (3,21) (3,22) (3,23) (4,12) (4,13) (4,14) (4,15) (4,16) (4,20) (4,21) (4,22) (4,23) (4,24) (5,15) (5,16) (5,17) (5,18) (5,19) (5,20) (5,25) (5,26) (5,27) (5,28) 
+The other attempts had not finished when this was written (the larger tables need more than 10 minutes and 60–80 GB of memory
+each; see `logs/inst_a_b.log`); none has failed. `(1,5)` is one of the two games pictured as unsolved in LSY Fig. 16.
+Example: `three_1_3 : IsSG 1 3 G → (∀ x y, x ≤ y → G (x+7) (y+13) = G x y) ∧ (∀ x y, 7 ≤ x → x ≤ y → y < x+6 → G (x+20) (y+20) = G x y)`.
+Axioms: `reduce`, `certified`, `three_1_3`, `three_1_4`, `three_1_5` depend only on `[propext, Quot.sound]`.
+Negative test: flipping one table entry makes the certificate fail.
+
+**What this gives for each certified game:** together with the symmetry `G(x,y)=G(y,x)`, every value is determined by the
+values on the strip `min(x,y) < p` and on one period of the band; the strip values are eventually constant in the larger
+coordinate (`sat`). So the game is completely solved by a finite table, with proof.
+
+**Not proved:** (A) and (B) for all `a, b` in the linear regimes (conjectures T2a, T2b: tested on 105 pairs, certified on the
+games above); any closed formula for the band; anything in the quadratic regimes.

@@ -22,6 +22,7 @@ P="$WORK/lean/GameProof"
 mkdir -p "$P/GameProof"
 cp "$HERE"/lean/src/{lean-toolchain,lakefile.toml,lake-manifest.json} "$P/"
 cp "$HERE"/lean/src/Leaper*.lean "$HERE"/lean/src/TwoMove.lean "$HERE"/lean/src/Three*.lean "$HERE"/lean/src/VecTwoMove.lean "$P/GameProof/"
+# (ThreeInst_*.lean certificates other than 1_3, 1_4, 1_5 are not part of the default build: see scripts/verify_three_instances.sh)
 cp "$HERE"/lean/src/GameProof.lean "$P/GameProof.lean"
 ln -sfn "$P" "$HERE/lean/GameProof"
 (cd "$P" && lake exe cache get && lake build)

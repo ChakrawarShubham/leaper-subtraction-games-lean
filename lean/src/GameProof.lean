@@ -4,3 +4,8 @@ import GameProof.LeaperGeneral
 import GameProof.TwoMove
 import GameProof.ThreeMove
 import GameProof.VecTwoMove
+import GameProof.ThreeReduce
+import GameProof.ThreeCert
+import GameProof.ThreeInst_1_3
+import GameProof.ThreeInst_1_4
+import GameProof.ThreeInst_1_5
