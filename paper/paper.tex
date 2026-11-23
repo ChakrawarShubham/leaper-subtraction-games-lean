@@ -41,7 +41,7 @@ for the three-move game with $a\le b\le 2a$. For the three-move game with $b>2a$
 appears to be in the literature, we prove a reduction theorem valid for all $a\le b$: two periodicity statements hold
 everywhere as soon as they hold on an explicit finite window. We use it to solve $72$ games with $b>2a$ ($45$ up to scaling),
 including the two games that Larsson, Saha and Yokoo show in pictures without analysis.
-For the whole range $3a\le b\le 4a$ we prove the two statements for all $a,b$ at once, by a symbolic certificate
+For each $m\le 10$ we prove the two statements for all $a,b$ with $(2m-1)a\le b\le 2ma$ at once, by symbolic certificates
 checked with an SMT solver.
 All other theorems are formally verified in Lean~4 with Mathlib. We also report computational evidence for a general statement: one formula for the translation vector, valid for every
 $b>2a$, together with a local rule below the diagonal and a classification of the games with $3a<b<4a$ into five
@@ -114,15 +114,16 @@ A variant allows the translation to fail in a strip of fixed width above the dia
 $(2m-1)a\le b\le 2ma$, statements (A) and (B) hold with translation vector $(2ma+b,2mb+a)$ and diagonal period
 $(2m+1)(a+b)$. Each of these $60$ games ($33$ up to scaling) is thereby determined by a finite table. This includes $T(1,5)$,
 one of the two games pictured in~\cite{LSY}.
-\item \textbf{All games with $3a\le b\le 4a$ (Theorem~\ref{t:m2}).} Statements (A) and (B) hold for every such pair. This is
-the one result not formalized in Lean: its finite hypotheses are verified for all parameters by an SMT solver.
+\item \textbf{All games with $(2m-1)a\le b\le 2ma$, $2\le m\le 10$ (Theorem~\ref{t:m2}).} Statements (A) and (B) hold for
+every such pair. This is the one result not formalized in Lean: its finite hypotheses are verified for all parameters by
+an SMT solver.
 \item \textbf{Solved games in the remaining ranges (Theorem~\ref{t:quad}).} For $12$ coprime pairs with
 $2ma<b<(2m+1)a$, including $T(2,5)$, the other game pictured in~\cite{LSY}, the analogous statements hold with the
 translation vector $2(b-ma)\,u+a\,v$, at distance at least $D$ above the diagonal for an explicit small $D$.
 \end{enumerate}
 
 Section~\ref{s:conj} states what we could \emph{not} prove: the statements of items (5) and (7) for all $a,b$ in the
-respective ranges other than $3a\le b\le 4a$, a local rule describing how values change under the translation below the diagonal, and a
+respective ranges not covered by item (6), a local rule describing how values change under the translation below the diagonal, and a
 classification of the games with $3a<b<4a$ into five shapes.
 
 \subsection{On novelty}\label{ss:novelty}
@@ -472,21 +473,22 @@ we computed, whereas for $m=1$ it extends to $x\le y+2c$. Second, as a consequen
 image no longer overlap, so the diagonal period in the band does not follow from (A) and has to be established separately
 as (B).
 
-\subsection{All games with \texorpdfstring{$3a\le b\le 4a$}{3a <= b <= 4a}}
-For $m=2$ the certificate can be made symbolic. Write $\alpha=b-3a$ and $\beta=4a-b$, so that $a=\alpha+\beta$ and
-$b=4\alpha+3\beta$.
+\subsection{All games in the linear ranges with \texorpdfstring{$m\le 10$}{m <= 10}}
+For fixed $m$ the certificate can be made symbolic. Write $\alpha=b-(2m-1)a$ and $\beta=2ma-b$, so that $a=\alpha+\beta$ and
+$b=2m\alpha+(2m-1)\beta$.
 
 \begin{theorem}\label{t:m2}
-For all $a\ge 1$ and $3a\le b\le 4a$, statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold in $T(a,b)$,
-with $(p,r)=(4a+b,4b+a)$.
+Let $2\le m\le 10$. For all $a\ge 1$ and $(2m-1)a\le b\le 2ma$, statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst}
+hold in $T(a,b)$, with $(p,r)=(2ma+b,2mb+a)$.
 \end{theorem}
 
 \begin{proof}[Proof (computer-assisted; not formalized in Lean)]
-The ratio $b/a\in[3,4]$ lies in one of the five closed intervals with end points $3$, $13/4$, $10/3$, $7/2$, $11/3$, $4$.
-For each interval we give a \emph{symbolic table}: on each axis a list of at most $138$ breakpoints of the form
-$i\alpha+j\beta$ with fixed integers $i,j\ge 0$, and one value in $\{0,1,2,3\}$ for each cell between consecutive
-breakpoints. For every $\alpha,\beta$ in the interval this defines a function $D$ on the window
-$[0,3p+r+a+b)\times[0,2p+2r+2b)$. We verify that, for all integers $\alpha,\beta\ge 0$ in the interval, $D$ satisfies the
+Fix $m$. The interval $[2m-1,2m]$ of ratios $b/a$ is cut at $13/4$, $10/3$, $7/2$, $11/3$ for $m=2$, and at
+$2m-1+\tfrac13$, $2m-1+\tfrac12$, $2m-1+\tfrac23$ for $3\le m\le 10$; the end point $b=2ma$ is treated as a piece of its own.
+For each piece we give a \emph{symbolic table}: on each axis a list of breakpoints of the form $i\alpha+j\beta$ with fixed
+integers $i,j\ge 0$, and one value in $\{0,1,2,3\}$ for each cell between consecutive breakpoints. For every
+$\alpha,\beta$ in the piece this defines a function $D$ on the window $[0,3p+r+a+b)\times[0,Y)$, where $Y=2p+2r+2b$ for
+$m\le 3$ and $Y=6mb+a+1$ for $m\ge 4$. We verify that, for all integers $\alpha,\beta\ge 0$ in the piece, $D$ satisfies the
 mex rule at every point of the window and the equalities (H1)--(H3); then $D=\G$ on the window and
 Theorem~\ref{t:reduce} applies (in Lean, these are exactly the hypotheses of \lean{certifiedD}).
 
@@ -494,15 +496,19 @@ The verification is a finite computation in linear integer arithmetic. The break
 $p$, $r$, $p+r$) are linear forms in $\alpha,\beta$. For each cell and each shift, the cells that the shifted point can
 reach, for some admissible $\alpha,\beta$, are found by feasibility queries to the SMT solver Z3; for every combination of
 reachable cells one checks the required property on the table values, and a combination that violates it must be
-infeasible. In fact no combination violates it, in any of the five intervals. The breakpoint lists are also checked to be
-ordered and to start at $0$ for all admissible parameters. The whole check takes a few seconds; changing one table
-entry makes it fail. Independently, the tables were instantiated for $43$ games, including the end points of the
-intervals, and agree with directly computed values on the whole window.
+infeasible. For $m=2$ no combination violates it; for larger $m$ some do, and all of them are infeasible. The breakpoint
+lists are also checked to be ordered and to start at $0$, and the pieces to cover $[2m-1,2m]$. The tables have about
+$135\times135$ cells per piece for $m=2$ and $1530\times1545$ for $m=10$; the check takes $3$ seconds for $m=2$ and under
+three minutes for $m=10$ on a large machine. Changing one table entry makes it fail. Independently, the tables for $m\le 6$
+were instantiated for $170$ games, including the end points of the pieces, and agree with directly computed values on the
+whole window.
 \end{proof}
 
-The symbolic tables were obtained by fitting the breakpoints of computed games (Section~\ref{s:conj}). The proof relies on
-the correctness of Z3 and of a script of under $200$ lines; it is not checked by the Lean kernel. Since the five tables are distinct,
-Theorem~\ref{t:m2} also shows that the window table of $T(a,b)$, $3a<b<4a$, takes exactly five combinatorial forms.
+The symbolic tables were obtained by fitting the breakpoints of computed games with $7\le a\le 19$. The proof relies on
+the correctness of Z3 and of a script of under $200$ lines; it is not checked by the Lean kernel. The tables of different
+pieces are distinct, so for instance the window table of $T(a,b)$ with $3a<b<4a$ takes exactly five combinatorial forms.
+The number of cells grows with $m$, so this method treats one value of $m$ at a time; the cut points, however, follow the
+same pattern for every $m\ge 3$, which suggests that a description uniform in $m$ exists.
 
 \subsection{The ranges \texorpdfstring{$2ma<b<(2m+1)a$}{2ma < b < (2m+1)a}}
 In these ranges no vector satisfies (A) on the whole half-plane $y\ge x$ in the games we searched, but a translation
@@ -557,12 +563,13 @@ $y\ge x+2$, and have period $56$ along the diagonal for $x\ge 22$, $0\le y-x<14$
 Nothing in this section is proved. All computations use the mex recursion directly; the programs are in the repository.
 
 \begin{conjecture}\label{cj:AB}
-Statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold for all $m\ge 3$ and all $a\ge 1$, $(2m-1)a\le b\le 2ma$.
+Statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold for all $m\ge 11$ and all $a\ge 1$, $(2m-1)a\le b\le 2ma$.
 \end{conjecture}
 
-Tested on $1500\times1500$ tables for the $105$ pairs with $m\in\{2,3,4\}$ and $a\le 7$, without exception. By
+Before Theorem~\ref{t:m2} was available we tested the statements on $1500\times1500$ tables for the $105$ pairs with
+$m\in\{2,3,4\}$ and $a\le 7$, without exception; for $m\ge 11$ the evidence is the pattern of Theorem~\ref{t:m2}. By
 Theorem~\ref{t:reduce} the conjecture is a finite statement for each pair, but the window grows with $a$ and $b$.
-For $m=2$ it is Theorem~\ref{t:m2}; the same method should apply to each fixed $m$, but not to all $m$ at once.
+The method of Theorem~\ref{t:m2} should apply to each fixed $m$, but not to all $m$ at once.
 
 \begin{conjecture}[local rule below the diagonal]\label{cj:swap}
 In the setting of Conjecture~\ref{cj:AB}, let $w=(2ma+b,2mb+a)$ and $W=(2m-1)(b-a)$, and let $Q=(x,y)$ with $-W\le y-x<0$,
@@ -578,7 +585,7 @@ $-c\le y-x<0$) was tested on all $105$ pairs. We also observed, on $12$ games, t
 values at $Q-2u$, $Q-u-v$, $Q-2v$, $Q-2u-v$, $Q-u-2v$, $Q-2u-2v$ take only $20$ of the $4^6$ possible combinations. A proof
 that only these occur would imply Conjectures~\ref{cj:AB} and~\ref{cj:swap}; we do not have one.
 
-\emph{Five shapes.} The symbolic tables of Theorem~\ref{t:m2} were found as follows. For the $166$ coprime pairs with
+\emph{Five shapes.} The symbolic tables of Theorem~\ref{t:m2} were first found for $m=2$, as follows. For the $166$ coprime pairs with
 $5\le a\le 23$ and $3a<b<4a$, the window table with equal consecutive rows and columns merged took exactly five forms, one
 for each interval of $b/a$ cut out by $13/4$, $10/3$, $7/2$ and $11/3$, and within an interval every breakpoint was a fixed
 integer combination of $\alpha=b-3a$ and $\beta=4a-b$. Tables fitted on games with $7\le a\le 19$ reproduced the $33$ games

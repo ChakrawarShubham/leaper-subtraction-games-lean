@@ -2,3 +2,16 @@
 cut points: 13, 40/3, 27/2, 41/3, 14 | all ranges fitted
 RESULT m=7: ALL HYPOTHESES VERIFIED for every a >= 1, 13a <= b <= 14a (5 ranges, 2901982 cells)
 m=7 wall 46.93s
+  end point b = 16a: games 6  cells 370 x 770  x-forms ok  y-forms ok
+cut points: 15, 46/3, 31/2, 47/3, 16 | all ranges fitted
+RESULT m=8: ALL HYPOTHESES VERIFIED for every a >= 1, 15a <= b <= 16a (5 ranges, 4600750 cells)
+m=8 wall 71.97s
+  end point b = 18a: games 6  cells 452 x 974  x-forms ok  y-forms ok
+cut points: 17, 52/3, 35/2, 53/3, 18 | all ranges fitted
+RESULT m=9: ALL HYPOTHESES VERIFIED for every a >= 1, 17a <= b <= 18a (5 ranges, 6950190 cells)
+m=9 wall 104.48s
+  end point b = 20a: games 6  cells 542 x 1202  x-forms ok  y-forms ok
+cut points: 19, 58/3, 39/2, 59/3, 20 | all ranges fitted
+RESULT m=10: ALL HYPOTHESES VERIFIED for every a >= 1, 19a <= b <= 20a (5 ranges, 10097614 cells)
+m=10 wall 143.28s
+DONE

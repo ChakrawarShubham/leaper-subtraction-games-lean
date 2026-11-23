@@ -32,7 +32,7 @@ papers) found nothing. But given DET's lemma the proof is short. Assessment: **p
 | 5 | Three-move game: reduction of the shift and band statements to a finite window | all `a ≤ b` | `ThreeMove.reduce`, `sat`, `certifiedD` | `lean/src/ThreeReduce.lean`, `ThreeCert.lean` |
 | 6 | Three-move game solved for individual games with `b > 2a` | 60 games: every `a ≤ 5` in the linear regimes `m = 2,3,4` (list in `results.md`) | `ThreeMove.three_a_b` | `lean/src/ThreeInst_a_b.lean` |
 | 7 | Reduction with a margin above the diagonal; games solved in the quadratic regimes `2ma < b < (2m+1)a` | 12 coprime games incl. `(2,5)`: translation `2(b−ma)·u + a·v` | `ThreeMove.reduceD`, `certifiedQ`, `threeQ_a_b` | `lean/src/ThreeReduceD.lean`, `ThreeQInst_a_b.lean` |
-| 8 | Three-move game, **all** `3a ≤ b ≤ 4a`: statements (A), (B) | every `a ≥ 1`; computer-assisted (Z3), **not Lean** | none (hypotheses of `certifiedD` verified symbolically) | `scripts/check_symbolic_m2.py`, `data/three_symbolic_m2.json` |
+| 8 | Three-move game, **all** `(2m−1)a ≤ b ≤ 2ma` for each `m = 2…10`: statements (A), (B) | every `a ≥ 1`; computer-assisted (Z3), **not Lean** | none (hypotheses of `certifiedD` verified symbolically) | `scripts/check_symbolic.py`, `experiments/three_symbolic_gen.py`, `data/three_symbolic_m{m}.json` |
 
 **Not proved** (tested conjectures, `conjectures.md`): items 5–7 for all `a, b` at once (T2a–T2c and the local shift rule in the
 linear regimes; T5 in the quadratic regimes `2ma < b < (2m+1)a`).

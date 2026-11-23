@@ -233,3 +233,13 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   0 infeasibility queries needed. `--corrupt` (one flipped entry): 8–32 failures reported, as it should.
 - Independent check: tables instantiated for 43 games (end-point games in both adjacent ranges) equal sg_fast on the window.
 - Status: Theorem for all `a`, `3a ≤ b ≤ 4a`, computer-assisted, not Lean. Earlier estimate "multi-day" was for a Lean checker.
+
+## 2026-11-23/24, ~23:00–00:10 UTC: second novelty search; symbolic proofs for m = 2..10
+- Novelty: 5 web searches, 8 arXiv queries, OpenAlex/S2 forward citations. Nothing on T(a,b), b > 2a. New related work:
+  Gottlieb–Krnc–Muršič (king on Young diagrams); T(a,b) is a king game on a two-slope diagram (checked). One-heap period
+  equals our p for 140 pairs. Details in novelty_report.md.
+- Generalized the symbolic pipeline to any m (`three_symbolic_gen.py`, `check_symbolic.py`). m = 4,5,6 first failed in one
+  cell, only at beta = 0 (b = 2ma): the window top has a constant term there. Fix: separate table for the end point, last
+  regular piece half-open. Then m = 2..10 all verified (m = 10: 10.1M cells, 143 s).
+- Independent instantiation check for m <= 6: 170 games, 188 table instantiations, 0 mismatches.
+- Quadratic regimes: not accessible to this method (non-linear parameters).

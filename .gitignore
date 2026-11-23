@@ -6,3 +6,6 @@ data/lit/**/*.pdf
 paper/*.aux
 paper/*.log
 paper/*.out
+data/three_symbolic_m8.json
+data/three_symbolic_m9.json
+data/three_symbolic_m1[0-9].json

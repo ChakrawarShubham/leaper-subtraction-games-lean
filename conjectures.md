@@ -128,3 +128,12 @@ symbolic table satisfies all hypotheses of `ThreeMove.certifiedD`. Hence (A) and
 and the window table has exactly the five forms of T4. Not Lean-checked (trust: Z3 + the script). No infeasibility query was
 even needed: every combination of reachable cells satisfies the mex rule and H1–H3 on the table values alone.
 Open: the same for `m ≥ 3` and for the quadratic regimes (symbolic tables not yet extracted); a Lean version of the check.
+
+## Addendum (2026-11-23/24): T2a, T2b proved for every `a` and each `m = 2, …, 10` (computer-assisted)
+
+`experiments/three_symbolic_gen.py m` extracts the symbolic tables (ratio pieces found automatically) and
+`scripts/check_symbolic.py m` verifies them with Z3 for all parameters. Verified: `m = 2, …, 10`. Cut points:
+`m = 2`: 13/4, 10/3, 7/2, 11/3; `m ≥ 3`: `2m−1 + 1/3, 1/2, 2/3`. The end point `b = 2ma` needs its own table for `m ≥ 4`
+(the window top `6mb + a + 1` has a constant term). Cells per piece: about 135² (`m = 2`) to 1530 × 1545 (`m = 10`).
+Open: `m ≥ 11`; one description uniform in `m` (the regular cut points suggest it exists); a Lean version.
+The quadratic regimes cannot be treated this way: there `p, r` are quadratic in `a, b`, so the constraints are not linear.

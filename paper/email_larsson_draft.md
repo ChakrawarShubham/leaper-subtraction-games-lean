@@ -26,7 +26,9 @@ the following is already known. All statements below are formally verified in Le
    I can prove, for every a ≤ b, that such statements follow from a finite check, and I have machine-checked them for
    72 individual games: 60 in linear ranges (all a ≤ 5, m = 2, 3, 4) and 12 in the other ranges. These include both games
    of your Figure 16, (1,5) and (2,5): for (2,5) the translation is (22,34), valid for y ≥ x + 2, with diagonal period 56.
-   For general a, b these statements are conjectures, tested on about 200 games.
+   In addition, for each m = 2, …, 10 I have a computer-assisted proof (symbolic tables checked with the SMT solver Z3,
+   not yet in Lean) that (A) and (B) hold for every a ≥ 1 with (2m−1)a ≤ b ≤ 2ma. For m ≥ 11 and for the other ranges in
+   general, the statements are conjectures.
 
 My questions: is any of 1–3 known or in preparation, and is there related work I should cite beyond your 2024 paper, your
 paper with Manabe on additive subtraction games, and Danai–Ellis–Thanatipanonda?

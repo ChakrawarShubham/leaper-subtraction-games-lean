@@ -129,16 +129,19 @@ Each of these games is therefore determined by a finite table. `(2,5)` is the se
 
 *Lean:* `ThreeMove.reduceD`, `certifiedQ` (`lean/src/ThreeReduceD.lean`); `ThreeMove.threeQ_a_b` (`lean/src/ThreeQInst_a_b.lean`).
 
-## 5c. Every game with `3a ≤ b ≤ 4a` (computer-assisted, **not** Lean-checked)
+## 5c. Every game with `(2m−1)a ≤ b ≤ 2ma`, for each `m = 2, …, 10` (computer-assisted, **not** Lean-checked)
 
-**Theorem 10.** For all `a ≥ 1` and `3a ≤ b ≤ 4a`, statements (A) and (B) of Theorem 8 hold, with `(p,r) = (4a+b, 4b+a)`.
+**Theorem 10.** Let `2 ≤ m ≤ 10`. For all `a ≥ 1` and `(2m−1)a ≤ b ≤ 2ma`, statements (A) and (B) of Theorem 8 hold, with
+`(p,r) = (2ma+b, 2mb+a)`.
 
-*Proof method.* With `α = b−3a`, `β = 4a−b`: for each of the five closed ranges of `b/a` (end points 3, 13/4, 10/3, 7/2, 11/3, 4)
-a symbolic table (breakpoints `iα+jβ`, one value per cell; `data/three_symbolic_m2.json`) is verified, for **all** integers
-`α, β ≥ 0` in the range, to satisfy every hypothesis of the Lean theorem `certifiedD` (mex rule on the whole window, H1–H3).
-The verification is linear integer arithmetic, done with the SMT solver Z3 (`scripts/check_symbolic_m2.py`, ~3 s; a corrupted
-table entry is rejected; 43 instantiated games agree with direct computation). Trust base: Z3 and that script. A Lean version
-of this check has not been written.
+*Proof method.* With `α = b−(2m−1)a`, `β = 2ma−b`: the ratio interval `[2m−1, 2m]` is cut at `13/4, 10/3, 7/2, 11/3` for `m = 2` and
+at `2m−1+1/3, 2m−1+1/2, 2m−1+2/3` for `m ≥ 3`; the end point `b = 2ma` is a piece of its own. For each piece a symbolic table
+(breakpoints `iα+jβ`, one value per cell; `data/three_symbolic_m{m}.json`, made by `experiments/three_symbolic_gen.py`) is
+verified, for **all** integers `α, β ≥ 0` in the piece, to satisfy every hypothesis of the Lean theorem `certifiedD` (mex rule
+on the whole window, H1–H3). The verification is linear integer arithmetic, done with the SMT solver Z3
+(`python scripts/check_symbolic.py m`; 3 s for `m = 2`, 143 s for `m = 10`). A corrupted table entry is rejected; for `m ≤ 6`,
+170 instantiated games agree with direct computation. Trust base: Z3 and that script. A Lean version of this check has not
+been written. Tables for `m ≥ 8` are not stored in the repository (14–30 MB each); regenerate them with the generator.
 
 ---
 
@@ -146,8 +149,8 @@ of this check has not been written.
 
 Tested on large tables with no counterexample, and stated as conjectures in `conjectures.md`:
 
-- **(A) and (B) of Theorem 8 for all `a, b`** in the linear regimes `(2m−1)a ≤ b ≤ 2ma`, `m ≥ 3` (tested on 105 games incl. `m = 2`;
-  `m = 2` is Theorem 10, computer-assisted).
+- **(A) and (B) of Theorem 8 for all `a, b`** in the linear regimes with `m ≥ 11`, and a single proof for all `m`. (`m ≤ 10` is
+  Theorem 10, computer-assisted.)
 - **The swap rule.** For `−(2m−1)(b−a) ≤ y−x < 0`, away from the walls, `G((x,y)+w)` with `w = (2ma+b, 2mb+a)` equals
   `G(x,y)` except that it is `3` when `(G(Q); G(Q−u), G(Q−v), G(Q−s))` is `(1;2,0,3)` or `(1;3,0,2)`, and `1` when it is
   `(3;0,1,2)` or `(3;0,2,1)`.
