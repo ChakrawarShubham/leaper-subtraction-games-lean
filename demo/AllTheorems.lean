@@ -32,3 +32,9 @@ import GameProof
 #print axioms ThreeMove.three_1_5
 #check @ThreeMove.class_transfer
 #print axioms ThreeMove.class_transfer
+#check @ThreeMove.reduceD
+#check @ThreeMove.certifiedQ
+#check @ThreeMove.threeQ_2_5
+#print axioms ThreeMove.reduceD
+#print axioms ThreeMove.certifiedQ
+#print axioms ThreeMove.threeQ_2_5

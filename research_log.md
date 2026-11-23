@@ -208,3 +208,19 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   i*alpha + j*beta across the training games (7 <= a <= 19) and the cell tables coincide; the resulting symbolic tables
   (data/three_symbolic_m2.json) reproduce the full window tables of 33 fresh games (24 <= a <= 29) exactly. Step 1 of the
   symbolic certificate is done; the Lean checker for symbolic tables is not built.
+
+## 2026-11-23, 21:10–21:40 UTC: the quadratic regimes `2ma < b < (2m+1)a`
+- User asked why nothing was attempted for the remaining hard games. Until now only the diagonal period had been measured there.
+- `experiments/three_quad_search.py`: exhaustive search over all vectors `w = (p, r)` (p up to ~2 periods) for the smallest `D`
+  with `G(P+w) = G(P)` whenever `y − x ≥ D`. No vector works with `D = 0` (this is why the earlier check found nothing), but in
+  every game one family of vectors works with a small `D`: `(2,5)`: `(22,34)`, `D = 2`; `(3,7)`: `(45,65)`, `D = 6`; ...
+- Fitted formula: `w = 2(b − ma)·u + a·v`. At `b = 2ma` and `b = (2m+1)a` this is `a` times the linear-regime vector
+  `2m·u + v` resp. `2(m+1)·u + v`, so it interpolates between the linear regimes. `p + r` equals the conjectured period.
+- `experiments/three_quad_rule.py`: 95 coprime pairs (`a ≤ 12`, `m ≤ 4`): translation holds for `y − x ≥ D` with
+  `D ≤ a((2m+1)a − b)` in all 95 (equality in 48); band `0 ≤ y − x < W + D` has diagonal period `p + r` from some `X0`
+  (`X0 = p` in 61, never later than `p + 0.35(p+r)`). Output `data/three_quad_rule_big.json`.
+- Lean: `lean/src/ThreeReduceD.lean`, `reduceD` and `certifiedQ` (reduction with margin `D` and band start `X0`; `reduce` is
+  the case `D = 0`, `X0 = p`). Compiled first time, ~6 s. Axioms `[propext, Quot.sound]`.
+- `scripts/gen_three_cert_quad.py`; `threeQ_2_5` checked by Lean in 10 s (table 107 × 124). Negative test: one corrupted digit
+  makes the check fail. `(2,5)` is the second game pictured in LSY Fig. 16/18.
+- Batch of 11 more games started (`scratch/run_three_quad.sh`, log `logs/three_quad.log`).
