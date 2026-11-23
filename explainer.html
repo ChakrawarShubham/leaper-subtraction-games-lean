@@ -64,13 +64,82 @@ dl { margin: 0; display: grid; grid-template-columns: minmax(7rem, max-content) 
 dt { font-weight: 600; } dd { margin: 0; min-width: 0; }
 @media (max-width: 30rem) { dl { grid-template-columns: 1fr; gap: .1rem; } dd { margin-bottom: .5rem; } }
 footer { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
+.tldr { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .55rem; }
+.tldr h2 { margin: 0; font-size: 1.15rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-top: 2.2rem; }
+.fig { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+.fig svg { flex: 0 0 auto; max-width: 100%; height: auto; }
+.fig .cap { flex: 1 1 14rem; min-width: 0; display: flex; flex-direction: column; gap: .5rem; font-size: .97rem; }
+.g-line { stroke: var(--line); } .g-cell { fill: var(--surface); stroke: var(--line); }
+.g-tok { fill: var(--sel); } .g-land { fill: var(--accent-soft); stroke: var(--accent); }
+.g-arrow { stroke: var(--accent); fill: none; stroke-width: 2.2; } .g-head { fill: var(--accent); }
+.g-txt { fill: var(--fg); font-family: var(--mono); font-size: 12px; } .g-mut { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+.done li::marker { color: var(--ok); } .notdone li::marker { color: var(--warn); }
 </style>
 
 <main>
   <h1>A board game, a pattern, and a proof a computer checked</h1>
-  <p class="lede">We studied a simple two-player game on a grid, found exact rules that say who wins from every square, and had a computer program verify the proof line by line. This page explains all of it from scratch.</p>
+  <p class="lede">A token sits on a grid. Two players take turns jumping it toward the corner. Whoever cannot jump loses. We worked out who wins from every square, and a computer verified the reasoning step by step.</p>
 
-  <h2>1. The game</h2>
+  <div class="tldr">
+    <h2>The short version</h2>
+    <p><strong>The question.</strong> For a simple jumping game on a grid, can you tell who wins from any starting square without playing the game out?</p>
+    <p><strong>The answer.</strong> Yes, in many cases. We found exact rules, proved them, and had every proof checked by a computer program called Lean, which accepts nothing that does not follow logically.</p>
+    <p><strong>What is new.</strong> Earlier research already knew which squares are losing for the simpler versions of the game. We added the full "value" of every square, which says more than win or lose. For harder versions that earlier research showed only as pictures, we completely solved 54 individual games.</p>
+    <p><strong>What is not done.</strong> The harder versions do not yet have one rule covering all of them at once, and no expert has reviewed the work yet.</p>
+  </div>
+
+  <h2>The game in one picture</h2>
+  <div class="box fig">
+    <svg viewBox="0 0 236 236" width="236" height="236" role="img" aria-label="A five by five grid. A token on square 3,3 can jump to square 2,1, to square 1,2, or to square 0,0.">
+      <g>
+        <rect class="g-cell" x="28" y="8" width="200" height="200"/>
+        <path class="g-line" d="M68 8V208M108 8V208M148 8V208M188 8V208M28 48H228M28 88H228M28 128H228M28 168H228" fill="none"/>
+        <rect class="g-land" x="110" y="130" width="36" height="36" rx="4"/>
+        <rect class="g-land" x="70" y="90" width="36" height="36" rx="4"/>
+        <rect class="g-land" x="30" y="170" width="36" height="36" rx="4"/>
+        <circle class="g-tok" cx="168" cy="68" r="12"/>
+        <path class="g-arrow" d="M160 80L134 138"/><path class="g-head" d="M130 147l-1-11 9 4z"/>
+        <path class="g-arrow" d="M156 74L98 100"/><path class="g-head" d="M89 104l7-9 4 9z"/>
+        <path class="g-arrow" d="M158 78L60 176"/><path class="g-head" d="M53 183l3-11 8 8z"/>
+        <text class="g-txt" x="128" y="160" text-anchor="middle">A</text>
+        <text class="g-txt" x="80" y="120" text-anchor="middle">B</text>
+        <text class="g-txt" x="48" y="200" text-anchor="middle">C</text>
+        <text class="g-mut" x="48" y="224" text-anchor="middle">0</text><text class="g-mut" x="88" y="224" text-anchor="middle">1</text><text class="g-mut" x="128" y="224" text-anchor="middle">2</text><text class="g-mut" x="168" y="224" text-anchor="middle">3</text><text class="g-mut" x="208" y="224" text-anchor="middle">4</text>
+        <text class="g-mut" x="16" y="192" text-anchor="middle">0</text><text class="g-mut" x="16" y="152" text-anchor="middle">1</text><text class="g-mut" x="16" y="112" text-anchor="middle">2</text><text class="g-mut" x="16" y="72" text-anchor="middle">3</text><text class="g-mut" x="16" y="32" text-anchor="middle">4</text>
+      </g>
+    </svg>
+    <div class="cap">
+      <p>Here the jump sizes are 1 and 2. The red token is on the square 3 across, 3 up.</p>
+      <p><strong>Jump A:</strong> 1 left and 2 down. <strong>Jump B:</strong> 2 left and 1 down. In the three-jump version there is also <strong>Jump C:</strong> both at once, 3 left and 3 down.</p>
+      <p>The token may never leave the grid. If it is your turn and no jump fits, you lose.</p>
+    </div>
+  </div>
+  <p><strong>A tiny example</strong> with only jumps A and B. Start on the square (3, 3). Whichever jump you make, to (2, 1) or to (1, 2), your opponent can jump straight to the corner (0, 0). Now it is your turn and nothing fits, so you lose. So (3, 3) is a losing square for whoever must move from it. Our rules tell you this for any square, however far away, without playing anything out.</p>
+
+  <h2>What was achieved</h2>
+  <ul class="done">
+    <li><strong>Two-jump game, completely solved.</strong> One short rule gives the value of every square, for any two jump shapes and on boards of any dimension.</li>
+    <li><strong>An exact width for the "messy" zone.</strong> Near the diagonal the pattern is irregular. We found exactly how wide that zone is and proved it cannot be narrower.</li>
+    <li><strong>Three-jump game, solved when the larger jump size is at most twice the smaller.</strong> The win/lose answer was known; we proved the full values for every such game.</li>
+    <li><strong>Three-jump game beyond that limit: 54 games solved one by one.</strong> We proved a general theorem that turns each such game into a finite check, then ran the check inside the proof checker. One of these games appears in a 2024 research paper only as a picture.</li>
+    <li><strong>Three precise rules for the remaining cases,</strong> tested on 105 games without a single failure, stated as open conjectures for others to prove.</li>
+    <li><strong>Every proved statement is machine-checked.</strong> No step rests on "trust me".</li>
+  </ul>
+
+  <h2>How the work went</h2>
+  <ol>
+    <li><strong>Compute.</strong> A program filled in boards with hundreds of millions of squares using only the rules of the game.</li>
+    <li><strong>Look and guess.</strong> We looked for patterns and wrote them down as formulas. Several first guesses were wrong.</li>
+    <li><strong>Try to break it.</strong> Each guess was tested on far larger boards. The wrong ones failed and were thrown out or repaired.</li>
+    <li><strong>Prove it.</strong> The surviving formulas were proved in Lean, about 2,700 lines of proof in total plus one table per individually solved game.</li>
+    <li><strong>Check what was already known.</strong> We read the closest research papers in full. Part of what we found was already known, and this page says which part.</li>
+    <li><strong>Go past the known results.</strong> For the harder games we found new rules, proved the theorem that reduces each game to a finite check, and solved 54 games with it.</li>
+  </ol>
+
+  <p class="eyebrow">From here on: the details</p>
+
+  <h2>1. The rules, precisely</h2>
   <p>Take a grid of squares. Each square has an address <span class="m">(x, y)</span>: <span class="m">x</span> counts steps to the right and <span class="m">y</span> counts steps up, both starting from 0. The corner square is <span class="m">(0, 0)</span>.</p>
   <p>Put one token on some square. Pick two whole numbers <span class="m">a</span> and <span class="m">b</span> with <span class="m">1 ≤ a ≤ b</span>. Two players take turns. On your turn you must make one of these jumps:</p>
   <ul>
