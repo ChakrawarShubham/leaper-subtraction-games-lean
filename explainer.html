@@ -210,7 +210,7 @@ table.cmp td, table.cmp th { vertical-align: top; }
     <tbody>
       <tr><td><strong>Jumps A and B only</strong></td><td>Which squares are losing.</td><td><span class="tagp pv">Proved</span> The value of every square, for every pair of sizes.</td></tr>
       <tr><td><strong>Jumps A, B, C, easy</strong></td><td>Which squares are losing.</td><td><span class="tagp pv">Proved</span> The value of every square, for every pair of sizes.</td></tr>
-      <tr><td><strong>Jumps A, B, C, hard</strong></td><td>Nothing proved. Two computer pictures, and a note that it looks more complicated.</td><td><span class="tagp pv">Proved</span> 72 of these games completely solved, including both games pictured in the 2024 paper. (45 are truly different; the other 27 are the same games with every distance doubled, tripled and so on.)<br><span class="tagp pv">Proved</span> A method that solves more of them by computer.<br><span class="tagp ts">Tested</span> One formula for the copy rule that fits every hard game (200 games tried, no failure).<br><span class="tagp ts">Tested</span> The five-pictures finding below.</td></tr>
+      <tr><td><strong>Jumps A, B, C, hard</strong></td><td>Nothing proved. Two computer pictures, and a note that it looks more complicated.</td><td><span class="tagp pv">Proved</span> 72 of these games completely solved, including both games pictured in the 2024 paper. (45 are truly different; the other 27 are the same games with every distance doubled, tripled and so on.)<br><span class="tagp pv">Proved</span> <strong>Every</strong> game whose big size is between 3 and 4 times the small size, all at once. That is infinitely many games. (This one proof was checked by a different program, a solver called Z3, not by Lean.)<br><span class="tagp pv">Proved</span> A method that solves more of them by computer.<br><span class="tagp ts">Tested</span> One formula for the copy rule that fits every hard game (200 games tried, no failure).<br><span class="tagp ts">Tested</span> The five-pictures finding below.</td></tr>
     </tbody>
   </table></div>
   <p>60 of the solved games have a big size that is 3 to 4, 5 to 6, or 7 to 8 times the small size. The other 12 come from the ratios in between (2 to 3, 4 to 5, or 6 to 7 times). Those in-between games looked as if they had no copy rule. They do have one, but it only works a few squares above the diagonal, and the copies are much further apart. Sizes 2 and 5 is one of them.</p>
@@ -257,7 +257,7 @@ table.cmp td, table.cmp th { vertical-align: top; }
 
   <h2>11. Still unknown</h2>
   <ul>
-    <li>One proof that covers all hard games at once. Today they are solved one at a time.</li>
+    <li>One proof that covers all hard games at once. Today one whole range of ratios (3 to 4) is proved in one go; the other ranges are solved one game at a time.</li>
     <li>Why the in-between games (ratio between 2 and 3, 4 and 5, or 6 and 7) need a gap above the diagonal before the copy rule works, and why their copies are so far apart.</li>
     <li>Whether experts agree it is new. We searched the research and found nothing like it, but no expert has checked yet.</li>
   </ul>

@@ -120,3 +120,11 @@ with the present checker.
 - **Proved in Lean for 12 games** (`threeQ_a_b`, with the minimal `D` and band start of each game): (2,5) (3,7) (3,8) (4,9)
   (4,11) (5,11) (5,12) (5,13) (2,9) (3,13) (3,14) (2,13), via `ThreeMove.reduceD`.
 - Open: a proof for all `a, b`; why the factor `a` and the margin `D` appear.
+
+## Addendum (2026-11-23, late night): T2a, T2b and T4 for `m = 2` are now proved (computer-assisted)
+
+`scripts/check_symbolic_m2.py` verifies with Z3, for all integers `α, β ≥ 0` in each of the five closed ratio ranges, that the
+symbolic table satisfies all hypotheses of `ThreeMove.certifiedD`. Hence (A) and (B) hold for **every** `a ≥ 1`, `3a ≤ b ≤ 4a`,
+and the window table has exactly the five forms of T4. Not Lean-checked (trust: Z3 + the script). No infeasibility query was
+even needed: every combination of reachable cells satisfies the mex rule and H1–H3 on the table values alone.
+Open: the same for `m ≥ 3` and for the quadratic regimes (symbolic tables not yet extracted); a Lean version of the check.

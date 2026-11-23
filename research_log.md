@@ -224,3 +224,12 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
 - `scripts/gen_three_cert_quad.py`; `threeQ_2_5` checked by Lean in 10 s (table 107 × 124). Negative test: one corrupted digit
   makes the check fail. `(2,5)` is the second game pictured in LSY Fig. 16/18.
 - Batch of 11 more games started (`scratch/run_three_quad.sh`, log `logs/three_quad.log`).
+
+## 2026-11-23, ~22:30 UTC: general proof for the whole regime `3a ≤ b ≤ 4a`
+- Idea: the hypotheses of `certifiedD` for the symbolic tables are statements of linear integer arithmetic in
+  `(α, β, x, y)`, so an SMT solver can decide them for all parameters at once.
+- `scripts/check_symbolic_m2.py` (Z3 5.4.1): per cell and shift, reachable target cells by feasibility queries; every
+  violating combination must be infeasible. Result: all five ranges verified, open and closed (end points included), ~3 s.
+  0 infeasibility queries needed. `--corrupt` (one flipped entry): 8–32 failures reported, as it should.
+- Independent check: tables instantiated for 43 games (end-point games in both adjacent ranges) equal sg_fast on the window.
+- Status: Theorem for all `a`, `3a ≤ b ≤ 4a`, computer-assisted, not Lean. Earlier estimate "multi-day" was for a Lean checker.

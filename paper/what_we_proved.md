@@ -129,19 +129,29 @@ Each of these games is therefore determined by a finite table. `(2,5)` is the se
 
 *Lean:* `ThreeMove.reduceD`, `certifiedQ` (`lean/src/ThreeReduceD.lean`); `ThreeMove.threeQ_a_b` (`lean/src/ThreeQInst_a_b.lean`).
 
+## 5c. Every game with `3a ≤ b ≤ 4a` (computer-assisted, **not** Lean-checked)
+
+**Theorem 10.** For all `a ≥ 1` and `3a ≤ b ≤ 4a`, statements (A) and (B) of Theorem 8 hold, with `(p,r) = (4a+b, 4b+a)`.
+
+*Proof method.* With `α = b−3a`, `β = 4a−b`: for each of the five closed ranges of `b/a` (end points 3, 13/4, 10/3, 7/2, 11/3, 4)
+a symbolic table (breakpoints `iα+jβ`, one value per cell; `data/three_symbolic_m2.json`) is verified, for **all** integers
+`α, β ≥ 0` in the range, to satisfy every hypothesis of the Lean theorem `certifiedD` (mex rule on the whole window, H1–H3).
+The verification is linear integer arithmetic, done with the SMT solver Z3 (`scripts/check_symbolic_m2.py`, ~3 s; a corrupted
+table entry is rejected; 43 instantiated games agree with direct computation). Trust base: Z3 and that script. A Lean version
+of this check has not been written.
+
 ---
 
 ## 6. Not proved
 
 Tested on large tables with no counterexample, and stated as conjectures in `conjectures.md`:
 
-- **(A) and (B) of Theorem 8 for all `a, b`** in the linear regimes `(2m−1)a ≤ b ≤ 2ma`, `m ≥ 2` (tested on 105 games).
+- **(A) and (B) of Theorem 8 for all `a, b`** in the linear regimes `(2m−1)a ≤ b ≤ 2ma`, `m ≥ 3` (tested on 105 games incl. `m = 2`;
+  `m = 2` is Theorem 10, computer-assisted).
 - **The swap rule.** For `−(2m−1)(b−a) ≤ y−x < 0`, away from the walls, `G((x,y)+w)` with `w = (2ma+b, 2mb+a)` equals
   `G(x,y)` except that it is `3` when `(G(Q); G(Q−u), G(Q−v), G(Q−s))` is `(1;2,0,3)` or `(1;3,0,2)`, and `1` when it is
   `(3;0,1,2)` or `(3;0,2,1)`.
 - **Twenty local patterns.** Only 20 of the 4096 possible depth-two neighbourhoods occur in the interior of the band.
-- **Five board shapes for `3a < b < 4a`.** The table of values on the certificate window takes exactly five forms, one for
-  each of the ranges of `b/a` cut out by `13/4, 10/3, 7/2, 11/3` (tested on 166 games).
 - **Theorem 9 for all coprime `a, b`** with `2ma < b < (2m+1)a`, with `D = a((2m+1)a − b)` and `X₀ = p + q` (tested on 95 games,
   `a ≤ 12`, `m ≤ 4`). The formula `2(b−ma)·u + a·v` was found by exhaustive search over vectors and is not explained.
 
