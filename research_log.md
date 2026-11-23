@@ -1,0 +1,93 @@
+# Research Log
+
+- (Details of other services running on the machine are omitted from the public copy.)
+
+## 2026-11-23T05:55 — Phase 1: environment
+- Root disk only 9.5 GB free -> heavy artifacts (elan, Mathlib cache, venv, HF models) live in `/mnt/gamedata2/test_math_work` (3.3 TB free). `env.sh` sets paths.
+- No PyTorch preinstalled; docker socket not accessible; `python3-venv` missing -> installed `uv` (user-level) and built venv with it.
+- Lean: installed elan; Lean project pinned to `leanprover/lean4:v4.36.0` + Mathlib tag `v4.36.0` (latest stable; master is on v4.37.0-rc1).
+- PyTorch: installing `torch==2.13.0+rocm7.2` from download.pytorch.org/whl/rocm7.2 (background).
+
+## 2026-11-23T05:55 — Phase 2: domain selection
+Chosen domain: **impartial combinatorial games / Sprague-Grundy (SG) functions of parametric subtraction-type games.**
+Rationale: (1) exhaustive computation is cheap, so thousands of parameter tuples can be swept; (2) closed forms are exactly checkable;
+(3) proofs reduce to strong induction + arithmetic, which is Lean-friendly; (4) the 1-heap classics ({a,b}, intervals, {a,b,a+b})
+are heavily studied, so the search deliberately includes less-standard variants to raise novelty odds.
+
+## 05:55 — Sweep 1: 2D families (experiments/sweep_2d.py, data/sweep_2d.txt)
+Families: W(S) = "Wythoff-ized subtraction" (subtract s∈S from x, y, or both); W_ind(S) (independent s,t from both);
+L(a,b) = 2-move leaper (x,y)->(x-a,y-b),(x-b,y-a); "leap4" (intended Winning-Ways knight).
+- Naive double-periodicity detector found almost nothing -> printed tables: the structure is *diagonal*, not doubly periodic.
+- BUG noted: my leap4 filter `u+v < x+y` discarded the sideways moves (-b,+a),(+a,-b) for a<b, so leap4 == leap2 in this sweep. Not used further.
+
+## 05:57 — Hypothesis H1: three-region block structure of W(S) (experiments/block_test.py)
+G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-heap period.
+- Holds for 70/164 purely periodic S (|S|<=3, max<=10). For |S|=2: holds iff b<3a (or S reduces by scaling / {1,odd}~{1});
+  fails for (1,4),(1,6),(2,7),(2,8),(2,9),(3,10)...  Blocks have values up to 6 with irregular strips -> parked
+  (a parametric Lean proof would be a very large case analysis).
+
+## 05:59 — Leaper L(a,b): diagonal band (experiments/leap_band.py)
+- Every diagonal x -> G(x,x+d) is periodic in x with period a+b from x=0 (all 66 pairs, a<b<=12).
+- Far from the diagonal G(x,y) = g_{a,b}(min(x,y)) (1-heap subtraction game {a,b}) -- expected.
+- Band width D0 data: (1,b)->b(b-1); (2,5)->9; (2,7)->20; (3,10)->28; ... fitted **D0 = (b-a)*ceil(b/a)**.
+- For b<=2a, band tables are strikingly clean -> conjecture C1 (two-threshold closed form).
+
+## 06:01 — Counterexample search (experiments/verify_leaper.py, data/verify_leaper.json)
+- C1: 324 pairs (a<=24, a<=b<=2a), 23,260,800 positions: **0 mismatches**.
+- C1 outside regime (b>2a): fails for **all 468** tested pairs -> hypothesis b<=2a is necessary (sharp).
+- C2: D0=(b-a)ceil(b/a) matches **768/768** pairs (a<=24, a<b<=3a+7).
+- Selected C1 for formal proof (complete closed form for an infinite 2-parameter family; values in {0,1,2}; 2 options/position).
+
+## 06:03-06:09 — Lean proof of C1 (b <= 2a)
+- Design: no SG definition by recursion; `IsSG a b G` = mex property at every position. Prove (1) closed form F satisfies it,
+  (2) uniqueness by strong induction on x+y  =>  F *is* the SG function.
+- Attempt 1: single big lemma with nested `if`s + `split_ifs <;> omega` -> **heartbeat timeout** (200000) in `main`.
+- Attempt 2: residues of options expressed as *linear disjunctions*; 9 small "core" lemmas each closed by `unfold H; split_ifs <;> omega`
+  -> one error: rewrite `(x-a)-(y-b) = c-d` needed `b <= y` (truncated subtraction). Fixed.
+- **Result: compiles; `lake build` OK; axioms = [propext, Classical.choice, Quot.sound]; no sorry/admit/axiom/native_decide.**
+
+## 06:09 — DeepSeek model downloaded (15 GB, HF cache on /mnt/gamedata2)
+
+## 06:10-06:17 — Novelty investigation, round 1 (details: novelty_report.md)
+- Found Larsson–Saha–Yokoo (arXiv 2307.12458, TCS 2024): complete *outcome* (P/N) solution of all two-move vector subtraction games.
+  => our P-position set is covered in equivalent (algorithmic) form.
+- Found Danai–Ellis–Thanatipanonda (arXiv 2602.14325, 2026), Lemma 3.2: SG of any two-move vector game is periodic in u+v.
+  => our "diagonal periodicity" observation (K4) is **known**.
+- Abuku et al. (arXiv 1902.02131): nim-values for generalized cyclic Nimhoff (h-stair structure) -- different setting.
+- No source found giving nim-values (1 vs 2) for {(a,b),(b,a)}, nor the band-width law.
+
+- User then deferred fine-tuning ("fine tuning for now [skip]"). Phase 5 NOT performed.
+
+## 06:18 — General case b > 2a
+- Insight: by two-move periodicity everything reduces to the strip x < a+b; for x < b only the (-a,-b) leap is ever legal
+  (forced chain => G = min(x/a, y/b) mod 2); for b <= x < a+b the (-b,-a) leap reaches a dead position (=> G = 1 + chain value).
+- General closed form checked: **0 mismatches, 1755 pairs (a<=30, a<=b<=4a+11), 667,597,889 positions**; agrees with C1 on all 495 b<=2a pairs.
+- Band-width law D0=(b-a)ceil(b/a) becomes a corollary (max over residues r=Ka of b*K - r - 1).
+
+## 06:19-06:27 — Lean proof of the general case (GameProof/LeaperGeneral.lean)
+- Computable `sg` (well-founded recursion on x+y, mex of <=2 options) proved to satisfy IsSG -> existence/non-vacuity.
+- Errors fixed in sequence: dif_pos unified with wrong dite; reversed .symm (x2); `per01` heartbeat timeout (one omega over
+  6 positions' facts) -> rewrote DET's argument step by step; `strip2` omega -> explicit case split; `large_y` wrong auxiliary
+  inequality (omega counterexample b*x < a*b showed it); `set K0` atom mismatch in omega.
+- **Result: compiles; all main theorems depend only on [propext, Classical.choice, Quot.sound].**
+- Side experiment: `decide +kernel` finite check on 30x30 board for (3,7) -- inconclusive (well-founded `sg` reduction in the
+  elaborator gets stuck; a false claim was rejected but with a "stuck" diagnostic). NOT counted as evidence.
+- A compiled `#eval` cross-check over 60x60 boards was started and stopped: the un-memoized recursive `sg` is exponential.
+
+## 06:28 — Novelty round 2
+- Semantic Scholar + OpenAlex forward-citation queries: blocked (HTTP 429 / daily keyless budget exhausted).
+- 2 extended web searches: nothing on this ruleset. Larsson–Saha survey (arXiv 2405.20054, 2024) §6: literature on nim-values of
+  finite 2-D subtraction is thin (only the cyclic-Nimhoff paper).
+
+## 06:41 — Deliverables: discovery.py, Proof.lean (standalone, 745 lines, re-verified), scripts/{setup,verify_lean}.sh, docs.
+
+## 06:58-06:54 — Follow-up requested by the user: (1) read rest of DET, (2) Lean for all two-move games, (3) citation search
+- (1) DET v2 fully scanned (all numbered statements + open questions): only Lemma 3.2 concerns general two-move games; no value formula.
+- Candidate C4 (from a side session) re-checked independently: 2-D 1,176 pairs / 5.76M positions, 3-D 400 pairs / 1.64M, 0 mismatches.
+- (2) `GameProof/TwoMove.lean`: general moves u=(a,b), v=(c,d) incl. zero coordinates. Compiled after ONE fix (rw direction).
+  `twoMove_sg`, `Φ_isSG`, `Φ_eq_Fgen` (leaper = special case): axioms [propext, Classical.choice, Quot.sound].
+- (3) Citation search: S2 now answered (2 citing papers, both irrelevant on full-text scan; S2 misses DET, so incomplete);
+  Crossref DOI 10.1016/j.tcs.2024.114775 cited-by 0; OpenCitations 0; arXiv sweep of 21 game papers: only survey + DET cite LSY.
+  Mistake: first arXiv sweep used too-broad queries (downloaded unrelated physics PDFs); stopped and narrowed. A `pkill -f`
+  pattern also matched my own shell (exit 144); rewrote the script with the file tool.
+- Proof.lean regenerated (1,079 lines, all three files), re-verified (~18 s). Docs updated.

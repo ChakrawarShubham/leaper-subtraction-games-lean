@@ -1,0 +1,7 @@
+# Python (3.12) for the computational exploration
+numpy==2.5.5
+sympy==1.14.0
+matplotlib==3.11.2
+# Optional, only for the deferred fine-tuning phase (ROCm wheels):
+#   uv pip install --index-url https://download.pytorch.org/whl/rocm7.2 torch==2.13.0
+#   uv pip install transformers peft accelerate datasets

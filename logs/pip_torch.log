@@ -1,0 +1,77 @@
+Using Python 3.12.3 environment at: /mnt/gamedata2/test_math_work/venv
+Resolved 11 packages in 1m 25s
+Downloading networkx (2.0MiB)
+Downloading setuptools (1.2MiB)
+Downloading triton-rocm (297.3MiB)
+ Downloaded setuptools
+ Downloaded networkx
+Downloading torch (5.8GiB)
+ Downloaded triton-rocm
+ Downloaded torch
+Prepared 9 packages in 1m 37s
+Installed 9 packages in 186ms
+ + filelock==4.2.4
+ + fsspec==2026.9.0
+ + jinja2==3.1.6
+ + markupsafe==3.0.3
+ + networkx==3.7
+ + setuptools==78.1.0
+ + torch==2.13.0+rocm7.2
+ + triton-rocm==3.7.1
+ + typing-extensions==4.16.0
+Using Python 3.12.3 environment at: /mnt/gamedata2/test_math_work/venv
+Resolved 51 packages in 369ms
+Downloading hf-xet (4.1MiB)
+Downloading pygments (1.2MiB)
+Downloading transformers (12.9MiB)
+Downloading tokenizers (3.2MiB)
+Downloading pyarrow (52.5MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading pandas (11.5MiB)
+Downloading sentencepiece (1.6MiB)
+ Downloaded pygments
+ Downloaded sentencepiece
+ Downloaded pydantic-core
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded pandas
+ Downloaded transformers
+ Downloaded pyarrow
+Prepared 36 packages in 539ms
+Installed 36 packages in 43ms
+ + accelerate==1.16.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + datasets==5.2.0
+ + dill==0.4.1
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.16.2
+ + httpx2==2.16.2
+ + huggingface-hub==2.4.0
+ + idna==3.20
+ + markdown-it-py==4.3.0
+ + mdurl==0.1.2
+ + multiprocess==0.70.19
+ + pandas==3.1.1
+ + peft==0.22.0
+ + psutil==7.2.2
+ + pyarrow==26.0.1
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyyaml==6.0.4
+ + regex==2026.11.19
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + sentencepiece==0.2.3
+ + shellingham==1.5.4
+ + tokenizers==0.23.3
+ + tqdm==4.70.1
+ + transformers==5.24.0
+ + truststore==0.10.5
+ + typer==0.29.2
+ + typing-inspection==0.4.5
+ + xxhash==4.1.0

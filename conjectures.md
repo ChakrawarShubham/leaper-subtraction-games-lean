@@ -1,0 +1,49 @@
+# Candidate conjectures and test results
+
+Ranked by (novelty potential, depth, verifiability, demo value). Status as of the end of the session.
+
+| ID | Statement | Evidence | Status |
+|----|-----------|----------|--------|
+| **C4** | **Nim-values of every two-move vector game `{u,v}`** (strip `u+v`; parity rule on `m_u, m_v`) | 2-D: 1,176 pairs (coords 0..6, zero coords, `u=v`), 5.76M positions; 3-D: 400 pairs, 1.64M positions; 0 mismatches | **Proved in Lean for ℕ²** (`TwoMove.twoMove_sg`); ℕⁿ numerical only |
+| **C2-gen** | **General closed form** for the `(a,b)`-leaper, all `1 ≤ a ≤ b` (see below) | 0 mismatches over **1,755** pairs, **667,597,889** positions | **Proved in Lean** (`leaper_sg_general`) |
+| **C3** | **Band-width law**: `G(x,y) = g_{a,b}(min(x,y))` whenever `|x−y| ≥ D₀ = (b−a)⌈b/a⌉`, and this is sharp | 1,725 / 1,725 pairs with `a < b` | **Proved in Lean** (`band_outside`, `band_sharp`) |
+| **C1** | Two-threshold closed form for `a ≤ b ≤ 2a` | 0 mismatches over 495 pairs; **fails for all 1,260 pairs with `b > 2a`** (hypothesis is sharp) | **Proved in Lean** (`leaper_sg_closed_form`); also `F_eq_Fgen` |
+| K4 | Diagonal periodicity `G(x+a+b, y+a+b) = G(x,y)` | 1,755 / 1,755 pairs | Proved in Lean (`per`), but **known**: Danai–Ellis–Thanatipanonda 2026, Lemma 3.2 |
+| H1 | `W(S)` ("Wythoff-ized" subtraction: take `s ∈ S` from x, y or both) has a three-region block structure with period `p` of the 1-heap game | holds for 70/164 purely periodic `S`; for `|S|=2` exactly when `b < 3a` (or after reduction) | Parked: blocks have values up to 6 with irregular strips; parametric proof would be a very large case analysis |
+| K5 | `W({1, odd})` equals the king game `W({1})` | 100% in tested windows | Not pursued (follows from 1-heap equality; low novelty) |
+
+## Precise statements
+
+Game: from `(x, y) ∈ ℕ²` move to `(x−a, y−b)` or `(x−b, y−a)`; coordinates stay `≥ 0`; normal play.
+Notation: `p = a+b`, `c = b−a`, `m = min(x,y)`, `d = |x−y|`, `r = m mod p`, `Y = r + d`.
+
+**C1 (`1 ≤ a ≤ b ≤ 2a`).**  `G(x,y) = [r + min(d, c) ≥ b] + [r + min((d−c)⁺, c) ≥ a+b]`.
+
+**C2-gen (`1 ≤ a ≤ b`).**  With `K = min(⌊r/a⌋, ⌊Y/b⌋)`:
+`G(x,y) = K mod 2` if `r < b`, and `G(x,y) = 1 + (min(⌊(r−a)/a⌋, ⌊(Y−b)/b⌋) mod 2)` if `r ≥ b`
+(equivalently `2 − (K mod 2)` when `r ≥ b`).
+
+**C3 (`1 ≤ a < b`).**  With `D₀ = (b−a)·⌈b/a⌉`: if `d ≥ D₀` then `G(x,y) = g(m)`, where `g` is the SG
+function of the one-heap subtraction game `{a,b}`; and there is a position with `d = D₀ − 1` and
+`G(x,y) ≠ g(m)` (namely `x = a⌈b/a⌉`, `y = x + D₀ − 1`).
+
+## How the conjectures arose (not supplied in advance)
+1. Sweep of 2-D families (`experiments/sweep_2d.py`): naive double-periodicity detector found little; printing tables showed
+   *diagonal* structure.
+2. Leaper `L(a,b)` tables: far from the diagonal `G = g(min)`; a thin band near the diagonal deviates
+   (`experiments/leap_band.py`). Fitting the measured band width over 66 pairs gave `D₀ = (b−a)⌈b/a⌉`.
+3. For `b ≤ 2a` the band rows were visibly two moving thresholds → C1 (`experiments/verify_leaper.py`).
+4. While attempting `b > 2a`, the reduction to the strip `x < a+b` (via two-move periodicity) produced C2-gen,
+   which was then tested (`experiments/verify_general.py`) before any proof attempt.
+
+## Counterexample searches (all exhaustive DP, independent of Lean)
+- `python discovery.py search 30` — 1,755 pairs, 667.6 M positions: C2-gen 0 mismatching pairs; C1 0/495 inside regime and
+  1,260/1,260 failing outside; C3 1,725/1,725; K4 1,755/1,755.
+- Boundary conditions covered: `a = b` (single move), `b = 2a`, `b = 2a+1` (C1 first fails), `a = 1` (largest band `b(b−1)`),
+  positions on the walls (`x = 0` or `y = 0`) and on the diagonal.
+
+**C4 (all two-move games, `u, v ∈ ℕ²∖{0}`).** Let `k` be maximal with `k(u+v) ≤ x`, `y = x − k(u+v)`, `m_w` = number of times
+`w` can be subtracted from `y`. Then `G(x) = 0` if `m_u, m_v` are both even; `2` if one is odd and the other is even and positive;
+`1` otherwise. (Origin: proposed in a side session while discussing the leaper proof. The key fact is that from `y` the two moves can never both be
+used, so play is a choice between two forced chains. Independently re-checked here with `python discovery.py twomove`
+before formalizing.)

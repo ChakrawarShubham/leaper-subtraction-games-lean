@@ -1,0 +1,1434 @@
+[
+{
+"fam": "wyth",
+"S": [
+1,
+2
+],
+"period": 3,
+"period_start": 0,
+"maxsg": 2,
+"xor_agree": 0.56109375
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+2
+],
+"period": null,
+"period_start": null,
+"maxsg": 8,
+"xor_agree": 0.449296875
+},
+{
+"fam": "leap2",
+"S": [
+1,
+2
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+1,
+2
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+1,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.503125
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.5
+},
+{
+"fam": "leap2",
+"S": [
+1,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+1,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+1,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 4,
+"xor_agree": 0.555078125
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.48984375
+},
+{
+"fam": "leap2",
+"S": [
+1,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+1,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+1,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.503125
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.497109375
+},
+{
+"fam": "leap2",
+"S": [
+1,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+1,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+1,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 4,
+"xor_agree": 0.5491015625
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.4983203125
+},
+{
+"fam": "leap2",
+"S": [
+1,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+1,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+1,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.503125
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.4940625
+},
+{
+"fam": "leap2",
+"S": [
+1,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+1,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+1,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 4,
+"xor_agree": 0.541640625
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.50546875
+},
+{
+"fam": "leap2",
+"S": [
+1,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+1,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+2,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 4,
+"xor_agree": 0.565
+},
+{
+"fam": "wyth_ind",
+"S": [
+2,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.49
+},
+{
+"fam": "leap2",
+"S": [
+2,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+2,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+2,
+4
+],
+"period": 6,
+"period_start": 0,
+"maxsg": 2,
+"xor_agree": 0.56109375
+},
+{
+"fam": "wyth_ind",
+"S": [
+2,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 8,
+"xor_agree": 0.45140625
+},
+{
+"fam": "leap2",
+"S": [
+2,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+2,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+2,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.4339453125
+},
+{
+"fam": "wyth_ind",
+"S": [
+2,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.4966796875
+},
+{
+"fam": "leap2",
+"S": [
+2,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+2,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+2,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.50625
+},
+{
+"fam": "wyth_ind",
+"S": [
+2,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.5
+},
+{
+"fam": "leap2",
+"S": [
+2,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+2,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+2,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.486015625
+},
+{
+"fam": "wyth_ind",
+"S": [
+2,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.500625
+},
+{
+"fam": "leap2",
+"S": [
+2,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+2,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+2,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 4,
+"xor_agree": 0.5503125
+},
+{
+"fam": "wyth_ind",
+"S": [
+2,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.499375
+},
+{
+"fam": "leap2",
+"S": [
+2,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+2,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+3,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.5381640625
+},
+{
+"fam": "wyth_ind",
+"S": [
+3,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.4986328125
+},
+{
+"fam": "leap2",
+"S": [
+3,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+3,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+3,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.56796875
+},
+{
+"fam": "wyth_ind",
+"S": [
+3,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.48515625
+},
+{
+"fam": "leap2",
+"S": [
+3,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+3,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+3,
+6
+],
+"period": 9,
+"period_start": 0,
+"maxsg": 2,
+"xor_agree": 0.56109375
+},
+{
+"fam": "wyth_ind",
+"S": [
+3,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 8,
+"xor_agree": 0.457734375
+},
+{
+"fam": "leap2",
+"S": [
+3,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+3,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+3,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.455625
+},
+{
+"fam": "wyth_ind",
+"S": [
+3,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.4921875
+},
+{
+"fam": "leap2",
+"S": [
+3,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+3,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+3,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.4401953125
+},
+{
+"fam": "wyth_ind",
+"S": [
+3,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.4980859375
+},
+{
+"fam": "leap2",
+"S": [
+3,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+3,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+4,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.528828125
+},
+{
+"fam": "wyth_ind",
+"S": [
+4,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.50625
+},
+{
+"fam": "leap2",
+"S": [
+4,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+4,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+4,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 4,
+"xor_agree": 0.57
+},
+{
+"fam": "wyth_ind",
+"S": [
+4,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.5
+},
+{
+"fam": "leap2",
+"S": [
+4,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+4,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+4,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.57328125
+},
+{
+"fam": "wyth_ind",
+"S": [
+4,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 8,
+"xor_agree": 0.478125
+},
+{
+"fam": "leap2",
+"S": [
+4,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+4,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+4,
+8
+],
+"period": 12,
+"period_start": 0,
+"maxsg": 2,
+"xor_agree": 0.5775
+},
+{
+"fam": "wyth_ind",
+"S": [
+4,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 8,
+"xor_agree": 0.46375
+},
+{
+"fam": "leap2",
+"S": [
+4,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+4,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+5,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.5280078125
+},
+{
+"fam": "wyth_ind",
+"S": [
+5,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.5126953125
+},
+{
+"fam": "leap2",
+"S": [
+5,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+5,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+5,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.5546484375
+},
+{
+"fam": "wyth_ind",
+"S": [
+5,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.5058984375
+},
+{
+"fam": "leap2",
+"S": [
+5,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+5,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+5,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.5753125
+},
+{
+"fam": "wyth_ind",
+"S": [
+5,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 7,
+"xor_agree": 0.49515625
+},
+{
+"fam": "leap2",
+"S": [
+5,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+5,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+6,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.5275
+},
+{
+"fam": "wyth_ind",
+"S": [
+6,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.518125
+},
+{
+"fam": "leap2",
+"S": [
+6,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+6,
+7
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+6,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.5496875
+},
+{
+"fam": "wyth_ind",
+"S": [
+6,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.511875
+},
+{
+"fam": "leap2",
+"S": [
+6,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+6,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+7,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 5,
+"xor_agree": 0.5281640625
+},
+{
+"fam": "wyth_ind",
+"S": [
+7,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 6,
+"xor_agree": 0.5203515625
+},
+{
+"fam": "leap2",
+"S": [
+7,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "leap4",
+"S": [
+7,
+8
+],
+"period": null,
+"period_start": null,
+"maxsg": 2,
+"xor_agree": null
+},
+{
+"fam": "wyth",
+"S": [
+1
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.503125
+},
+{
+"fam": "wyth_ind",
+"S": [
+1
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.503125
+},
+{
+"fam": "wyth",
+"S": [
+1,
+2
+],
+"period": 3,
+"period_start": 0,
+"maxsg": 2,
+"xor_agree": 0.56109375
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+2
+],
+"period": null,
+"period_start": null,
+"maxsg": 8,
+"xor_agree": 0.449296875
+},
+{
+"fam": "wyth",
+"S": [
+1,
+2,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 8,
+"xor_agree": 0.269609375
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+2,
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 15,
+"xor_agree": 0.2578125
+},
+{
+"fam": "wyth",
+"S": [
+1,
+2,
+3,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 8,
+"xor_agree": 0.36734375
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+2,
+3,
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 24,
+"xor_agree": 0.25375
+},
+{
+"fam": "wyth",
+"S": [
+1,
+2,
+3,
+4,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 11,
+"xor_agree": 0.2523828125
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+2,
+3,
+4,
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 35,
+"xor_agree": 0.1821484375
+},
+{
+"fam": "wyth",
+"S": [
+1,
+2,
+3,
+4,
+5,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 13,
+"xor_agree": 0.2604296875
+},
+{
+"fam": "wyth_ind",
+"S": [
+1,
+2,
+3,
+4,
+5,
+6
+],
+"period": null,
+"period_start": null,
+"maxsg": 48,
+"xor_agree": 0.1769921875
+},
+{
+"fam": "wyth",
+"S": [
+1
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.503125
+},
+{
+"fam": "wyth",
+"S": [
+2
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.50625
+},
+{
+"fam": "wyth",
+"S": [
+3
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.5094140625
+},
+{
+"fam": "wyth",
+"S": [
+4
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.5125
+},
+{
+"fam": "wyth",
+"S": [
+5
+],
+"period": null,
+"period_start": null,
+"maxsg": 3,
+"xor_agree": 0.515625
+}
+]

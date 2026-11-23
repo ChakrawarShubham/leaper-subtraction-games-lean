@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Formal verification: build the library, check the standalone Proof.lean, audit tokens and axioms.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+source "$HERE/env.sh"
+echo "== toolchain"; (cd "$HERE/lean/GameProof" && lean --version && grep -A2 'name = "mathlib"' lakefile.toml | grep rev)
+echo "== forbidden-token audit (sorry/admit/axiom/unsafe/native_decide/implemented_by/extern)"
+if grep -nE '\bsorry\b|\badmit\b|^\s*axiom\b|\bunsafe\b|native_decide|implemented_by|@\[extern' \
+     "$HERE/Proof.lean" "$HERE"/lean/src/*.lean; then echo "FOUND forbidden token"; exit 1; else echo "none found"; fi
+echo "== lake build"; (cd "$HERE/lean/GameProof" && lake build 2>&1 | tail -1)
+echo "== checking standalone Proof.lean (errors would be printed below)"
+(cd "$HERE/lean/GameProof" && lake env lean "$HERE/Proof.lean" 2>&1 | grep -E "error|depends on axioms" )
+echo "== OK"
