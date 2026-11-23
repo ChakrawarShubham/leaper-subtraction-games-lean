@@ -12,7 +12,7 @@ different games `(a,b)` and `(a',b')` have equal values at positions that see th
 
 namespace ThreeMove
 
-/-- `x` (for the game `(a,b)`) and `x'` (for `(a',b')`) admit the same lattice combinations. -/
+/-- `x` (for the game `(a,b)`) and `x'` (for `(a',b')`) allow the same lattice combinations. -/
 def SameClass (a b a' b' x x' : ℕ) : Prop := ∀ I J : ℕ, a * I + b * J ≤ x ↔ a' * I + b' * J ≤ x'
 
 lemma SameClass.le_iff {a b a' b' x x' : ℕ} (h : SameClass a b a' b' x x') (I J : ℕ) :
@@ -31,7 +31,7 @@ lemma SameClass.sub {a b a' b' x x' : ℕ} (h : SameClass a b a' b' x x') (i j :
   · intro hh; have := key.1 (by omega); omega
   · intro hh; have := key.2 (by omega); omega
 
-/-- **Class transfer.**  Positions of two games that admit the same lattice combinations in each
+/-- **Class transfer.**  Positions of two games that allow the same lattice combinations in each
 coordinate have the same Sprague–Grundy value. -/
 theorem class_transfer {a b a' b' : ℕ} {G G' : ℕ → ℕ → ℕ} (hG : IsSG a b G) (hG' : IsSG a' b' G') :
     ∀ x y x' y', SameClass a b a' b' x x' → SameClass a b a' b' y y' → G x y = G' x' y' := by
