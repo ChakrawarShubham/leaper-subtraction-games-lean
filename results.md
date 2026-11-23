@@ -102,16 +102,6 @@ Numerical check before the proof: `experiments/three_reduce.py`, 230 pairs (`a �
 (`conjectures.md`). The diagonal period is proved only inside the band `|x−y| ≤ 2(b−a)`. Novelty is not established: the
 P-positions and the translation vectors for outcomes are already in LSY Prop. 47 (see `novelty_report.md`).
 
-## Addendum (2026-11-23): two-move games in any dimension
-```lean
-theorem vecTwoMove_sg {ι : Type*} [Fintype ι] (u v : ι → ℕ) (hu : u ≠ 0) (hv : v ≠ 0) :
-    ∃! G : (ι → ℕ) → ℕ, IsSG u v G ∧ ∀ x, G x = Φ u v x
-```
-Same formula and proof as `TwoMove.twoMove_sg`, with pointwise vector arithmetic (`lean/src/VecTwoMove.lean`, 464 lines,
-compiles in ≈4 s). Axioms `[propext, Classical.choice, Quot.sound]`. Non-vacuity: `demo/VecAxioms.lean` compares the recursive
-`sg` with `Φ` on a 6×6×6 box for `u=(1,2,0)`, `v=(2,0,1)` (no mismatches); a sample row also matches an independent Python
-brute force. Known ingredients: DET Lemma 3.2 and LSY Lemma 2 hold in any dimension, so this is a routine extension.
-
 ---
 
 # Addendum (2026-11-23): two-move games in any dimension
@@ -128,4 +118,6 @@ theorem Φ_fin2 (a b c d : ℕ) (hu : 0 < a + b) (hv : 0 < c + d) (x y : ℕ) :
 `Ψ` as in 2-D. Same proof as `TwoMove` (periodicity along `u+v`, forced chains), with coordinate arithmetic done pointwise.
 `Φ_fin2` shows the 2-D theorem is the case `ι = Fin 2`. Non-vacuity: `demo/VecAxioms.lean` evaluates the recursive `sg` and `Φ`
 for `u = (1,2,0)`, `v = (2,0,1)` on the 6×6×6 box: no mismatches. All three theorems depend only on
-`[propext, Classical.choice, Quot.sound]`; `bash scripts/verify_lean.sh` passes (2026-11-23).
+`[propext, Classical.choice, Quot.sound]`; `bash scripts/verify_lean.sh` passes (2026-11-23). A sample row also matches an
+independent Python brute force. Known ingredients (DET Lemma 3.2, LSY Lemma 2) already hold in any dimension, so this is a
+routine extension.
