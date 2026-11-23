@@ -5,7 +5,7 @@ import GameProof.ThreeReduce
 
 * `sat`: once `y ≥ b·⌊x/a⌋` the second coordinate no longer matters (`G(x,y) = G(x,y')`).
 * `window`: a table satisfying the mex rule on a rectangle `[0,X) × [0,Y)` equals `G` there.
-* `certified`: if a table (packed in base 4 into one natural number `T`) passes the decidable checks
+* `certifiedD` / `certified`: if a table (any function `D`, or one packed in base 4 into a natural number `T`) passes the decidable checks
   `hwin, hsat, h1, h2, h3`, then for every Sprague–Grundy function `G` of the game the translation
   statement `(A)` and the band statement `(B)` of `ThreeReduce.lean` hold for **all** positions.
 -/
@@ -101,22 +101,19 @@ lemma window (hG : IsSG a b G) (ha : 0 < a) {D : ℕ → ℕ → ℕ} {X Y : ℕ
       · exact ⟨x - (a + b), y - (a + b), Or.inr (Or.inr ⟨h1, h2, rfl, rfl⟩),
           by rw [ih _ (by omega) (x - (a + b)) (y - (a + b)) rfl (by omega) (by omega)]; exact e⟩
 
-/-- Entry `(x,y)` of the table packed into `T` (base 4, row length `Y`). -/
-def tab (T Y x y : ℕ) : ℕ := T / 4 ^ (x * Y + y) % 4
-
-/-- **Certified structure theorem.**  All hypotheses are decidable statements about the literal
-table `T`. -/
-theorem certified (a b p r X Y Y1 T : ℕ) (ha : 0 < a) (hab : a ≤ b) (hp : a + b ≤ p)
-    (hr : p + 2 * (b - a) ≤ r)
+/-- **Certified structure theorem**, for an arbitrary table function `D`.  All hypotheses are
+decidable statements about `D`. -/
+theorem certifiedD (a b p r X Y Y1 : ℕ) (D : ℕ → ℕ → ℕ) (ha : 0 < a) (hab : a ≤ b)
+    (hp : a + b ≤ p) (hr : p + 2 * (b - a) ≤ r)
     (hX : 3 * p + r + (a + b) ≤ X)
     (hY : Y1 + r + 1 ≤ Y ∧ 2 * p + 2 * r + (a + b) + (b - a) ≤ Y ∧ a + b ≤ Y1)
-    (hwin : ∀ x, x < X → ∀ y, y < Y → OK a b (tab T Y) x y)
+    (hwin : ∀ x, x < X → ∀ y, y < Y → OK a b D x y)
     (hsat : ∀ x, x < a + b → b * (x / a) ≤ Y1 ∧ b * ((x + p) / a) ≤ Y1 + r)
-    (h1 : ∀ x, x < a + b → ∀ y, y < Y1 + 1 → x ≤ y → tab T Y (x + p) (y + r) = tab T Y x y)
+    (h1 : ∀ x, x < a + b → ∀ y, y < Y1 + 1 → x ≤ y → D (x + p) (y + r) = D x y)
     (h2 : ∀ x, x < 2 * p + r + (a + b) → ∀ y, y < 2 * p + r + (a + b) + (b - a) →
-      a + b ≤ x → x ≤ y → y < x + (b - a) → tab T Y (x + p) (y + r) = tab T Y x y)
+      a + b ≤ x → x ≤ y → y < x + (b - a) → D (x + p) (y + r) = D x y)
     (h3 : ∀ x, x < 2 * p + b → ∀ y, y < 2 * p + b + (r - p) →
-      p ≤ x → x ≤ y → y < x + (r - p) → tab T Y (x + (p + r)) (y + (p + r)) = tab T Y x y)
+      p ≤ x → x ≤ y → y < x + (r - p) → D (x + (p + r)) (y + (p + r)) = D x y)
     {G : ℕ → ℕ → ℕ} (hG : IsSG a b G) :
     (∀ x y, x ≤ y → G (x + p) (y + r) = G x y) ∧
     (∀ x y, p ≤ x → x ≤ y → y < x + (r - p) → G (x + (p + r)) (y + (p + r)) = G x y) := by
@@ -139,5 +136,25 @@ theorem certified (a b p r X Y Y1 T : ℕ) (ha : 0 < a) (hab : a ≤ b) (hp : a 
     intro x y hx1 hx2 hxy hd
     rw [win (x + (p + r)) (y + (p + r)) (by omega) (by omega), win x y (by omega) (by omega)]
     exact h3 x hx2 y (by omega) hx1 hxy hd
+
+/-- Entry `(x,y)` of the table packed into `T` (base 4, row length `Y`). -/
+def tab (T Y x y : ℕ) : ℕ := T / 4 ^ (x * Y + y) % 4
+
+/-- `certifiedD` for a table packed into one natural number. -/
+theorem certified (a b p r X Y Y1 T : ℕ) (ha : 0 < a) (hab : a ≤ b) (hp : a + b ≤ p)
+    (hr : p + 2 * (b - a) ≤ r)
+    (hX : 3 * p + r + (a + b) ≤ X)
+    (hY : Y1 + r + 1 ≤ Y ∧ 2 * p + 2 * r + (a + b) + (b - a) ≤ Y ∧ a + b ≤ Y1)
+    (hwin : ∀ x, x < X → ∀ y, y < Y → OK a b (tab T Y) x y)
+    (hsat : ∀ x, x < a + b → b * (x / a) ≤ Y1 ∧ b * ((x + p) / a) ≤ Y1 + r)
+    (h1 : ∀ x, x < a + b → ∀ y, y < Y1 + 1 → x ≤ y → tab T Y (x + p) (y + r) = tab T Y x y)
+    (h2 : ∀ x, x < 2 * p + r + (a + b) → ∀ y, y < 2 * p + r + (a + b) + (b - a) →
+      a + b ≤ x → x ≤ y → y < x + (b - a) → tab T Y (x + p) (y + r) = tab T Y x y)
+    (h3 : ∀ x, x < 2 * p + b → ∀ y, y < 2 * p + b + (r - p) →
+      p ≤ x → x ≤ y → y < x + (r - p) → tab T Y (x + (p + r)) (y + (p + r)) = tab T Y x y)
+    {G : ℕ → ℕ → ℕ} (hG : IsSG a b G) :
+    (∀ x y, x ≤ y → G (x + p) (y + r) = G x y) ∧
+    (∀ x y, p ≤ x → x ≤ y → y < x + (r - p) → G (x + (p + r)) (y + (p + r)) = G x y) :=
+  certifiedD a b p r X Y Y1 (tab T Y) ha hab hp hr hX hY hwin hsat h1 h2 h3 hG
 
 end ThreeMove

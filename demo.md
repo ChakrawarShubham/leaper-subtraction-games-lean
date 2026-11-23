@@ -70,3 +70,13 @@ count `Lr` near the origin; Lean-verified (`ThreeMove.threeMove_main`).
 python experiments/three_reduce.py                                                   # 230 pairs, 0 failures
 (cd lean/GameProof && lake env lean /home/ubuntu/shubham/test_math/demo/ThreeAxioms.lean)
 ```
+
+## (optional, +2 min) Beyond `b ≤ 2a`: one game at a time, certified
+For `b > 2a` there is no general formula yet, but `ThreeMove.reduce` turns the structure of each game into a finite check that
+Lean's kernel runs itself.
+```bash
+python scripts/gen_three_cert.py 1 6 --rows          # writes lean/src/ThreeInst_1_6.lean (table + theorem)
+bash scripts/verify_three_instances.sh 1 6           # "ok ThreeInst_1_6"
+python experiments/three_linear_structure.py         # the three conjectured rules on 105 games, 0 failures (~1 min)
+```
+Talking point: `three_1_5` solves a game that the 2024 paper shows only as a picture.

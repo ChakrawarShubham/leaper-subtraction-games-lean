@@ -1,5 +1,1 @@
-lean/src/ThreeInst_5_40.lean m=4 p=80 r=325 X=610 Y=961 Y1=635 cells=586210
-stopped by hand after 46 min at ~200 GB RSS (memory pressure on the machine); not verified
-Command exited with non-zero status 143
-ThreeInst_5_40 wall=2773.39s rss=186353380KB
-ThreeInst_5_40 exit=143
+lean/src/ThreeInst_5_40.lean (rows) m=4 p=80 r=325 X=610 Y=961 Y1=635 cells=586210

@@ -16,4 +16,6 @@ echo "== two-move game in any dimension (lean/src/VecTwoMove.lean)"
 (cd "$HERE/lean/GameProof" && lake env lean "$HERE/demo/VecAxioms.lean" 2>&1 | grep -E "error|depends on axioms|^\[" )
 echo "== three-move game, linear regimes: reduction theorem and certified instances (1,3), (1,4), (1,5)"
 (cd "$HERE/lean/GameProof" && lake env lean "$HERE/demo/ThreeCertAxioms.lean" 2>&1 | grep -E "error|depends on axioms" )
+echo "== every main theorem in one file (demo/AllTheorems.lean)"
+(cd "$HERE/lean/GameProof" && lake env lean "$HERE/demo/AllTheorems.lean" 2>&1 | grep -E "error|depends on axioms" )
 echo "== OK"

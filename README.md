@@ -21,18 +21,36 @@ periodicity along `u+v` (Danai–Ellis–Thanatipanonda 2026, Lemma 3.2). No pap
 paper was read, and a forward-citation search of LSY (Semantic Scholar, OpenCitations, Crossref, and an arXiv full-text sweep of 21 game
 papers) found nothing. But given DET's lemma the proof is short. Assessment: **potentially new, modest**. See `novelty_report.md`.
 
-## Update (2026-11-23): three-move game
-Adding the move `(a+b, a+b)` gives the game `T(a,b)`. For `a ≤ b ≤ 2a` its nim-values are now Lean-verified
-(`ThreeMove.threeMove_main` in `lean/src/Three*.lean`): they equal an explicit threshold count `Lr` near the origin and are
-invariant under the shift `(2a+b, a+2b)` on and above the diagonal band, giving diagonal period `3(a+b)`. The two-move theorem is
-also proved in every finite dimension (`VecTwoMove.vecTwoMove_sg`). See the addenda in
-`results.md`, `conjectures.md`, `novelty_report.md`. `b > 2a` is conjectural. `scripts/verify_lean.sh` checks both parts.
+## What is proved (status 2026-11-23; every item is checked by Lean 4.36.0 + Mathlib v4.36.0)
+
+| # | Result | Scope | Lean name | Where |
+|---|---|---|---|---|
+| 1 | Nim-values of two-move games | every pair of non-zero moves, `ℕ²` | `TwoMove.twoMove_sg` | `Proof.lean`, `lean/src/TwoMove.lean` |
+| 2 | Same, any finite dimension | positions `ι → ℕ` | `VecTwoMove.vecTwoMove_sg`, `Φ_fin2` | `lean/src/VecTwoMove.lean` |
+| 3 | Leaper formula and band-width law | all `1 ≤ a ≤ b` | `Leaper.leaper_sg_general`, `band_outside`, `band_sharp` | `Proof.lean` |
+| 4 | Three-move game `{(a,b),(b,a),(a+b,a+b)}`: values, shift, diagonal period | all `a ≤ b ≤ 2a` | `ThreeMove.threeMove_main`, `translation`, `diag_period` | `lean/src/ThreeMove.lean` (+ `ThreeDefs`, `ThreeRM*`, `ThreeC1*`) |
+| 5 | Three-move game: reduction of the shift and band statements to a finite window | all `a ≤ b` | `ThreeMove.reduce`, `sat`, `certifiedD` | `lean/src/ThreeReduce.lean`, `ThreeCert.lean` |
+| 6 | Three-move game solved for individual games with `b > 2a` | the games listed in `results.md` | `ThreeMove.three_a_b` | `lean/src/ThreeInst_a_b.lean` |
+
+**Not proved** (tested conjectures, `conjectures.md`): items 5–6 for all `a, b` in the linear regimes at once (T2a–T2c, local
+shift rule); anything in the quadratic regimes `2ma < b < (2m+1)a`.
+
+**Where each proof lives.** `Proof.lean` is a single self-contained file for items 1 and 3 only. Items 2, 4, 5, 6 are separate
+modules in `lean/src/` and are checked by `lake build`; `demo/AllTheorems.lean` imports everything in the default build and
+prints the statement and axioms of every main theorem. Certificates other than `(1,3)`, `(1,4)`, `(1,5)` are not in the default
+build because the large ones need minutes and tens of GB each; re-check them with `scripts/verify_three_instances.sh`.
+
+**Novelty.** Items 1–4 add full nim-values to outcome results already in the literature (LSY 2024, incl. their Prop. 47; DET
+2026 Lemma 3.2). For items 5–6 no proved solution of any game with `b > 2a` was found. Not confirmed by a specialist. See
+`novelty_report.md`.
 
 ## Files
 | File | Contents |
 |---|---|
-| `Proof.lean` | standalone formal proof (1,079 lines): leaper (`Leaper`), general two-move (`TwoMove`) |
-| `lean/src/` | the same as a Lake library (`Leaper.lean`, `LeaperGeneral.lean`, `TwoMove.lean`) + toolchain/lakefile/manifest |
+| `Proof.lean` | standalone formal proof (1,079 lines) of items 1 and 3: leaper (`Leaper`), general two-move (`TwoMove`) |
+| `lean/src/` | the full Lake library (all six items) + toolchain/lakefile/manifest |
+| `demo/AllTheorems.lean` | statements and axioms of every main theorem in one file |
+| `explainer.html` | plain-language explanation (published as an artifact) |
 | `discovery.py` | reproducible exploration, counterexample searches, terminal visualization |
 | `research_log.md` | chronological record, including failures |
 | `conjectures.md` | all candidate statements, tests, status |
@@ -40,7 +58,7 @@ also proved in every finite dimension (`VecTwoMove.vecTwoMove_sg`). See the adde
 | `novelty_report.md` | literature, citation search, classification, limitations |
 | `demo.md`, `demo/Demo.lean` | 10-minute live demonstration |
 | `experiments/`, `data/` | raw exploration scripts/outputs; `data/lit/` citation-search results |
-| `scripts/` | `setup.sh`, `verify_lean.sh`, `citation_search*.py` |
+| `scripts/` | `setup.sh`, `verify_lean.sh`, `verify_three_instances.sh`, `gen_three_cert.py` (certificate generator), `citation_search*.py` |
 | `training/README.md` | fine-tuning status (deferred) and next steps |
 
 ## Reproduce
@@ -51,7 +69,8 @@ source env.sh
 python discovery.py twomove        # all two-move games: 2-D 1,176 pairs + 3-D 400 pairs, 0 mismatches, <1 s
 python discovery.py search 30      # leaper: 667.6M positions, ~3 s
 python discovery.py show 2 5 23    # visual: the diagonal band
-bash scripts/verify_lean.sh        # token audit + lake build + Proof.lean + axioms, ~20 s
+bash scripts/verify_lean.sh        # token audit + lake build + Proof.lean + axioms of all main theorems
+python scripts/gen_three_cert.py 1 6 --rows && bash scripts/verify_three_instances.sh 1 6   # certify one more game
 ```
 `lean/GameProof` is a symlink to `/mnt/gamedata2/test_math_work/lean/GameProof` (root disk had 9.5 GB free), so give
 `lake env lean` **absolute** paths, e.g. `(cd lean/GameProof && lake env lean /home/ubuntu/shubham/test_math/Proof.lean)`.
