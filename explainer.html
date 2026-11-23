@@ -96,40 +96,6 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <h1>Who wins the jumping game?</h1>
   <p class="lede">A token, a grid, two players. We found rules that name the winner from any square on an endless board, and a computer checked every step of the reasoning.</p>
 
-  <h2>What is new here</h2>
-  <div class="tiers">
-    <div class="tier new">
-      <span class="lab">Completely new, as far as we could find</span>
-      <ul>
-        <li><strong>The hidden structure of the hard games.</strong> In the three-jump game, once one jump size is more than twice the other, the 2024 research paper on this game shows only pictures and calls the case "more complex". We discovered how those boards are built: one shift on each side of the diagonal, a band along the diagonal with its own separate repeat, and a precise rule for how the two fit together.</li>
-        <li><strong>A way to solve any one of them.</strong> We proved a theorem that, for any pair of jump sizes, reduces the infinite board to a finite region a computer can check. Solving one more game now takes minutes of computer time and no new mathematics.</li>
-        <li><strong>The first such games actually solved.</strong> Each pair of jump sizes is its own game on its own infinite board. We ran the check for 60 of them (every pair with the smaller size up to 5, in the first three families) and all 60 passed. The number is a sample, not a limit: there are infinitely many of these games, and a single proof covering all of them at once is still missing.</li>
-      </ul>
-    </div>
-    <div class="tier ext">
-      <span class="lab">Known answer, taken further</span>
-      <ul>
-        <li><strong>Two-jump game.</strong> Researchers knew which squares are losing. We found and proved the full value of every square, for every pair of jumps and in any number of dimensions, and the exact width of the irregular zone near the diagonal.</li>
-        <li><strong>Three-jump game, one jump size at most twice the other.</strong> The losing squares were known, with a proof written out for one game. We proved the full values for every such game.</li>
-      </ul>
-    </div>
-    <div class="tier old">
-      <span class="lab">Already known, not ours</span>
-      <ul>
-        <li>Which squares are losing in the two cases above, and the idea that a shift can preserve them.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2>What we actually did</h2>
-  <ol>
-    <li><strong>Computed</strong> boards with hundreds of millions of squares, using nothing but the rules of the game.</li>
-    <li><strong>Spotted patterns</strong> in them and wrote each one down as an exact rule. Several first guesses were wrong.</li>
-    <li><strong>Attacked every rule</strong> with larger tests until it either broke or survived.</li>
-    <li><strong>Proved the survivors</strong> in Lean, a language where a computer checks every logical step. About 2,700 lines of proof, plus a certified table for each of the 60 games.</li>
-    <li><strong>Read the research</strong> to separate what was already known from what is new. The three boxes above are the result.</li>
-  </ol>
-
   <h2>The game</h2>
   <div class="box fig">
     <svg viewBox="0 0 236 236" width="236" height="236" role="img" aria-label="A five by five grid. A token on square 3,3 can jump to square 2,1, to square 1,2, or to square 0,0.">
@@ -187,6 +153,42 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   </div>
   <p>The computer never makes a mistake, because it knows which squares are losing. Press <strong>Show the answer</strong> to see what it sees: dark squares are losing for whoever must move from them, and every other square is winning. The whole trick is to always jump onto a dark square.</p>
   <p>The numbers 1, 2, 3 on winning squares are a finer score called the <strong>value</strong>. It matters when several boards are played at once, and it is much harder to work out than win or lose. Finding the values is what we did.</p>
+
+  <h2>What was known before</h2>
+  <p>This game has been studied by mathematicians, most recently in a 2024 research paper by Larsson, Saha and Yokoo.</p>
+  <ul>
+    <li><strong>Two jumps (A, B):</strong> they worked out which squares are losing, for every pair of jump sizes. The finer values were not worked out.</li>
+    <li><strong>Three jumps, one size at most twice the other:</strong> they described the losing squares using a shift, and wrote out the proof for one game, sizes 1 and 2. Again, no values.</li>
+    <li><strong>Three jumps, one size more than twice the other:</strong> they showed computer pictures, noted that the pattern is more complex, and proved nothing. This is the board you see under "Add jump C · sizes 1, 3" above.</li>
+  </ul>
+
+  <h2>What is new here</h2>
+  <div class="tiers">
+    <div class="tier new">
+      <span class="lab">Completely new, as far as we could find</span>
+      <ul>
+        <li><strong>The hidden structure of the hard games.</strong> In the three-jump game, once one jump size is more than twice the other, the 2024 research paper on this game shows only pictures and calls the case "more complex". We discovered how those boards are built: one shift on each side of the diagonal, a band along the diagonal with its own separate repeat, and a precise rule for how the two fit together.</li>
+        <li><strong>A way to solve any one of them.</strong> We proved a theorem that, for any pair of jump sizes, reduces the infinite board to a finite region a computer can check. Solving one more game now takes minutes of computer time and no new mathematics.</li>
+        <li><strong>The first such games actually solved.</strong> Each pair of jump sizes is its own game on its own infinite board. We ran the check for 60 of them (every pair with the smaller size up to 5, in the first three families) and all 60 passed. The number is a sample, not a limit: there are infinitely many of these games, and a single proof covering all of them at once is still missing.</li>
+      </ul>
+    </div>
+    <div class="tier ext">
+      <span class="lab">Known answer, taken further by us</span>
+      <ul>
+        <li><strong>Two-jump game.</strong> Researchers knew which squares are losing. We found and proved the full value of every square, for every pair of jumps and in any number of dimensions, and the exact width of the irregular zone near the diagonal.</li>
+        <li><strong>Three-jump game, one jump size at most twice the other.</strong> The losing squares were known, with a proof written out for one game. We proved the full values for every such game.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What we actually did</h2>
+  <ol>
+    <li><strong>Computed</strong> boards with hundreds of millions of squares, using nothing but the rules of the game.</li>
+    <li><strong>Spotted patterns</strong> in them and wrote each one down as an exact rule. Several first guesses were wrong.</li>
+    <li><strong>Attacked every rule</strong> with larger tests until it either broke or survived.</li>
+    <li><strong>Proved the survivors</strong> in Lean, a language where a computer checks every logical step. About 2,700 lines of proof, plus a certified table for each of the 60 games.</li>
+    <li><strong>Read the research</strong> to separate what was already known from what is new. The three boxes above are the result.</li>
+  </ol>
 
   <h2>The finding</h2>
   <p class="big">The board looks chaotic, but it is built from one finite tile, copied forever.</p>
