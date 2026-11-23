@@ -87,6 +87,11 @@ include $T(a,b)$.
 In dimension one, the game with moves $\{a,b,a+b\}$ is treated in \emph{Winning Ways}~\cite{WW}, and Larsson and
 Manabe~\cite{LM} recently determined its nim-values in what they call the primitive quadratic regime.
 
+The game $T(a,b)$ can also be read as a game of king moves on a Young diagram (Remark~\ref{r:king}). Gottlieb, Krnc and
+Mur\v{s}i\v{c}~\cite{GKM} study king moves on Young diagrams; they give the nim-values for rectangles (a result of
+Berlekamp) and for some staircases with square steps, and remark that general staircases may be out of reach. The
+diagrams arising from $T(a,b)$ are not among the families they treat.
+
 \subsection{Results}
 All results below except item (6) are proved in Lean (Section~\ref{s:lean}). Write $c=b-a$.
 
@@ -121,8 +126,8 @@ respective ranges other than $3a\le b\le 4a$, a local rule describing how values
 classification of the games with $3a<b<4a$ into five shapes.
 
 \subsection{On novelty}\label{ss:novelty}
-We searched for the statements above in~\cite{LSY}, \cite{DET}, the papers citing them that we could find, and recent
-arXiv submissions on subtraction games (November 2026), and did not find them. The search was not exhaustive and no
+We searched for the statements above in~\cite{LSY}, \cite{DET}, \cite{LM}, \cite{GKM}, the papers citing them that we could
+find, and recent arXiv submissions on subtraction games (November 2026), and did not find them. The search was not exhaustive and no
 specialist has yet reviewed the claim. Items (1)--(3) are refinements of known outcome results, and item (1) in
 particular is a short step from~\cite{DET}. To our knowledge items (4)--(7) contain the first proved solutions of
 games $T(a,b)$ with $b>2a$. A formal proof establishes correctness, not novelty.
@@ -144,6 +149,13 @@ $\G(x)=\G(x')$.
 \end{lemma}
 
 For $T(a,b)$ the move set is symmetric under exchanging coordinates, hence $\G(x,y)=\G(y,x)$.
+
+\begin{remark}[king moves on a Young diagram]\label{r:king}
+The positions reachable from $P=(x,y)$ in $T(a,b)$ are the points $P-Iu-Jv$ with $(I,J)$ in
+$R(P)=\{(I,J)\in\N^2: aI+bJ\le x,\ bI+aJ\le y\}$, and a move increases $I$, or $J$, or both, by one. So $\G(P)$ is the value, at
+the corner cell, of the game in which a king steps right, up or diagonally inside the Young diagram $R(P)$, a region cut out
+by two lines of slopes $-a/b$ and $-b/a$. We do not use this description in the proofs.
+\end{remark}
 Throughout, $u=(a,b)$, $v=(b,a)$, $s=u+v$ and $c=b-a$.
 
 \section{Two-move games}
@@ -592,7 +604,12 @@ admissible $X_0$ is $p$ in $61$ games and never exceeds $p+0.35\,q$. Here $q=(a+
 quadratically with the moves, in contrast to $(2m+1)(a+b)$ in the linear ranges; a similar contrast is known for the
 one-heap game~\cite{LM}. Together with Conjecture~\ref{cj:AB}, this would give a translation vector for every $b>2a$:
 $2m\,u+v$ in the linear ranges and \eqref{e:wq} in the others, the two agreeing up to the factor $a$ where the ranges meet.
-We do not know why the factor $a$ and the margin $D$ appear.
+One consistency check is available: far above the diagonal, Theorem~\ref{t:sat} shows that $\G(x,y)$ is the value of the
+one-heap game $\{a,b,a+b\}$ at $x$, so the first coordinate of any translation vector must be a multiple of the period of
+that game. For the $140$ coprime pairs with $a\le 9$ and $2a<b\le 7a$ we computed that period, and it equals the first
+coordinate $p$ of our vector in every case ($2ma+b$ in the linear ranges, $a(3b-2ma)$ in the others); for $2a<b<3a$ this
+agrees with the heap period $a(3b-2a)$ of~\cite{LM}, and for $(a,b)=(2,5)$ with the period $22$ noted in~\cite{LSY}.
+We do not know why the margin $D$ appears.
 
 \section{Formalization}\label{s:lean}
 
@@ -643,6 +660,9 @@ A~K~Peters, 2001--2004 (1st ed.\ Academic Press, 1982).
 
 \bibitem{DET} A.~Danai, P.~Ellis and T.~A. Thanatipanonda, Two dimensional subtraction--transfer games, preprint,
 arXiv:2602.14325v2, 2026.
+
+\bibitem{GKM} E.~Gottlieb, M.~Krnc and P.~Mur\v{s}i\v{c}, Impartial chess on integer partitions, preprint,
+arXiv:2501.14640, 2025.
 
 \bibitem{Golomb} S.~W. Golomb, A mathematical investigation of games of ``take-away'', \emph{J.~Combinatorial Theory}
 \textbf{1} (1966), 443--458.

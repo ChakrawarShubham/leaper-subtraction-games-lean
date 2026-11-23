@@ -102,3 +102,39 @@ diagonal period of the band, the 1↔3 swap rule, the reduction of these stateme
 any single game with `b > 2a`. Classification **C** for the reduction theorem and the certified instances (including `(1,5)`,
 one of LSY's two pictured games); the general statements T2a–T2c are conjectures. No search beyond the one of 2026-11-23 was run.
 `(2,5)` lies in a quadratic regime and is **not** covered.
+
+## Addendum (2026-11-23, night): second search, after the `b > 2a` results
+
+**Bottom line.** Still classification **C** for everything with `b > 2a`: no paper found states or proves a translation,
+a period, or nim-values for any game `{(a,b),(b,a),(a+b,a+b)}` with `b > 2a`. One related line of work was found that had been
+missed (king moves on Young diagrams); it does not contain our results. Not confirmed by a specialist.
+
+**What was searched (this round).**
+- 5 web searches (2 extended): the exact move set with "nim-values"; papers citing LSY with "three-move" / "b > 2a";
+  two-dimensional subtraction + periodicity/translation/diagonal; king-move game on Young diagrams; one-heap `{a,b,a+b}`.
+- arXiv API, 8 queries sorted by date (vector subtraction; subtraction game + two-dimensional; subtraction games + nim-values;
+  additive subtraction; three-move + subtraction; Larsson + subtraction; subtraction-transfer; symmetric additive).
+- Forward citations via OpenAlex: LSY is cited by 4 works (Larsson–Saha survey; DET; *Generalizing OOOOOOB*; *On the
+  Complexity of Recurrence Evaluation*), plus one more listed only by Semantic Scholar (arXiv:2611.27343, exact slow 2-Nim,
+  remoteness; abstract read, unrelated). DET: 1 citing work (unrelated). Larsson–Manabe: 4 citing works, all one-heap.
+  Gottlieb–Krnc–Muršič: 3 citing works, none on king moves in wedge-shaped diagrams. Semantic Scholar was rate-limited for
+  three of four queries.
+- Papers opened and read in the relevant parts: Gottlieb–Krnc–Muršič (arXiv:2501.14640), Sánchez Galán–Xu (arXiv:2611.27343,
+  abstract and introduction), Manabe (arXiv:2609.05358, abstract and introduction).
+
+**New related work.**
+| Paper | What it does | Relation to ours |
+|---|---|---|
+| Gottlieb, Krnc, Muršič, *Impartial Chess on Integer Partitions*, arXiv:2501.14640 (2025) | King moves `(0,1),(1,0),(1,1)` on Young diagrams: nim-values for rectangles (Berlekamp, Thm 3.8), for staircases with `r×r` steps, `r` even (Lemma 3.14); says nim-values of generalized staircases "might be out of reach for King" | `T(a,b)` **is** a king game on the Young diagram `{aI+bJ ≤ x, bI+aJ ≤ y}` (checked numerically, 2,000 positions, 0 mismatches). Their families (rectangles, uniform staircases) are different from these two-slope diagrams. Must be cited; now in the paper. |
+| Manabe, *Purely Periodic Three-move Subtraction Games*, arXiv:2609.05358 (2026) | One heap, `{a,b,c}`, mostly `c ≠ a+b` | One-dimensional only. |
+| LSY §4 (one heap `{2,5,7}`) | notes period 22 | Equals the first coordinate of our vector `(22,34)` for `(2,5)`. Consistent, as it must be. |
+
+**Consistency check added.** Far above the diagonal `G(x,y)` is the one-heap value of `{a,b,a+b}` at `x` (Lean: `sat`), so
+the first coordinate of a translation must be a multiple of the one-heap period. Computed for 140 coprime pairs
+(`a ≤ 9`, `2a < b ≤ 7a`): the least one-heap period equals our `p` in all 140. For `2a < b < 3a` this is Larsson–Manabe's
+heap period `(3δ+a)a` with `δ = b−a`.
+
+**What could still make this known.** (i) Unpublished or in-preparation work by the LSY/Larsson–Manabe group: they are
+actively publishing on `{a,b,a+b}` in 2026 and the two-dimensional version is a natural next step. This is the main risk and
+only a direct question settles it. (ii) Results phrased as king games on partitions that I did not find. (iii) Google Scholar
+and books were not searched.
