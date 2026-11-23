@@ -91,3 +91,14 @@ theirs for outcomes. Our additions are (i) the full nim-values, (ii) the exact v
 general proof, machine-checked, where LSY prove one instance and sketch the rest. A paper should present it this way, citing
 Prop. 47 prominently. The open `b > 2a` regimes, which LSY flag as complex, remain the more substantial target.
 Limitations as before: no Google Scholar, no books checked, no specialist consulted.
+
+## Addendum (2026-11-23, evening): three-move game for `b > 2a`
+
+Prior work: LSY show pictures of `(a,b) = (1,5)` and `(2,5)` (Fig. 16, 18), say these "have more complexity" and "settle in
+periodic patterns" by visual inspection, and give no statement or proof; their Conjecture 49 only asserts that an outcome
+segmentation exists. Larsson–Manabe 2026 solve the one-heap game `{a,b,a+b}` for `2a < b < 3a`, coprime case.
+Not found in the papers read or in the searches listed above: the translation `2m·u+v` on and above the diagonal, the separate
+diagonal period of the band, the 1↔3 swap rule, the reduction of these statements to a finite window, or a proved solution of
+any single game with `b > 2a`. Classification **C** for the reduction theorem and the certified instances (including `(1,5)`,
+one of LSY's two pictured games); the general statements T2a–T2c are conjectures. No search beyond the one of 2026-11-23 was run.
+`(2,5)` lies in a quadratic regime and is **not** covered.
