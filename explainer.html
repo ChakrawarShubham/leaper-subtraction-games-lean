@@ -173,7 +173,7 @@ table.cmp td, table.cmp th { vertical-align: top; }
       <span><i class="sw" style="background:var(--v1)"></i>1</span>
       <span><i class="sw" style="background:var(--v2)"></i>2</span>
       <span><i class="sw" style="background:var(--v3)"></i>3</span>
-      <span><i class="ring" style="box-shadow:0 0 0 3px var(--ok)"></i>the token's twin (see part 8)</span>
+      <span><i class="ring" style="box-shadow:0 0 0 3px var(--ok)"></i>the token's copy (see part 5)</span>
     </div>
     <p id="explain"></p>
   </div>
@@ -195,15 +195,39 @@ table.cmp td, table.cmp th { vertical-align: top; }
   <p><strong>Below the dashed line</strong> the board is a mirror image of the part above it. Fold along the dashed line and the two halves match.</p>
   <p><strong>One catch.</strong> In a narrow stripe right next to the diagonal, this copying is not enough. The stripe has its own rule: its numbers repeat every 20 squares as you walk along the diagonal. Copying, mirroring and the stripe rule together reach every square on the board.</p>
 
-  <h2>6. Easy games and hard games</h2>
-  <p>How well the copying works depends on the two jump sizes.</p>
-  <ul>
-    <li><strong>Easy:</strong> the big size is at most double the small size, like 1 and 2. Copying and mirroring alone cover the whole board. There is no awkward stripe.</li>
-    <li><strong>Hard:</strong> the big size is more than double the small size, like 1 and 3. The stripe appears, and it gets more complicated as the sizes change.</li>
-  </ul>
-  <p>The switch happens exactly at double. We can prove it works up to double, and we can see it stop working after that. We do not have a simple reason for why "double" is the exact spot.</p>
+  <h2>6. Three kinds of game</h2>
+  <p>What kind of board you get depends on one number, the <strong>ratio</strong>: the big size divided by the small size. Sizes 1 and 3 have ratio 3. Sizes 2 and 5 have ratio 2.5.</p>
+  <div class="tablewrap"><table class="cmp">
+    <thead><tr><th>Ratio</th><th>Kind</th><th>Example</th><th>What the copying does</th></tr></thead>
+    <tbody>
+      <tr><td>1 to 2</td><td><strong>Easy</strong></td><td>sizes 1 and 2</td><td>Copying and mirroring cover the whole board. No stripe is left over.</td></tr>
+      <tr><td>3 to 4, 5 to 6, 7 to 8, …</td><td><strong>Hard</strong></td><td>sizes 1 and 3</td><td>Copying works on and above the diagonal. A stripe next to the diagonal is left over.</td></tr>
+      <tr><td>2 to 3, 4 to 5, 6 to 7, …</td><td><strong>Hardest</strong> (the in-between games)</td><td>sizes 2 and 5</td><td>Copying only starts a few squares above the diagonal, and the copies are far apart.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Why only the ratio matters.</strong> Double both sizes and you get the same game with every distance doubled: sizes 2 and 6 play exactly like sizes 1 and 3. We proved this.</p>
+  <p>The first change happens exactly at ratio 2, where the big size is double the small one. We can prove the easy rule works up to there and see it stop working after. We do not have a simple reason why 2 is the exact spot.</p>
 
-  <h2>7. What was known, and what we added</h2>
+  <h2>7. The formula: where is the copy?</h2>
+  <p>Part 5 showed that a far-away square is a copy of a nearer one. The main thing we found is a recipe that says <strong>how far away the copy is</strong>, for every game.</p>
+  <p>Two building blocks. An <strong>A-step</strong> goes the small size to the right and the big size up. A <strong>B-step</strong> goes the big size to the right and the small size up.</p>
+  <div class="tablewrap"><table class="cmp">
+    <thead><tr><th>Kind of game</th><th>Recipe for the copy</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Easy and hard</strong></td><td>Round the ratio up to the next even number. Take that many A-steps, then one B-step.</td><td>Sizes 1 and 3: ratio 3, so 4 A-steps and 1 B-step. That is <strong>7 right, 13 up</strong>.</td></tr>
+      <tr><td><strong>Hardest</strong> (in-between)</td><td>Many more steps. How many depends on both sizes; the exact rule is in the notes at the end.</td><td>Sizes 2 and 5: 6 A-steps and 2 B-steps. That is <strong>22 right, 34 up</strong>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>At the ratios where one kind of game turns into the next (2, 3, 4, 5, …) the in-between recipe turns into the other recipe repeated a few times. So it is really one pattern, not two.</p>
+  <p><strong>What it is good for.</strong> Take sizes 1 and 3 and the square 707 across, 1313 up. Is it a winning square?</p>
+  <ul>
+    <li><strong>Without the formula:</strong> fill in about 900,000 squares, one by one, from the corner outwards.</li>
+    <li><strong>With the formula:</strong> 707 is 101 × 7 and 1313 is 101 × 13. So stepping back by "7 left, 13 down" 101 times lands exactly on the corner. The corner is a losing square, so (707, 1313) is a losing square too. One division, done.</li>
+  </ul>
+  <p>The stripe next to the diagonal follows from the same two numbers: it repeats after 7 + 13 = 20 squares for sizes 1 and 3, and after 22 + 34 = 56 squares for sizes 2 and 5.</p>
+  <p><span class="tagp pv">Proved</span> for all easy games, for all hard games with ratio up to 20, and for 12 of the hardest games. <span class="tagp ts">Tested</span> on 95 more of the hardest games, with no failure.</p>
+
+  <h2>8. What was known, and what we added</h2>
   <p>Two labels are used below. <span class="tagp pv">Proved</span> means a computer checked every step, so it is certain. <span class="tagp ts">Tested</span> means it was right every time we tried, but there is no proof yet, so it could still be wrong.</p>
   <div class="tablewrap"><table class="cmp">
     <thead><tr><th>Game</th><th>Known before (2024 research paper)</th><th>What we added</th></tr></thead>
@@ -215,7 +239,7 @@ table.cmp td, table.cmp th { vertical-align: top; }
   </table></div>
   <p>60 of the solved games have a big size that is 3 to 4, 5 to 6, or 7 to 8 times the small size. The other 12 come from the ratios in between (2 to 3, 4 to 5, or 6 to 7 times). Those in-between games looked as if they had no copy rule. They do have one, but it only works a few squares above the diagonal, and the copies are much further apart. Sizes 2 and 5 is one of them.</p>
 
-  <h2>8. The surprise: endless games, five pictures</h2>
+  <h2>9. The surprise: endless games, five pictures</h2>
   <p>Each pair of sizes is its own game, so you would expect each to have its own board. Here are three hard games.</p>
   <div class="box">
     <div class="pics">
@@ -236,26 +260,26 @@ table.cmp td, table.cmp th { vertical-align: top; }
     </svg>
     <p>For every game with ratio between 3 and 4, find the ratio on this line. The piece it lands in tells you which of five pictures the board is.</p>
   </div>
-  <p><span class="tagp ts">Tested</span> We worked out the five pictures from 108 games. Then we used them to predict 33 bigger games we had never computed. All 33 came out exactly right. It is still not proved that this works for every game.</p>
+  <p><span class="tagp pv">Proved</span> We first worked out the five pictures from 108 games and used them to predict 33 bigger games we had never computed. All 33 came out exactly right. Later a solver program checked the five pictures for every possible pair of sizes with ratio between 3 and 4, so this is no longer a guess.</p>
   <p><span class="tagp pv">Proved</span> We did prove why two games can share a picture at all: a board only depends on how the two sizes compare with each other, not on how big they are.</p>
 
-  <h2>9. Why "tested" findings still count</h2>
+  <h2>10. Why "tested" findings still count</h2>
   <ul>
-    <li><strong>They made a risky prediction and got it right.</strong> If the five-pictures idea were wrong, some of those 33 unseen boards would almost surely have come out different.</li>
+    <li><strong>They made a risky prediction and got it right.</strong> If the five-pictures idea were wrong, some of those 33 unseen boards would almost surely have come out different. That finding has since been proved.</li>
     <li><strong>They tell the next person exactly what to prove.</strong> Before, the hard games were "complicated pictures". Now there is a short, exact list of statements waiting for a proof.</li>
   </ul>
   <p>But tested is not proved. One of our own early formulas passed every test on the easy sizes and then failed on all 1,260 harder ones we tried. Only a proof rules out that kind of surprise.</p>
 
-  <h2>10. Does this matter?</h2>
+  <h2>11. Does this matter?</h2>
   <ul>
     <li><strong>Not for daily life.</strong> It is a puzzle in pure mathematics. It does not help build or cure anything.</li>
-    <li><strong>It answers something researchers left open.</strong> No hard game was solved before. Now 60 are.</li>
-    <li><strong>It found hidden order.</strong> Something that looked endless and messy seems to come down to five pictures.</li>
+    <li><strong>It answers something researchers left open.</strong> No hard game was solved before. Now 72 are, plus nine whole families of them.</li>
+    <li><strong>It found hidden order.</strong> Boards that looked endless and messy follow one copy recipe, and for ratio 3 to 4 they come down to five pictures.</li>
     <li><strong>How it was done is new.</strong> An AI system and one person did the computing, guessing and proving in one day, and a separate program checked every proof.</li>
   </ul>
   <p>It is not a famous problem and there is no prize. It is a small, real piece of new mathematics, carefully checked.</p>
 
-  <h2>11. Still unknown</h2>
+  <h2>12. Still unknown</h2>
   <ul>
     <li>One proof that covers all hard games at once. Today nine whole ranges of ratios (3 to 4, 5 to 6, up to 19 to 20) are each proved in one go. Ranges beyond 20, and the in-between ranges, are solved one game at a time.</li>
     <li>Why the in-between games (ratio between 2 and 3, 4 and 5, or 6 and 7) need a gap above the diagonal before the copy rule works, and why their copies are so far apart.</li>
@@ -469,7 +493,7 @@ table.cmp td, table.cmp th { vertical-align: top; }
     el.innerHTML = html;
   })();
 
-  /* ---------- part 8: three boards drawn as pictures ---------- */
+  /* ---------- part 9: three boards drawn as pictures ---------- */
   function picture(id, pa, pb) {
     var cv = document.getElementById(id); if (!cv || !cv.getContext) return;
     var L = 6 * (pa + pb), T = table(pa, pb, 3, L, L), ctx = cv.getContext('2d'), k = cv.width / L;
