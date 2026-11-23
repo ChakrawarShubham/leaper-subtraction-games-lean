@@ -63,8 +63,8 @@ argument and chain analysis.
 - Lean: `lake build` 18,258 jobs OK; standalone `Proof.lean` ≈18 s.
 
 ## Not claimed
-- Novelty is not established (see `novelty_report.md`). The general-dimension (`ℕⁿ`) version is checked numerically in 3-D
-  only, **not** proved in Lean (the Lean proof is for `ℕ²`).
+- Novelty is not established (see `novelty_report.md`). (Update 2026-11-23: the general-dimension version is now proved,
+  `VecTwoMove.vecTwoMove_sg` in `lean/src/VecTwoMove.lean`, positions `ι → ℕ` for any finite `ι`.)
 - The `decide +kernel` board check was inconclusive and is not counted.
 - **No fine-tuning was performed** (deferred by the user; `training/README.md`).
 
@@ -101,3 +101,13 @@ Numerical check before the proof: `experiments/three_reduce.py`, 230 pairs (`a �
 **Not proved:** anything for `b > 2a`. The period law and the translation `2m·u+v` for higher regimes are tested conjectures
 (`conjectures.md`). The diagonal period is proved only inside the band `|x−y| ≤ 2(b−a)`. Novelty is not established: the
 P-positions and the translation vectors for outcomes are already in LSY Prop. 47 (see `novelty_report.md`).
+
+## Addendum (2026-11-23): two-move games in any dimension
+```lean
+theorem vecTwoMove_sg {ι : Type*} [Fintype ι] (u v : ι → ℕ) (hu : u ≠ 0) (hv : v ≠ 0) :
+    ∃! G : (ι → ℕ) → ℕ, IsSG u v G ∧ ∀ x, G x = Φ u v x
+```
+Same formula and proof as `TwoMove.twoMove_sg`, with pointwise vector arithmetic (`lean/src/VecTwoMove.lean`, 405 lines,
+compiles in ≈4 s). Axioms `[propext, Classical.choice, Quot.sound]`. Non-vacuity: `demo/VecAxioms.lean` compares the recursive
+`sg` with `Φ` on a 6×6×6 box for `u=(1,2,0)`, `v=(2,0,1)` (no mismatches); a sample row also matches an independent Python
+brute force. Known ingredients: DET Lemma 3.2 and LSY Lemma 2 hold in any dimension, so this is a routine extension.

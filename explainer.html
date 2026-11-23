@@ -174,9 +174,10 @@ footer { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
   <h2>6. What is new, and what is not</h2>
   <ul>
     <li><strong>Already known:</strong> which squares have value 0 in every two-jump game (Larsson, Saha and Yokoo, 2024), and the fact that shifting by <span class="m">(a + b, a + b)</span> keeps the value (Danai, Ellis and Thanatipanonda, 2026).</li>
-    <li><strong>Not found anywhere we looked:</strong> the full values 0, 1, 2 for two-jump games, the band-width rule, and the three-jump rules. We read the two papers above in full and searched papers that cite them.</li>
+    <li><strong>Also already known:</strong> for the three-jump game with <span class="m">b ≤ 2a</span>, the same 2024 paper describes which squares have value 0 (their Proposition 47), using the same two shifts <span class="m">(2a + b, a + 2b)</span> and <span class="m">(a + 2b, 2a + b)</span> that we found. They wrote out the proof for <span class="m">a = 1, b = 2</span> and said the general case works the same way.</li>
+    <li><strong>Not found anywhere we looked:</strong> the full values 0, 1, 2 for two-jump games, the band-width rule, and the full values 0 to 3 for the three-jump game. We read the papers above in full, searched papers that cite them, and searched arXiv for 2026 papers on these games.</li>
     <li><strong>What that means:</strong> the results may be new. We cannot be sure, because no search covers everything and we have not asked an expert in this field. A machine-checked proof shows a statement is true. It does not show that nobody proved it before.</li>
-    <li><strong>How big is it:</strong> the two-jump result has a short proof once the 2026 shift fact is known, so it is a modest result. The three-jump result needed a longer argument with many special cases near the edges of the board.</li>
+    <li><strong>How big is it:</strong> the two-jump result has a short proof once the 2026 shift fact is known, so it is a modest result. The three-jump result extends a known win/lose answer to the full values, with a complete proof for every <span class="m">a</span> and <span class="m">b</span> that a computer checked. That argument is longer, with many special cases near the edges of the board.</li>
   </ul>
 
   <h2>7. What is still open</h2>

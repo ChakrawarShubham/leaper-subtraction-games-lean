@@ -50,7 +50,8 @@ for "Sprague", "grundyValue", "subtraction game", "vector subtraction", "leaper"
 - *Winning Ways* and other books were not checked. Conference proceedings not on arXiv (e.g. *Games of No Chance*) might contain
   the remark.
 - No specialist was consulted (step 4, skipped at the user's request). That would be the most reliable test.
-- The general-dimension statement (`ℕⁿ`) is supported numerically (3-D) but proved in Lean only for `ℕ²`.
+- The general-dimension statement is proved in Lean (`VecTwoMove.vecTwoMove_sg`, 2026-11-23). Prior-work check first: DET
+  Lemma 3.2 and LSY Lemma 2 are already stated for vector games in any dimension, so the extension adds no new idea.
 
 Sources: [LSY arXiv:2307.12458](https://arxiv.org/abs/2307.12458) · [DET arXiv:2602.14325](https://www.arxiv.org/pdf/2602.14325) ·
 [arXiv:1902.02131](https://arxiv.org/abs/1902.02131) · [arXiv:2601.18715](https://arxiv.org/pdf/2601.18715v2) ·

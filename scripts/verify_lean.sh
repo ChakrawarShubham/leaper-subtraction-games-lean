@@ -12,4 +12,6 @@ echo "== checking standalone Proof.lean (errors would be printed below)"
 (cd "$HERE/lean/GameProof" && lake env lean "$HERE/Proof.lean" 2>&1 | grep -E "error|depends on axioms" )
 echo "== three-move game (multi-file, lean/src/Three*.lean): statements and axioms"
 (cd "$HERE/lean/GameProof" && lake env lean "$HERE/demo/ThreeAxioms.lean" 2>&1 | grep -E "error|depends on axioms" )
+echo "== two-move game in any dimension (lean/src/VecTwoMove.lean)"
+(cd "$HERE/lean/GameProof" && lake env lean "$HERE/demo/VecAxioms.lean" 2>&1 | grep -E "error|depends on axioms|^\[" )
 echo "== OK"

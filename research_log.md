@@ -123,3 +123,11 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
 - 15:46 UTC: lake build OK (18306 jobs); token audit clean; axioms [propext, Classical.choice, Quot.sound] for all six theorems.
   Commit d747dd8, tag v2-three-move.
 - Lesson: long jobs must be launched detached (setsid nohup); background tasks die with the session.
+
+## 2026-11-23 ~16:00–16:20 UTC — literature check (three-move) and ℕⁿ two-move proof (model: Opus 5.5)
+- Read LSY Prop 47 in full (v3 = v4): P-positions of {(a,b),(b,a),(a+b,a+b)} for b<=2a via the SAME vectors w1, w2; proof written
+  for (1,2) only. I had noted Prop 47 at 06:59 but had not read it before proving. User feedback: check prior work first.
+  From now on: targeted prior-work read and a known/new statement BEFORE any proof effort.
+- Other checks: DET games are transfer games (not a superset); 42 saved papers grep 0 hits; S2/Crossref citations unchanged;
+  arXiv 2026 sweep found only 1-D papers (incl. Larsson–Manabe 2603.10414, 1-D additive quadratic regime).
+- ℕⁿ: prior-work check first (DET Lemma 3.2, LSY Lemma 2 are dimension-free) -> routine. VecTwoMove.lean compiled first try.

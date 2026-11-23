@@ -21,7 +21,7 @@ source "$WORK/venv/bin/activate"
 P="$WORK/lean/GameProof"
 mkdir -p "$P/GameProof"
 cp "$HERE"/lean/src/{lean-toolchain,lakefile.toml,lake-manifest.json} "$P/"
-cp "$HERE"/lean/src/Leaper*.lean "$HERE"/lean/src/TwoMove.lean "$HERE"/lean/src/Three*.lean "$P/GameProof/"
+cp "$HERE"/lean/src/Leaper*.lean "$HERE"/lean/src/TwoMove.lean "$HERE"/lean/src/Three*.lean "$HERE"/lean/src/VecTwoMove.lean "$P/GameProof/"
 cp "$HERE"/lean/src/GameProof.lean "$P/GameProof.lean"
 ln -sfn "$P" "$HERE/lean/GameProof"
 (cd "$P" && lake exe cache get && lake build)

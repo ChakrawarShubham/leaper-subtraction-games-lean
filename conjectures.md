@@ -4,7 +4,7 @@ Ranked by (novelty potential, depth, verifiability, demo value). Status as of th
 
 | ID | Statement | Evidence | Status |
 |----|-----------|----------|--------|
-| **C4** | **Nim-values of every two-move vector game `{u,v}`** (strip `u+v`; parity rule on `m_u, m_v`) | 2-D: 1,176 pairs (coords 0..6, zero coords, `u=v`), 5.76M positions; 3-D: 400 pairs, 1.64M positions; 0 mismatches | **Proved in Lean for ℕ²** (`TwoMove.twoMove_sg`); ℕⁿ numerical only |
+| **C4** | **Nim-values of every two-move vector game `{u,v}`** (strip `u+v`; parity rule on `m_u, m_v`) | 2-D: 1,176 pairs (coords 0..6, zero coords, `u=v`), 5.76M positions; 3-D: 400 pairs, 1.64M positions; 0 mismatches | **Proved in Lean** for ℕ² (`TwoMove.twoMove_sg`) and for `ℕ^ι`, any finite `ι` (`VecTwoMove.vecTwoMove_sg`, 2026-11-23) |
 | **C2-gen** | **General closed form** for the `(a,b)`-leaper, all `1 ≤ a ≤ b` (see below) | 0 mismatches over **1,755** pairs, **667,597,889** positions | **Proved in Lean** (`leaper_sg_general`) |
 | **C3** | **Band-width law**: `G(x,y) = g_{a,b}(min(x,y))` whenever `|x−y| ≥ D₀ = (b−a)⌈b/a⌉`, and this is sharp | 1,725 / 1,725 pairs with `a < b` | **Proved in Lean** (`band_outside`, `band_sharp`) |
 | **C1** | Two-threshold closed form for `a ≤ b ≤ 2a` | 0 mismatches over 495 pairs; **fails for all 1,260 pairs with `b > 2a`** (hypothesis is sharp) | **Proved in Lean** (`leaper_sg_closed_form`); also `F_eq_Fgen` |
