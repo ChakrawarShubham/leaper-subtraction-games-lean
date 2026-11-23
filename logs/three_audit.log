@@ -1,0 +1,50 @@
+== build ==
+⚠ [18305/18306] Ran GameProof:irArts
+warning: GameProof.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18306 jobs).
+build wall=33.97s
+build exit=0
+== forbidden tokens (expect none) ==
+== axioms ==
+threeMove_main : ∀ (a b : ℕ),
+  0 < a →
+    a ≤ b →
+      b ≤ 2 * a →
+        ∃! G,
+          IsSG a b G ∧
+            (∀ (x y : ℕ), x ≤ y + 2 * (b - a) → G (x + (2 * a + b)) (y + (a + 2 * b)) = G x y) ∧
+              ∀ (x y : ℕ), ¬(2 * a + b ≤ x ∧ a + 2 * b ≤ y) → ¬(a + 2 * b ≤ x ∧ 2 * a + b ≤ y) → G x y = Lr a b x y
+@translation : ∀ {a b : ℕ} {G : ℕ → ℕ → ℕ},
+  0 < a →
+    a ≤ b → b ≤ 2 * a → IsSG a b G → ∀ (x y : ℕ), x ≤ y + 2 * (b - a) → G (x + (2 * a + b)) (y + (a + 2 * b)) = G x y
+@value_small : ∀ {a b : ℕ} {G : ℕ → ℕ → ℕ},
+  0 < a →
+    a ≤ b →
+      b ≤ 2 * a →
+        IsSG a b G →
+          ∀ (x y : ℕ), ¬(2 * a + b ≤ x ∧ a + 2 * b ≤ y) → ¬(a + 2 * b ≤ x ∧ 2 * a + b ≤ y) → G x y = Lr a b x y
+@diag_period : ∀ {a b : ℕ} {G : ℕ → ℕ → ℕ},
+  0 < a →
+    a ≤ b →
+      b ≤ 2 * a →
+        IsSG a b G →
+          ∀ (x y : ℕ), x ≤ y + 2 * (b - a) → y ≤ x + 2 * (b - a) → G (x + 3 * (a + b)) (y + 3 * (a + b)) = G x y
+@upper_formula : ∀ {a b : ℕ} {G : ℕ → ℕ → ℕ},
+  0 < a →
+    a ≤ b →
+      b ≤ 2 * a →
+        IsSG a b G →
+          ∀ (r Y k : ℕ),
+            r < 2 * a + b → r ≤ Y + 2 * (b - a) → G (r + k * (2 * a + b)) (Y + k * (a + 2 * b)) = Lr a b r Y
+@far_value : ∀ {a b : ℕ} {G : ℕ → ℕ → ℕ},
+  0 < a →
+    a ≤ b →
+      b ≤ 2 * a →
+        IsSG a b G → ∀ (r Y k : ℕ), r < 2 * a + b → 3 * b ≤ Y → G (r + k * (2 * a + b)) (Y + k * (a + 2 * b)) = r / a
+'ThreeMove.threeMove_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeMove.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeMove.value_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeMove.diag_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeMove.upper_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeMove.far_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit done exit=0

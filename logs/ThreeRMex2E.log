@@ -1,0 +1,20 @@
+GameProof/ThreeRMex2E.lean:9:0: warning: automatically included section variable(s) unused in theorem `ThreeMove.RM_ex_2E`:
+  ha
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit ha in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GameProof/ThreeRMex2E.lean:9:26: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+GameProof/ThreeRMex2E.lean:9:66: warning: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ThreeRMex2E wall=3.48s rss=6682780KB
+ThreeRMex2E exit=0

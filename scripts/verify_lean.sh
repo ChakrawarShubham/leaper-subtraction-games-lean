@@ -10,4 +10,6 @@ if grep -nE '\bsorry\b|\badmit\b|^\s*axiom\b|\bunsafe\b|native_decide|implemente
 echo "== lake build"; (cd "$HERE/lean/GameProof" && lake build 2>&1 | tail -1)
 echo "== checking standalone Proof.lean (errors would be printed below)"
 (cd "$HERE/lean/GameProof" && lake env lean "$HERE/Proof.lean" 2>&1 | grep -E "error|depends on axioms" )
+echo "== three-move game (multi-file, lean/src/Three*.lean): statements and axioms"
+(cd "$HERE/lean/GameProof" && lake env lean "$HERE/demo/ThreeAxioms.lean" 2>&1 | grep -E "error|depends on axioms" )
 echo "== OK"
