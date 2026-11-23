@@ -88,15 +88,18 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
 .tier.new { border-color: var(--ok); border-width: 2px; }
 .tier .lab { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
 .tier.new .lab { color: var(--ok); } .tier.ext .lab { color: var(--accent); } .tier.old .lab { color: var(--muted); }
-.tier ul { gap: .3rem; }
+.tier ul { gap: .55rem; }
+.tagp { display: inline-block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; padding: .05rem .45rem; border-radius: 4px; margin-right: .4rem; vertical-align: .08em; }
+.tagp.pv { background: var(--ok); color: var(--bg); } .tagp.ts { background: var(--warn); color: var(--bg); }
+.key { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .9rem; color: var(--muted); }
 </style>
 
 <main>
-  <p class="kicker">A solved game</p>
+  <p class="kicker">A maths puzzle, partly solved</p>
   <h1>Who wins the jumping game?</h1>
-  <p class="lede">A token, a grid, two players. We found rules that name the winner from any square on an endless board, and a computer checked every step of the reasoning.</p>
+  <p class="lede">Two players, one token, a grid that goes on forever. We worked out who wins. For some versions of the game a computer has checked our answer completely. For others we have an answer that has never failed a test, but is not yet proved.</p>
 
-  <h2>The game</h2>
+  <h2>1. The game</h2>
   <div class="box fig">
     <svg viewBox="0 0 236 236" width="236" height="236" role="img" aria-label="A five by five grid. A token on square 3,3 can jump to square 2,1, to square 1,2, or to square 0,0.">
       <rect class="g-cell" x="28" y="8" width="200" height="200"/>
@@ -115,20 +118,30 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
       <text class="g-mut" x="16" y="192" text-anchor="middle">0</text><text class="g-mut" x="16" y="152" text-anchor="middle">1</text><text class="g-mut" x="16" y="112" text-anchor="middle">2</text><text class="g-mut" x="16" y="72" text-anchor="middle">3</text><text class="g-mut" x="16" y="32" text-anchor="middle">4</text>
     </svg>
     <div class="cap">
-      <p>Players take turns jumping the token toward the bottom-left corner.</p>
-      <p><strong>A:</strong> 1 left, 2 down. <strong>B:</strong> 2 left, 1 down. In the harder version there is also <strong>C:</strong> both at once.</p>
-      <p>The token must stay on the board. <strong>If you cannot jump, you lose.</strong></p>
+      <p>The red dot is the token. Players take turns jumping it toward the bottom-left corner.</p>
+      <p><strong>Jump A:</strong> 1 left and 2 down.<br><strong>Jump B:</strong> 2 left and 1 down.<br><strong>Jump C:</strong> 3 left and 3 down (A and B together).</p>
+      <p>The token must stay on the grid. <strong>If it is your turn and no jump fits, you lose.</strong></p>
     </div>
   </div>
-  <p>The jump sizes, 1 and 2 here, can be any two whole numbers. We call them <span class="m">a</span> and <span class="m">b</span>, with <span class="m">a</span> the smaller. Each choice is a different game.</p>
+  <p>Here the jump sizes are 1 and 2. You can pick any two whole numbers instead, such as 1 and 3, or 4 and 13. <strong>Each pair of sizes is its own game.</strong> We call the smaller one the small size and the larger one the big size.</p>
+  <p>We looked at three kinds of game:</p>
+  <ul>
+    <li><strong>Two-jump game:</strong> only jumps A and B are allowed.</li>
+    <li><strong>Three-jump game, easy kind:</strong> A, B and C are allowed, and the big size is at most 2 times the small size. Example: sizes 1 and 2.</li>
+    <li><strong>Three-jump game, hard kind:</strong> A, B and C are allowed, and the big size is more than 2 times the small size. Example: sizes 1 and 3.</li>
+  </ul>
 
-  <h2>What "winning" means</h2>
-  <p>There is no luck and nothing hidden. So if both players play perfectly, the result is decided before the first jump: every square is either a <strong>winning square</strong> or a <strong>losing square</strong> for the player about to move.</p>
-  <p>Try the square (3, 3) with jumps A and B only. Whichever jump you make, your opponent jumps straight to the corner, and you are stuck. So (3, 3) is a losing square.</p>
-  <p class="big">Solving the game means knowing this for every square of an infinitely large board, without playing anything out.</p>
+  <h2>2. Who wins?</h2>
+  <p>There are no dice and nothing is hidden. So if both players play as well as possible, the winner is already decided by where the token starts.</p>
+  <p>That means every square is one of two kinds:</p>
+  <ul>
+    <li>a <strong>winning square</strong>: the player who has to move from here can win;</li>
+    <li>a <strong>losing square</strong>: the player who has to move from here will lose, whatever they try.</li>
+  </ul>
+  <p><strong>Example.</strong> Two-jump game, sizes 1 and 2, token on the square 3 across and 3 up. You can jump to (2, 1) or to (1, 2). Either way, your opponent then jumps to the corner (0, 0). Now it is your turn and no jump fits. You lose. So (3, 3) is a losing square.</p>
 
-  <h2>Play it</h2>
-  <p>You against the computer. The red dot is the token and you move first. <strong>Tap one of the outlined squares to jump there.</strong> The computer then jumps, and so on, until someone is stuck.</p>
+  <h2>3. Play it</h2>
+  <p>You play first, the computer plays second. <strong>Tap one of the blue-edged squares to jump there.</strong> Keep going until someone cannot jump.</p>
   <div class="box">
     <div class="controls" role="group" aria-label="Choose a game">
       <button class="preset" id="p1" data-a="1" data-b="2" data-g="2" aria-pressed="true">Jumps A, B · sizes 1, 2</button>
@@ -147,81 +160,89 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
       <span><i class="sw" style="background:var(--v1)"></i>1</span>
       <span><i class="sw" style="background:var(--v2)"></i>2</span>
       <span><i class="sw" style="background:var(--v3)"></i>3</span>
-      <span><i class="ring" style="box-shadow:0 0 0 3px var(--ok)"></i>twin of the token's square</span>
+      <span><i class="ring" style="box-shadow:0 0 0 3px var(--ok)"></i>the token's twin (see part 7)</span>
     </div>
     <p id="explain"></p>
   </div>
-  <p>The computer never makes a mistake, because it knows which squares are losing. Press <strong>Show the answer</strong> to see what it sees: dark squares are losing for whoever must move from them, and every other square is winning. The whole trick is to always jump onto a dark square.</p>
-  <p>The numbers 1, 2, 3 on winning squares are a finer score called the <strong>value</strong>. It matters when several boards are played at once, and it is much harder to work out than win or lose. Finding the values is what we did.</p>
+  <p>The computer never makes a mistake. Press <strong>Show the answer</strong> to see why: the dark squares are the losing squares. To win, always jump onto a dark square, so that your opponent has to move from it.</p>
+  <p>The numbers 1, 2 and 3 on the other squares are called <strong>values</strong>. A value says more than "winning". It is what you need if several boards are played at the same time. Values are much harder to work out than win or lose.</p>
 
-  <h2>What was known before</h2>
-  <p>This game has been studied by mathematicians, most recently in a 2024 research paper by Larsson, Saha and Yokoo.</p>
+  <h2>4. The real question</h2>
+  <p class="big">The grid never ends. Can you tell the winner from any square, even one a million steps away, without playing the game out?</p>
+  <p>If you can, with a rule that always works, the game is <strong>solved</strong>.</p>
+
+  <h2>5. What people knew before</h2>
+  <p>Mathematicians studied this game in a research paper in 2024. They found:</p>
   <ul>
-    <li><strong>Two jumps (A, B):</strong> they worked out which squares are losing, for every pair of jump sizes. The finer values were not worked out.</li>
-    <li><strong>Three jumps, one size at most twice the other:</strong> they described the losing squares using a shift, and wrote out the proof for one game, sizes 1 and 2. Again, no values.</li>
-    <li><strong>Three jumps, one size more than twice the other:</strong> they showed computer pictures of two games (sizes 1 and 5, and sizes 2 and 5), noted that the pattern is more complex, and proved nothing. This is the board you see under "Add jump C · sizes 1, 3" above.</li>
+    <li><strong>Two-jump game:</strong> which squares are losing, for every pair of sizes. Not the values.</li>
+    <li><strong>Three-jump game, easy kind:</strong> which squares are losing. Not the values.</li>
+    <li><strong>Three-jump game, hard kind:</strong> nothing proved. They showed computer pictures of two boards and wrote that this kind is more complicated.</li>
   </ul>
 
-  <h2>What is new here</h2>
+  <h2>6. What we found</h2>
+  <p>Two labels are used from here on, and they mean different things:</p>
+  <p class="key"><span><span class="tagp pv">Proved</span> A computer checked every step of the reasoning. It is certain.</span><span><span class="tagp ts">Tested</span> It was right every time we tried it, but nobody has proved it. It could still turn out wrong.</span></p>
   <div class="tiers">
-    <div class="tier new">
-      <span class="lab">Completely new, as far as we could find</span>
+    <div class="tier ext">
+      <span class="lab">We finished what was started</span>
       <ul>
-        <li><strong>Infinitely many hard games turn out to be just five boards.</strong> In the three-jump game, once one jump size is more than twice the other, the 2024 research paper on this game shows only pictures and calls the case "more complex". Take every game where the larger size is between 3 and 4 times the smaller. We found that all of them share one of five fixed board layouts, chosen by the ratio of the two sizes. We built the five layouts from 108 games and used them to predict 33 larger games we had not looked at. All 33 came out exactly right. This is tested, not yet proved.</li>
-        <li><strong>Why that happens, proved.</strong> A square only "sees" which combinations of the two jump sizes fit into its coordinates. Two games whose combinations line up in the same order must have the same board. We proved this.</li>
-        <li><strong>How those boards are built.</strong> One shift on each side of the diagonal, a band along the diagonal with its own separate repeat, and a precise rule for how the two fit together.</li>
-        <li><strong>A way to solve any one of them.</strong> We proved a theorem that, for any pair of jump sizes, reduces the infinite board to a finite region a computer can check. Solving one more game now takes minutes of computer time and no new mathematics.</li>
-        <li><strong>The first such games actually solved.</strong> Each pair of jump sizes is its own game on its own infinite board. We ran the check for 60 of them (every pair with the smaller size up to 5, in the first three families) and all 60 passed. The number is a sample, not a limit: there are infinitely many of these games, and a single proof covering all of them at once is still missing.</li>
+        <li><span class="tagp pv">Proved</span><strong>Two-jump game: solved, values included, for every pair of sizes.</strong> A three-step rule gives the value of any square.</li>
+        <li><span class="tagp pv">Proved</span><strong>Three-jump game, easy kind: solved, values included, for every pair of sizes.</strong></li>
       </ul>
     </div>
-    <div class="tier ext">
-      <span class="lab">Known answer, taken further by us</span>
+    <div class="tier new">
+      <span class="lab">We went where nobody had</span>
       <ul>
-        <li><strong>Two-jump game.</strong> Researchers knew which squares are losing. We found and proved the full value of every square, for every pair of jumps and in any number of dimensions, and the exact width of the irregular zone near the diagonal.</li>
-        <li><strong>Three-jump game, one jump size at most twice the other.</strong> The losing squares were known, with a proof written out for one game. We proved the full values for every such game.</li>
+        <li><span class="tagp pv">Proved</span><strong>60 hard-kind games solved.</strong> Before this, not one hard-kind game was solved. The 60 are the games with small size 1, 2, 3, 4 or 5, where the big size is 3 to 4 times, 5 to 6 times, or 7 to 8 times the small size.</li>
+        <li><span class="tagp pv">Proved</span><strong>A way to solve more of them.</strong> We proved that for these games you only have to check a small part of the board. If two repeating patterns hold there, they hold everywhere. A computer does the check.</li>
+        <li><span class="tagp ts">Tested</span><strong>The same two patterns work for every game in those ranges, not just the 60.</strong> We tried 105 games. It never failed.</li>
+        <li><span class="tagp ts">Tested</span><strong>Our favourite: endless many games, only five boards.</strong> Take every hard-kind game where the big size is between 3 and 4 times the small size. There are infinitely many. Their boards all follow one of just five layouts. We drew the five layouts from 108 games, then used them to predict 33 bigger games we had never computed. All 33 predictions were exactly right.</li>
       </ul>
     </div>
   </div>
 
-  <h2>What we actually did</h2>
+  <h2>7. The patterns, on the board</h2>
+  <p>Go back to the board, choose "Add jump C · sizes 1, 3" and press "Show the answer". The line of squares from the corner going straight up-right, where across equals up, is called the <strong>diagonal</strong>.</p>
+  <ul>
+    <li><strong>Pattern 1: the twin.</strong> Take any square on the diagonal or above it. Go 7 right and 13 up. That square, outlined in green, has the same value. Always.</li>
+    <li><strong>Pattern 2: the stripe.</strong> Just above the diagonal there is a stripe 6 squares wide. Inside it, once you are at least 7 squares from the left edge, the values repeat every 20 squares as you move along the diagonal.</li>
+    <li><strong>Mirror.</strong> Swapping "across" and "up" never changes a value, so everything below the diagonal is a mirror image of what is above it.</li>
+  </ul>
+  <p>These three facts let you walk any far-away square back to a small area near the corner, where the values are known. That is how the game is solved.</p>
+  <p>The numbers 7, 13, 6 and 20 belong to sizes 1 and 3. Other sizes have their own numbers, but the same two patterns.</p>
+
+  <h2>8. Five boards</h2>
+  <p>Divide the big size by the small size. Call the result the <strong>ratio</strong>. For sizes 2 and 7 the ratio is 3.5.</p>
+  <p>For every game we looked at with ratio between 3 and 4, the board follows one of five layouts, and the ratio alone decides which:</p>
+  <ul>
+    <li>ratio between 3 and 3.25</li>
+    <li>ratio between 3.25 and 3.33…</li>
+    <li>ratio between 3.33… and 3.5</li>
+    <li>ratio between 3.5 and 3.66…</li>
+    <li>ratio between 3.66… and 4</li>
+  </ul>
+  <p>Two games with the same layout have the same picture. The bigger game's picture is just stretched.</p>
+  <p><span class="tagp pv">Proved</span> We proved the reason this can happen: a board only depends on how the two sizes compare with each other, not on how big they are.</p>
+  <p><span class="tagp ts">Tested</span> That there are exactly five layouts is not proved. We found five in 166 games, and they predicted 33 more games perfectly.</p>
+
+  <h2>9. What is still unknown</h2>
+  <ul>
+    <li><strong>A proof for all hard-kind games at once.</strong> We solve them one by one with a computer. One proof that covers every game in a range does not exist yet.</li>
+    <li><strong>Hard-kind games with ratio between 2 and 3, 4 and 5, or 6 and 7.</strong> These follow a different pattern. None of them is solved. Sizes 2 and 5 is one of them; you can see its board above.</li>
+    <li><strong>Whether experts agree this is new.</strong> We read the research papers closest to this and did not find these results. No expert has checked our work yet.</li>
+  </ul>
+
+  <h2>10. How we did it</h2>
   <ol>
-    <li><strong>Computed</strong> boards with hundreds of millions of squares, using nothing but the rules of the game.</li>
-    <li><strong>Spotted patterns</strong> in them and wrote each one down as an exact rule. Several first guesses were wrong.</li>
-    <li><strong>Attacked every rule</strong> with larger tests until it either broke or survived.</li>
-    <li><strong>Proved the survivors</strong> in Lean, a language where a computer checks every logical step. About 2,700 lines of proof, plus a certified table for each of the 60 games.</li>
-    <li><strong>Read the research</strong> to separate what was already known from what is new. The three boxes above are the result.</li>
+    <li><strong>Computed.</strong> A program filled in boards with hundreds of millions of squares, using only the rules of the game.</li>
+    <li><strong>Guessed.</strong> We looked for patterns and wrote them down as exact rules. Several guesses were wrong.</li>
+    <li><strong>Tried to break each guess</strong> on much bigger boards. The wrong ones failed.</li>
+    <li><strong>Proved what survived,</strong> in a language called Lean. In Lean, a computer checks every step and refuses anything that does not follow. We also gave it a table with one wrong number on purpose, and it refused it.</li>
+    <li><strong>Read what others had done,</strong> so we could say honestly what was already known.</li>
   </ol>
 
-  <h2>The finding</h2>
-  <p class="big">The board looks chaotic, but it is built from one finite tile, copied forever.</p>
-  <p>On the board above, choose "Add jump C · sizes 1, 3" and press "Show the answer". The token's <strong>twin</strong>, outlined in green, sits 7 squares right and 13 up, and always has the same value. Repeat the shift and you can reach any far-away square from a small region near the corner.</p>
-  <p>The surprise is what happens at the diagonal. The shift works on one side of it and its mirror image works on the other, but along the diagonal itself there is a band that follows its own separate rhythm. Just across the diagonal the shift almost works: it leaves 0s and 2s alone and only ever swaps a 1 with a 3. Nobody had described this structure before, as far as we could find.</p>
-  <p>Once you know the tile and the shifts, an infinite board becomes a finite table. That is what "solved" means here.</p>
-  <p class="big">And the tiles themselves come in very few kinds.</p>
-  <p>Each pair of jump sizes is a different game, so you might expect a different board for each. Instead, for every game where the larger size is between 3 and 4 times the smaller, there are only five layouts. Which one you get depends only on the ratio of the two sizes, with the switches at 3.25, 3.33, 3.5 and 3.67. Inside one layout, every boundary line on the board sits at a fixed combination of two numbers, so the same picture simply stretches as the jump sizes grow.</p>
-  <p>We can prove why boards depend only on the ratio. We have not yet proved that five is the complete list; it held on all 166 games tested and predicted 33 unseen ones without an error.</p>
-
-  <h2>The full scorecard</h2>
-  <div class="solved">
-    <div class="row"><span class="tag">Jumps A, B</span><span class="st full">Solved for every a and b</span>
-      <p class="txt">A three-line rule gives the value of any square. It also works for any two jump shapes, and on boards with three or more dimensions.</p></div>
-    <div class="row"><span class="tag">A, B, C<br>b ≤ 2a</span><span class="st full">Solved for every a and b</span>
-      <p class="txt">An explicit rule near the corner, plus one shift, gives every value. Who wins was known since 2024; the full values were not.</p></div>
-    <div class="row"><span class="tag">A, B, C<br>b &gt; 2a</span><span class="st part">Solvable one game at a time · five-board pattern found</span>
-      <p class="txt">We proved a theorem that turns each such game into a finite check, then ran the check for 60 games as a sample. For sizes with ratio between 3 and 4, all games appear to share five board layouts, which would settle that whole family once proved. The 2024 paper pictures two games of this hard kind without proving anything about them: sizes 1 and 5, which is among our 60, and sizes 2 and 5, which belongs to a harder family that is still unsolved. One proof covering all of these games at once is still open.</p></div>
-  </div>
-
-  <h2>Why you can trust it</h2>
-  <p>Every proof was written in <strong>Lean</strong>, a language in which a computer checks each logical step and rejects anything that does not follow. Nothing here rests on "it worked in the tests". The tests came first, on boards with hundreds of millions of squares, and they threw out several wrong guesses before any proof was attempted.</p>
-
-  <h2>What is not claimed</h2>
-  <ul>
-    <li><strong>Not everything is new.</strong> For the first two rows above, earlier papers already knew which squares are losing. Our addition is the full values and complete, machine-checked proofs.</li>
-    <li><strong>No expert has reviewed this yet.</strong> We searched the research literature and did not find these results, but a search cannot prove that something has never been done.</li>
-    <li><strong>The last row is unfinished.</strong> The rules behind the 60 games held in tests on 105 games, and the five-board pattern held on 166, but neither is proved for all games at once. Games like "sizes 2, 5" follow a harder pattern and none of them is solved.</li>
-  </ul>
-
-  <h2>Go deeper</h2>
+  <h2>For the curious: exact rules and numbers</h2>
+  <p>In these notes <span class="m">a</span> is the small size and <span class="m">b</span> is the big size.</p>
   <details>
     <summary>How the value of a square is defined</summary>
     <div>
@@ -230,7 +251,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     </div>
   </details>
   <details>
-    <summary>The rule for jumps A and B</summary>
+    <summary>The rule for the two-jump game</summary>
     <div>
       <ol>
         <li>Subtract <span class="m">a + b</span> from both coordinates as many times as you can without going below 0.</li>
@@ -242,7 +263,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     </div>
   </details>
   <details>
-    <summary>The rule for A, B, C when b ≤ 2a</summary>
+    <summary>The rule for the three-jump game, easy kind</summary>
     <div>
       <p><strong>Shift.</strong> For any square on or above the diagonal, or below it by at most <span class="m">2(b − a)</span>, moving <span class="m">2a + b</span> right and <span class="m">a + 2b</span> up keeps the value. The mirror image holds below the diagonal.</p>
       <p><strong>Corner.</strong> Where that shift no longer fits, the value counts how many of these are possible: one A or B jump; two jumps in a row; three equal jumps in a row.</p>
@@ -250,7 +271,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     </div>
   </details>
   <details>
-    <summary>What is proved for the 60 games with b &gt; 2a</summary>
+    <summary>The exact statements proved for the 60 hard-kind games</summary>
     <div>
       <p>These are the games with <span class="m">a ≤ 5</span> where <span class="m">b</span> lies between an odd multiple of <span class="m">a</span> and the next even multiple, such as <span class="m">3a ≤ b ≤ 4a</span>. Write <span class="m">m</span> for half of that even multiple.</p>
       <p><strong>Shift.</strong> On or above the diagonal, moving <span class="m">2ma + b</span> right and <span class="m">2mb + a</span> up keeps the value.</p>
