@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 data/lit/citing/
 lean/GameProof
+data/lit/**/*.pdf
