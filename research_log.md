@@ -101,3 +101,14 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
     2a<b<3a -> p(2b-a)/g;  4a<b<5a -> p(2b-3a)/g                                  ("quadratic" regimes)
   Some diagonals have half that period when it is even. Pre-periods are long (e.g. 1254 for (7,8)), growing roughly quadratically.
 - Mirrors the linear/quadratic dichotomy known/conjectured for the 1-pile additive game {a,b,a+b}; LSY Prop 47 covers 2-D outcomes for b<=2a only.
+
+## 07:07 — Three-move game: period law tested, exact translation symmetry found
+- Period law (experiments/three_periods.py, a<=12): quadratic regimes 134/134; linear 279/294, the 15 exceptions being a=b (period 3a,
+  half the formula) and (1,8),(2,12),(7,50) which were detector artifacts -- all three match on 20000^2 tables.
+- Pre-period on diagonal d is ~(2a+b)*floor((d-a)/c): boundary line in direction 2u+v.
+- KEY: for linear regime m ((2m-1)a<=b<=2ma, m=1: a<=b<=2a): G(P + 2m*u + v) = G(P) for all P with y>=x: 171/171 pairs (a<=9).
+  My first guess (m+1)u+mv was WRONG for m>=2; brute-force search over (i,j) gave (2m,1). No such translation in quadratic regimes.
+- m=1: translation valid exactly for y-x >= -2c. Far above the diagonal G = g1(x) = floor((x mod (2a+b))/a).
+- Strip values = L(P) := longest run of u/v leaps. Global guesses "L-3M" and "min over lattice reductions" both WRONG (12/90).
+- Correct (experiments/three_reduce.py, 230 pairs a<=20, 600^2): (R) G=L wherever neither 2u+v nor u+2v fits (L<=3);
+  (T) translation for y-x>=-2c; greedy reduction + L reproduces G on 20000 random positions/pair. 0 failures.
