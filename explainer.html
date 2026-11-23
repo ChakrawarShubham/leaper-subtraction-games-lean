@@ -124,12 +124,12 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     </div>
   </div>
   <p>Here the jump sizes are 1 and 2. You can pick any two whole numbers instead, such as 1 and 3, or 4 and 13. <strong>Each pair of sizes is its own game.</strong> We call the smaller one the small size and the larger one the big size.</p>
-  <p>We looked at three kinds of game:</p>
-  <ul>
-    <li><strong>Two-jump game:</strong> only jumps A and B are allowed.</li>
-    <li><strong>Three-jump game, easy kind:</strong> A, B and C are allowed, and the big size is at most 2 times the small size. Example: sizes 1 and 2.</li>
-    <li><strong>Three-jump game, hard kind:</strong> A, B and C are allowed, and the big size is more than 2 times the small size. Example: sizes 1 and 3.</li>
-  </ul>
+  <p>We studied three games. These three names are used on the rest of this page:</p>
+  <div class="box">
+    <p><strong>Two-jump game.</strong> Only jumps A and B are allowed.</p>
+    <p><strong>Easy three-jump game.</strong> Jumps A, B and C are allowed, and the big size is at most double the small size. Example: sizes 1 and 2.</p>
+    <p><strong>Hard three-jump game.</strong> Jumps A, B and C are allowed, and the big size is more than double the small size. Example: sizes 1 and 3. It is called hard because nobody had solved it.</p>
+  </div>
 
   <h2>2. Who wins?</h2>
   <p>There are no dice and nothing is hidden. So if both players play as well as possible, the winner is already decided by where the token starts.</p>
@@ -144,10 +144,10 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <p>You play first, the computer plays second. <strong>Tap one of the blue-edged squares to jump there.</strong> Keep going until someone cannot jump.</p>
   <div class="box">
     <div class="controls" role="group" aria-label="Choose a game">
-      <button class="preset" id="p1" data-a="1" data-b="2" data-g="2" aria-pressed="true">Jumps A, B · sizes 1, 2</button>
-      <button class="preset" id="p2" data-a="1" data-b="2" data-g="3" aria-pressed="false">Add jump C · sizes 1, 2</button>
-      <button class="preset" id="p3" data-a="1" data-b="3" data-g="3" aria-pressed="false">Add jump C · sizes 1, 3</button>
-      <button class="preset" id="p4" data-a="2" data-b="5" data-g="3" aria-pressed="false">Unsolved · sizes 2, 5</button>
+      <button class="preset" id="p1" data-a="1" data-b="2" data-g="2" aria-pressed="true">Two-jump · sizes 1, 2</button>
+      <button class="preset" id="p2" data-a="1" data-b="2" data-g="3" aria-pressed="false">Easy three-jump · sizes 1, 2</button>
+      <button class="preset" id="p3" data-a="1" data-b="3" data-g="3" aria-pressed="false">Hard three-jump · sizes 1, 3</button>
+      <button class="preset" id="p4" data-a="2" data-b="5" data-g="3" aria-pressed="false">Hard three-jump, unsolved · sizes 2, 5</button>
     </div>
     <p id="status" class="status" aria-live="polite"></p>
     <div class="boardwrap"><div id="board" role="grid" aria-label="Game board"></div></div>
@@ -175,8 +175,8 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <p>Mathematicians studied this game in a research paper in 2024. They found:</p>
   <ul>
     <li><strong>Two-jump game:</strong> which squares are losing, for every pair of sizes. Not the values.</li>
-    <li><strong>Three-jump game, easy kind:</strong> which squares are losing. Not the values.</li>
-    <li><strong>Three-jump game, hard kind:</strong> nothing proved. They showed computer pictures of two boards and wrote that this kind is more complicated.</li>
+    <li><strong>Easy three-jump game:</strong> which squares are losing. Not the values.</li>
+    <li><strong>Hard three-jump game:</strong> nothing proved. They showed computer pictures of two boards and wrote that this kind is more complicated.</li>
   </ul>
 
   <h2>6. What we found</h2>
@@ -187,22 +187,22 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
       <span class="lab">We finished what was started</span>
       <ul>
         <li><span class="tagp pv">Proved</span><strong>Two-jump game: solved, values included, for every pair of sizes.</strong> A three-step rule gives the value of any square.</li>
-        <li><span class="tagp pv">Proved</span><strong>Three-jump game, easy kind: solved, values included, for every pair of sizes.</strong></li>
+        <li><span class="tagp pv">Proved</span><strong>Easy three-jump game: solved, values included, for every pair of sizes.</strong></li>
       </ul>
     </div>
     <div class="tier new">
       <span class="lab">We went where nobody had</span>
       <ul>
-        <li><span class="tagp pv">Proved</span><strong>60 hard-kind games solved.</strong> Before this, not one hard-kind game was solved. The 60 are the games with small size 1, 2, 3, 4 or 5, where the big size is 3 to 4 times, 5 to 6 times, or 7 to 8 times the small size.</li>
+        <li><span class="tagp pv">Proved</span><strong>60 hard three-jump games solved.</strong> Before this, not a single hard three-jump game was solved. The 60 are the games with small size 1, 2, 3, 4 or 5, where the big size is 3 to 4 times, 5 to 6 times, or 7 to 8 times the small size.</li>
         <li><span class="tagp pv">Proved</span><strong>A way to solve more of them.</strong> We proved that for these games you only have to check a small part of the board. If two repeating patterns hold there, they hold everywhere. A computer does the check.</li>
         <li><span class="tagp ts">Tested</span><strong>The same two patterns work for every game in those ranges, not just the 60.</strong> We tried 105 games. It never failed.</li>
-        <li><span class="tagp ts">Tested</span><strong>Our favourite: endless many games, only five boards.</strong> Take every hard-kind game where the big size is between 3 and 4 times the small size. There are infinitely many. Their boards all follow one of just five layouts. We drew the five layouts from 108 games, then used them to predict 33 bigger games we had never computed. All 33 predictions were exactly right.</li>
+        <li><span class="tagp ts">Tested</span><strong>Our favourite: endless many games, only five boards.</strong> Take every hard three-jump game where the big size is between 3 and 4 times the small size. There are infinitely many. Their boards all follow one of just five layouts. We drew the five layouts from 108 games, then used them to predict 33 bigger games we had never computed. All 33 predictions were exactly right.</li>
       </ul>
     </div>
   </div>
 
   <h2>7. The patterns, on the board</h2>
-  <p>Go back to the board, choose "Add jump C · sizes 1, 3" and press "Show the answer". The line of squares from the corner going straight up-right, where across equals up, is called the <strong>diagonal</strong>.</p>
+  <p>Go back to the board, choose "Hard three-jump · sizes 1, 3" and press "Show the answer". The line of squares from the corner going straight up-right, where across equals up, is called the <strong>diagonal</strong>.</p>
   <ul>
     <li><strong>Pattern 1: the twin.</strong> Take any square on the diagonal or above it. Go 7 right and 13 up. That square, outlined in green, has the same value. Always.</li>
     <li><strong>Pattern 2: the stripe.</strong> Just above the diagonal there is a stripe 6 squares wide. Inside it, once you are at least 7 squares from the left edge, the values repeat every 20 squares as you move along the diagonal.</li>
@@ -227,8 +227,8 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
 
   <h2>9. What is still unknown</h2>
   <ul>
-    <li><strong>A proof for all hard-kind games at once.</strong> We solve them one by one with a computer. One proof that covers every game in a range does not exist yet.</li>
-    <li><strong>Hard-kind games with ratio between 2 and 3, 4 and 5, or 6 and 7.</strong> These follow a different pattern. None of them is solved. Sizes 2 and 5 is one of them; you can see its board above.</li>
+    <li><strong>One proof for all hard three-jump games at once.</strong> We solve them one by one with a computer. One proof that covers every game in a range does not exist yet.</li>
+    <li><strong>Hard three-jump games with ratio between 2 and 3, 4 and 5, or 6 and 7.</strong> These follow a different pattern. None of them is solved. Sizes 2 and 5 is one of them; you can see its board above.</li>
     <li><strong>Whether experts agree this is new.</strong> We read the research papers closest to this and did not find these results. No expert has checked our work yet.</li>
   </ul>
 
@@ -263,7 +263,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     </div>
   </details>
   <details>
-    <summary>The rule for the three-jump game, easy kind</summary>
+    <summary>The rule for the easy three-jump game</summary>
     <div>
       <p><strong>Shift.</strong> For any square on or above the diagonal, or below it by at most <span class="m">2(b − a)</span>, moving <span class="m">2a + b</span> right and <span class="m">a + 2b</span> up keeps the value. The mirror image holds below the diagonal.</p>
       <p><strong>Corner.</strong> Where that shift no longer fits, the value counts how many of these are possible: one A or B jump; two jumps in a row; three equal jumps in a row.</p>
@@ -271,7 +271,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     </div>
   </details>
   <details>
-    <summary>The exact statements proved for the 60 hard-kind games</summary>
+    <summary>The exact statements proved for the 60 hard three-jump games</summary>
     <div>
       <p>These are the games with <span class="m">a ≤ 5</span> where <span class="m">b</span> lies between an odd multiple of <span class="m">a</span> and the next even multiple, such as <span class="m">3a ≤ b ≤ 4a</span>. Write <span class="m">m</span> for half of that even multiple.</p>
       <p><strong>Shift.</strong> On or above the diagonal, moving <span class="m">2ma + b</span> right and <span class="m">2mb + a</span> up keeps the value.</p>
