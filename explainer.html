@@ -89,6 +89,10 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
 .tier .lab { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
 .tier.new .lab { color: var(--ok); } .tier.ext .lab { color: var(--accent); } .tier.old .lab { color: var(--muted); }
 .tier ul { gap: .55rem; }
+.z-up { fill: var(--v1); fill-opacity: .65; } .z-lo { fill: var(--v2); fill-opacity: .65; }
+.z-up2 { fill: var(--v1); background: var(--v1); } .z-lo2 { fill: var(--v2); background: var(--v2); } .z-st { fill: var(--v3); background: var(--v3); }
+.z-frame { fill: none; stroke: var(--line); } .z-diag { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.chip { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: -.1em; margin-right: .3rem; }
 .tagp { display: inline-block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; padding: .05rem .45rem; border-radius: 4px; margin-right: .4rem; vertical-align: .08em; }
 .tagp.pv { background: var(--ok); color: var(--bg); } .tagp.ts { background: var(--warn); color: var(--bg); }
 .key { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .9rem; color: var(--muted); }
@@ -128,7 +132,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <div class="box">
     <p><strong>Two-jump game.</strong> Only jumps A and B are allowed.</p>
     <p><strong>Easy three-jump game.</strong> Jumps A, B and C are allowed, and the big size is at most double the small size. Example: sizes 1 and 2.</p>
-    <p><strong>Hard three-jump game.</strong> Jumps A, B and C are allowed, and the big size is more than double the small size. Example: sizes 1 and 3. Part 5 explains why this one is so much harder.</p>
+    <p><strong>Hard three-jump game.</strong> Jumps A, B and C are allowed, and the big size is more than double the small size. Example: sizes 1 and 3. Part 5 explains what makes this one harder.</p>
   </div>
 
   <h2>2. Who wins?</h2>
@@ -171,15 +175,33 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <p class="big">The grid never ends. Can you tell the winner from any square, even one a million steps away, without playing the game out?</p>
   <p>If you can, with a rule that always works, the game is <strong>solved</strong>.</p>
 
-  <h2>5. Why "double" is the dividing line</h2>
-  <p>You can see the difference yourself. On the board in part 3, press "Show the answer", then switch between "Easy three-jump · sizes 1, 2" and "Hard three-jump · sizes 1, 3".</p>
-  <ul>
-    <li><strong>Easy three-jump game.</strong> The board is one small picture, repeated the same way everywhere. One repeating pattern covers the whole board, and the same rule describes it for every pair of sizes. Find the rule once and you are done.</li>
-    <li><strong>Hard three-jump game.</strong> The board splits into three zones: above the diagonal, below it, and a stripe along it. Each zone repeats in its own way, and the stripe does not match the zones on either side. The stripe also changes shape when you change the sizes. So there is no single picture to find.</li>
-  </ul>
-  <p><strong>Why exactly double?</strong> In the easy game, the pattern above the diagonal and the pattern below it reach across the diagonal and overlap, so together they cover everything. As the big size grows compared with the small size, that overlap shrinks. When the big size passes double the small size, the overlap is gone and a gap opens along the diagonal. The stripe is what fills that gap.</p>
-  <p><span class="tagp pv">Proved</span> The overlap in the easy game. <span class="tagp ts">Tested</span> The gap and the stripe in the hard game, measured on 105 games where the big size is 3 to 4, 5 to 6, or 7 to 8 times the small size. For the other hard games (2 to 3 times, 4 to 5 times, and so on) we did not find even this much order.</p>
-  <p>That is why researchers solved the easy game's losing squares in 2024 but could only show pictures of the hard one.</p>
+  <h2>5. Why is one game easy and the other hard?</h2>
+  <p>Think of the board as a huge wall, and of the values as wallpaper. Wallpaper is a pattern that repeats. If you know one piece of it, you know all of it, however far it goes.</p>
+  <div class="box fig">
+    <svg viewBox="0 0 360 200" width="360" height="200" role="img" aria-label="Left: in the easy game two wallpapers overlap along the diagonal. Right: in the hard game they stop short and leave a stripe along the diagonal.">
+      <polygon class="z-up" points="10,170 30,170 160,40 160,20 10,20"/>
+      <polygon class="z-lo" points="10,170 10,150 140,20 160,20 160,170"/>
+      <rect class="z-frame" x="10" y="20" width="150" height="150"/>
+      <path class="z-diag" d="M10 170L160 20"/>
+      <text class="g-txt" x="85" y="190" text-anchor="middle">Easy: they overlap</text>
+      <polygon class="z-up2" points="200,145 325,20 200,20"/>
+      <polygon class="z-lo2" points="225,170 350,170 350,45"/>
+      <polygon class="z-st" points="200,170 225,170 350,45 350,20 325,20 200,145"/>
+      <rect class="z-frame" x="200" y="20" width="150" height="150"/>
+      <path class="z-diag" d="M200 170L350 20"/>
+      <text class="g-txt" x="275" y="190" text-anchor="middle">Hard: a stripe is left</text>
+    </svg>
+    <div class="cap">
+      <p><span class="chip z-up2"></span> wallpaper that covers the top-left side<br><span class="chip z-lo2"></span> wallpaper that covers the bottom-right side<br><span class="chip z-st"></span> the stripe that neither one covers</p>
+      <p>The dashed line is the diagonal.</p>
+    </div>
+  </div>
+  <p><strong>Easy three-jump game.</strong> There are two wallpapers. One covers everything above the diagonal and a little below it. The other covers everything below the diagonal and a little above it. Along the diagonal they overlap. So every square on the board is covered by a pattern we know, and the game is solved. <span class="tagp pv">Proved</span></p>
+  <p><strong>Hard three-jump game.</strong> The two wallpapers are still there, but each one stops before it reaches the diagonal. A stripe is left bare between them. The stripe has a pattern of its own, different from both wallpapers and more complicated. To solve the game you have to work out the stripe as well.</p>
+  <p><span class="tagp pv">Proved</span> For the 60 solved games: the two wallpapers, and that the stripe repeats in its own way. <span class="tagp ts">Tested</span> The same for all other games of this type, and that the wallpapers really do stop at the stripe.</p>
+  <p><strong>Where does "double" come in?</strong> The switch happens exactly there. If the big size is at most double the small size, the two wallpapers overlap. If it is more than double, they do not. We proved the first half of that sentence, and our tests show the second half. We do not have a simple reason why the switch sits at exactly double.</p>
+  <p><strong>One more honest detail.</strong> The picture on the right is what we found when the big size is 3 to 4, 5 to 6, or 7 to 8 times the small size. When it is 2 to 3, 4 to 5, or 6 to 7 times, we could not find wallpaper of this kind at all. Those games are harder still, and nothing about them is solved.</p>
+  <p>You can see the difference yourself. On the board in part 3, press "Show the answer" and switch between "Easy three-jump · sizes 1, 2" and "Hard three-jump · sizes 1, 3".</p>
 
   <h2>6. What people knew before</h2>
   <p>Mathematicians studied this game in a research paper in 2024. They found:</p>
