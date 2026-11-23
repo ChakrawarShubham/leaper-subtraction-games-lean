@@ -92,6 +92,8 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
 .z-up { fill: var(--v1); fill-opacity: .65; } .z-lo { fill: var(--v2); fill-opacity: .65; }
 .z-up2 { fill: var(--v1); background: var(--v1); } .z-lo2 { fill: var(--v2); background: var(--v2); } .z-st { fill: var(--v3); background: var(--v3); }
 .z-frame { fill: none; stroke: var(--line); } .z-diag { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.g-twin { fill: var(--ok); } .z-tick { stroke: var(--fg); stroke-width: 1; fill: none; }
+.r1 { fill: var(--v1); } .r2 { fill: var(--v2); } .r3 { fill: var(--v3); } .r4 { fill: var(--accent-soft); stroke: var(--accent); } .r5 { fill: var(--v1); fill-opacity: .5; }
 .chip { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: -.1em; margin-right: .3rem; }
 .tagp { display: inline-block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; padding: .05rem .45rem; border-radius: 4px; margin-right: .4rem; vertical-align: .08em; }
 .tagp.pv { background: var(--ok); color: var(--bg); } .tagp.ts { background: var(--warn); color: var(--bg); }
@@ -240,6 +242,24 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     <li><strong>Pattern 2: the stripe.</strong> Just above the diagonal there is a stripe 6 squares wide. Inside it, once you are at least 7 squares from the left edge, the values repeat every 20 squares as you move along the diagonal.</li>
     <li><strong>Mirror.</strong> Swapping "across" and "up" never changes a value, so everything below the diagonal is a mirror image of what is above it.</li>
   </ul>
+  <div class="box fig">
+    <svg viewBox="0 0 220 215" width="220" height="215" role="img" aria-label="A square board with a dashed diagonal. A dot above the diagonal and a second dot up and to the right of it are joined by an arrow: they have the same value. A shaded stripe runs along the diagonal.">
+      <rect class="z-frame" x="20" y="10" width="180" height="180"/>
+      <polygon class="z-st" points="20,190 20,160 170,10 200,10"/>
+      <path class="z-diag" d="M20 190L200 10"/>
+      <circle class="g-tok" cx="55" cy="95" r="6"/>
+      <circle class="g-twin" cx="90" cy="30" r="6"/>
+      <path class="g-arrow" d="M58 89L85 39"/><path class="g-head" d="M88 33l-1 10-8-4z"/>
+      <text class="g-mut" x="96" y="66">same value</text>
+      <text class="g-mut" x="120" y="128">stripe</text>
+      <text class="g-txt" x="110" y="208" text-anchor="middle">Hard game, sizes 1 and 3</text>
+    </svg>
+    <div class="cap">
+      <p><strong>Pattern 1.</strong> The red dot and the green dot always have the same value. The green one is 7 right and 13 up.</p>
+      <p><strong>Pattern 2.</strong> Inside the shaded stripe, the values repeat every 20 squares along the dashed diagonal.</p>
+      <p><strong>Mirror.</strong> Fold the board along the dashed line and the two halves match.</p>
+    </div>
+  </div>
   <p>These three facts let you walk any far-away square back to a small area near the corner, where the values are known. That is how the game is solved.</p>
   <p>The numbers 7, 13, 6 and 20 belong to sizes 1 and 3. Other sizes have their own numbers, but the same two patterns.</p>
 
@@ -253,6 +273,17 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     <li>ratio between 3.5 and 3.66…</li>
     <li>ratio between 3.66… and 4</li>
   </ul>
+  <div class="box">
+    <svg viewBox="0 0 340 86" width="340" height="86" role="img" aria-label="A number line from 3 to 4 cut into five coloured pieces at 3.25, 3.33, 3.5 and 3.67. Each piece is one board layout.">
+      <rect class="r1" x="20" y="24" width="75" height="22"/><rect class="r2" x="95" y="24" width="25" height="22"/><rect class="r3" x="120" y="24" width="50" height="22"/><rect class="r4" x="170" y="24" width="50" height="22"/><rect class="r5" x="220" y="24" width="100" height="22"/>
+      <text class="g-txt" x="57" y="40" text-anchor="middle">1</text><text class="g-txt" x="107" y="40" text-anchor="middle">2</text><text class="g-txt" x="145" y="40" text-anchor="middle">3</text><text class="g-txt" x="195" y="40" text-anchor="middle">4</text><text class="g-txt" x="270" y="40" text-anchor="middle">5</text>
+      <path class="z-tick" d="M20 20V52M95 20V52M120 20V52M170 20V52M220 20V52M320 20V52"/>
+      <text class="g-mut" x="20" y="66" text-anchor="middle">3</text><text class="g-mut" x="91" y="66" text-anchor="middle">3.25</text><text class="g-mut" x="124" y="80" text-anchor="middle">3.33</text><text class="g-mut" x="170" y="66" text-anchor="middle">3.5</text><text class="g-mut" x="220" y="80" text-anchor="middle">3.67</text><text class="g-mut" x="320" y="66" text-anchor="middle">4</text>
+      <text class="g-mut" x="170" y="13" text-anchor="middle">ratio = big size ÷ small size</text>
+    </svg>
+    <p>Find a game's ratio on this line. The piece it lands in tells you which of the five layouts its board has. Examples: sizes 5 and 16 have ratio 3.2, so layout 1. Sizes 5 and 17 have ratio 3.4, so layout 3. Sizes 5 and 19 have ratio 3.8, so layout 5.</p>
+    <p>Games whose ratio falls exactly on one of the four borders, such as sizes 2 and 7 with ratio 3.5, were not part of this test.</p>
+  </div>
   <p>Two games with the same layout have the same picture. The bigger game's picture is just stretched.</p>
   <p><span class="tagp pv">Proved</span> We proved the reason this can happen: a board only depends on how the two sizes compare with each other, not on how big they are.</p>
   <p><span class="tagp ts">Tested</span> That there are exactly five layouts is not proved. We found five in 166 games, and they predicted 33 more games perfectly.</p>
