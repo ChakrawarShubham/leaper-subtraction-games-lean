@@ -98,12 +98,24 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
 .tagp { display: inline-block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; padding: .05rem .45rem; border-radius: 4px; margin-right: .4rem; vertical-align: .08em; }
 .tagp.pv { background: var(--ok); color: var(--bg); } .tagp.ts { background: var(--warn); color: var(--bg); }
 .key { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .9rem; color: var(--muted); }
+
+.mini { display: grid; gap: 1px; width: max-content; font-family: var(--mono); font-size: .68rem; }
+.mc { width: 1.12rem; height: 1.12rem; display: flex; align-items: center; justify-content: center; border-radius: 2px; color: var(--cell-fg); }
+.mc.v0 { background: var(--v0); color: var(--v0fg); } .mc.v1 { background: var(--v1); } .mc.v2 { background: var(--v2); } .mc.v3 { background: var(--v3); }
+.mc.dg { outline: 1px dashed var(--fg); outline-offset: -2px; }
+.mc.bxr { box-shadow: 0 0 0 2px var(--sel); z-index: 1; } .mc.bxg { box-shadow: 0 0 0 2px var(--ok); z-index: 1; }
+.dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; vertical-align: -.08em; margin-right: .25rem; }
+.dot.r { box-shadow: inset 0 0 0 2px var(--sel); } .dot.g { box-shadow: inset 0 0 0 2px var(--ok); }
+.pics { display: flex; flex-wrap: wrap; gap: 1rem; }
+.pics figure { margin: 0; display: flex; flex-direction: column; gap: .35rem; font-size: .88rem; color: var(--muted); max-width: 100%; }
+.pics canvas { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; image-rendering: pixelated; }
+table.cmp td, table.cmp th { vertical-align: top; }
 </style>
 
 <main>
   <p class="kicker">A maths puzzle, partly solved</p>
   <h1>Who wins the jumping game?</h1>
-  <p class="lede">Two players, one token, a grid that goes on forever. We worked out who wins. For some versions of the game a computer has checked our answer completely. For others we have an answer that has never failed a test, but is not yet proved.</p>
+  <p class="lede">Two players, one token, a grid that never ends. We worked out who wins, and found that a board which looks like chaos is really a small picture copied over and over.</p>
 
   <h2>1. The game</h2>
   <div class="box fig">
@@ -125,29 +137,22 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     </svg>
     <div class="cap">
       <p>The red dot is the token. Players take turns jumping it toward the bottom-left corner.</p>
-      <p><strong>Jump A:</strong> 1 left and 2 down.<br><strong>Jump B:</strong> 2 left and 1 down.<br><strong>Jump C:</strong> 3 left and 3 down (A and B together).</p>
+      <p><strong>Jump A:</strong> 1 left and 2 down.<br><strong>Jump B:</strong> 2 left and 1 down.<br><strong>Jump C:</strong> 3 left and 3 down.</p>
       <p>The token must stay on the grid. <strong>If it is your turn and no jump fits, you lose.</strong></p>
     </div>
   </div>
-  <p>Here the jump sizes are 1 and 2. You can pick any two whole numbers instead, such as 1 and 3, or 4 and 13. <strong>Each pair of sizes is its own game.</strong> We call the smaller one the small size and the larger one the big size.</p>
-  <p>We studied three games. These three names are used on the rest of this page:</p>
-  <div class="box">
-    <p><strong>Two-jump game.</strong> Only jumps A and B are allowed.</p>
-    <p><strong>Easy three-jump game.</strong> Jumps A, B and C are allowed, and the big size is at most double the small size. Example: sizes 1 and 2.</p>
-    <p><strong>Hard three-jump game.</strong> Jumps A, B and C are allowed, and the big size is more than double the small size. Example: sizes 1 and 3. Part 5 explains what makes this one harder.</p>
-  </div>
+  <p>The numbers 1 and 2 are the <strong>jump sizes</strong>. Pick two other numbers, say 1 and 3, and you get a different game. We call them the small size and the big size.</p>
 
   <h2>2. Who wins?</h2>
-  <p>There are no dice and nothing is hidden. So if both players play as well as possible, the winner is already decided by where the token starts.</p>
-  <p>That means every square is one of two kinds:</p>
+  <p>There are no dice and nothing is hidden. So if both players play perfectly, the winner is decided by where the token starts. Every square is one of two kinds:</p>
   <ul>
-    <li>a <strong>winning square</strong>: the player who has to move from here can win;</li>
-    <li>a <strong>losing square</strong>: the player who has to move from here will lose, whatever they try.</li>
+    <li>a <strong>winning square</strong>: whoever has to move from here can win;</li>
+    <li>a <strong>losing square</strong>: whoever has to move from here will lose.</li>
   </ul>
-  <p><strong>Example.</strong> Two-jump game, sizes 1 and 2, token on the square 3 across and 3 up. You can jump to (2, 1) or to (1, 2). Either way, your opponent then jumps to the corner (0, 0). Now it is your turn and no jump fits. You lose. So (3, 3) is a losing square.</p>
+  <p><strong>Example,</strong> with jumps A and B only. The token is on (3, 3): 3 across, 3 up. You can jump to (2, 1) or to (1, 2). Either way your opponent jumps to the corner (0, 0), and you are stuck. So (3, 3) is a losing square.</p>
 
   <h2>3. Play it</h2>
-  <p>You play first, the computer plays second. <strong>Tap one of the blue-edged squares to jump there.</strong> Keep going until someone cannot jump.</p>
+  <p>You go first, the computer goes second. <strong>Tap a blue-edged square to jump there.</strong></p>
   <div class="box">
     <div class="controls" role="group" aria-label="Choose a game">
       <button class="preset" id="p1" data-a="1" data-b="2" data-g="2" aria-pressed="true">Two-jump · sizes 1, 2</button>
@@ -170,109 +175,55 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     </div>
     <p id="explain"></p>
   </div>
-  <p>The computer never makes a mistake. Press <strong>Show the answer</strong> to see why: the dark squares are the losing squares. To win, always jump onto a dark square, so that your opponent has to move from it.</p>
-  <p>The numbers 1, 2 and 3 on the other squares are called <strong>values</strong>. A value says more than "winning". It is what you need if several boards are played at the same time. Values are much harder to work out than win or lose.</p>
+  <p>The computer never loses a game it can win. Press <strong>Show the answer</strong> to see how: dark squares are losing squares. Always jump onto a dark square and your opponent is the one in trouble.</p>
+  <p>The other squares carry a number, 1, 2 or 3. Think of it as a finer score for winning squares. Losing squares have the number 0. These numbers are called <strong>values</strong>, and they are much harder to work out than just win or lose.</p>
 
-  <h2>4. The real question</h2>
-  <p class="big">The grid never ends. Can you tell the winner from any square, even one a million steps away, without playing the game out?</p>
-  <p>If you can, with a rule that always works, the game is <strong>solved</strong>.</p>
+  <h2>4. The question</h2>
+  <p class="big">The grid never ends. Can you know the value of any square, even one a million steps away, without filling in the whole board?</p>
+  <p>If you can, the game is <strong>solved</strong>.</p>
 
-  <h2>5. Why is one game easy and the other hard?</h2>
-  <p>Think of the board as a huge wall, and of the values as wallpaper. Wallpaper is a pattern that repeats. If you know one piece of it, you know all of it, however far it goes.</p>
-  <div class="box fig">
-    <svg viewBox="0 0 360 200" width="360" height="200" role="img" aria-label="Left: in the easy game two wallpapers overlap along the diagonal. Right: in the hard game they stop short and leave a stripe along the diagonal.">
-      <polygon class="z-up" points="10,170 30,170 160,40 160,20 10,20"/>
-      <polygon class="z-lo" points="10,170 10,150 140,20 160,20 160,170"/>
-      <rect class="z-frame" x="10" y="20" width="150" height="150"/>
-      <path class="z-diag" d="M10 170L160 20"/>
-      <text class="g-txt" x="85" y="190" text-anchor="middle">Easy: they overlap</text>
-      <polygon class="z-up2" points="200,145 325,20 200,20"/>
-      <polygon class="z-lo2" points="225,170 350,170 350,45"/>
-      <polygon class="z-st" points="200,170 225,170 350,45 350,20 325,20 200,145"/>
-      <rect class="z-frame" x="200" y="20" width="150" height="150"/>
-      <path class="z-diag" d="M200 170L350 20"/>
-      <text class="g-txt" x="275" y="190" text-anchor="middle">Hard: a stripe is left</text>
-    </svg>
-    <div class="cap">
-      <p><span class="chip z-up2"></span> wallpaper that covers the top-left side<br><span class="chip z-lo2"></span> wallpaper that covers the bottom-right side<br><span class="chip z-st"></span> the stripe that neither one covers</p>
-      <p>The dashed line is the diagonal.</p>
-    </div>
+  <h2>5. The trick: far-away squares are copies</h2>
+  <p>Here is a real board. The game uses jumps A, B, C with sizes 1 and 3. Every number was worked out by the rules, nothing else.</p>
+  <div class="box">
+    <div class="boardwrap"><div class="mini" id="miniHard"></div></div>
+    <p><span class="dot r"></span>Look at the nine numbers in the red box. <span class="dot g"></span>Now look at the green box, which is 7 squares to the right and 13 squares up. <strong>The same nine numbers.</strong></p>
   </div>
-  <p><strong>Easy three-jump game.</strong> There are two wallpapers. One covers everything above the diagonal and a little below it. The other covers everything below the diagonal and a little above it. Along the diagonal they overlap. So every square on the board is covered by a pattern we know, and the game is solved. <span class="tagp pv">Proved</span></p>
-  <p><strong>Hard three-jump game.</strong> The two wallpapers are still there, but each one stops before it reaches the diagonal. A stripe is left bare between them. The stripe has a pattern of its own, different from both wallpapers and more complicated. To solve the game you have to work out the stripe as well.</p>
-  <p><span class="tagp pv">Proved</span> For the 60 solved games: the two wallpapers, and that the stripe repeats in its own way. <span class="tagp ts">Tested</span> The same for all other games of this type, and that the wallpapers really do stop at the stripe.</p>
-  <p><strong>Where does "double" come in?</strong> The switch happens exactly there. If the big size is at most double the small size, the two wallpapers overlap. If it is more than double, they do not. We proved the first half of that sentence, and our tests show the second half. We do not have a simple reason why the switch sits at exactly double.</p>
-  <p><strong>One more honest detail.</strong> The picture on the right is what we found when the big size is 3 to 4, 5 to 6, or 7 to 8 times the small size. When it is 2 to 3, 4 to 5, or 6 to 7 times, we could not find wallpaper of this kind at all. Those games are harder still, and nothing about them is solved.</p>
-  <p>You can see the difference yourself. On the board in part 3, press "Show the answer" and switch between "Easy three-jump · sizes 1, 2" and "Hard three-jump · sizes 1, 3".</p>
+  <p>That is not luck. In this game, every square on or above the dashed line has an exact copy 7 right and 13 up. The dashed line, where across equals up, is called the <strong>diagonal</strong>.</p>
+  <p>So you never need the far-away part of the board. Any square up there is a copy of a copy of a copy of a square near the corner.</p>
+  <p><strong>Below the dashed line</strong> the board is a mirror image of the part above it. Fold along the dashed line and the two halves match.</p>
+  <p><strong>One catch.</strong> In a narrow stripe right next to the diagonal, this copying is not enough. The stripe has its own rule: its numbers repeat every 20 squares as you walk along the diagonal. Copying, mirroring and the stripe rule together reach every square on the board.</p>
 
-  <h2>6. What people knew before</h2>
-  <p>Mathematicians studied this game in a research paper in 2024. They found:</p>
+  <h2>6. Easy games and hard games</h2>
+  <p>How well the copying works depends on the two jump sizes.</p>
   <ul>
-    <li><strong>Two-jump game:</strong> which squares are losing, for every pair of sizes. Not the values.</li>
-    <li><strong>Easy three-jump game</strong> (big size at most double the small size): which squares are losing. Not the values.</li>
-    <li><strong>Hard three-jump game</strong> (big size more than double the small size): nothing proved. They showed computer pictures of two boards and wrote that these are more complicated.</li>
+    <li><strong>Easy:</strong> the big size is at most double the small size, like 1 and 2. Copying and mirroring alone cover the whole board. There is no awkward stripe.</li>
+    <li><strong>Hard:</strong> the big size is more than double the small size, like 1 and 3. The stripe appears, and it gets more complicated as the sizes change.</li>
   </ul>
+  <p>The switch happens exactly at double. We can prove it works up to double, and we can see it stop working after that. We do not have a simple reason for why "double" is the exact spot.</p>
 
-  <h2>7. What we found</h2>
-  <p>Two labels are used from here on, and they mean different things:</p>
-  <p class="key"><span><span class="tagp pv">Proved</span> A computer checked every step of the reasoning. It is certain.</span><span><span class="tagp ts">Tested</span> It was right every time we tried it, but nobody has proved it. It could still turn out wrong. Part 10 explains why such findings are still worth a lot.</span></p>
-  <div class="tiers">
-    <div class="tier ext">
-      <span class="lab">We finished what was started</span>
-      <ul>
-        <li><span class="tagp pv">Proved</span><strong>Two-jump game: solved, values included, for every pair of sizes.</strong> A three-step rule gives the value of any square.</li>
-        <li><span class="tagp pv">Proved</span><strong>Easy three-jump game: solved, values included, for every pair of sizes.</strong></li>
-      </ul>
+  <h2>7. What was known, and what we added</h2>
+  <p>Two labels are used below. <span class="tagp pv">Proved</span> means a computer checked every step, so it is certain. <span class="tagp ts">Tested</span> means it was right every time we tried, but there is no proof yet, so it could still be wrong.</p>
+  <div class="tablewrap"><table class="cmp">
+    <thead><tr><th>Game</th><th>Known before (2024 research paper)</th><th>What we added</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Jumps A and B only</strong></td><td>Which squares are losing.</td><td><span class="tagp pv">Proved</span> The value of every square, for every pair of sizes.</td></tr>
+      <tr><td><strong>Jumps A, B, C, easy</strong></td><td>Which squares are losing.</td><td><span class="tagp pv">Proved</span> The value of every square, for every pair of sizes.</td></tr>
+      <tr><td><strong>Jumps A, B, C, hard</strong></td><td>Nothing proved. Two computer pictures, and a note that it looks more complicated.</td><td><span class="tagp pv">Proved</span> 60 of these games completely solved.<br><span class="tagp pv">Proved</span> A method that solves more of them by computer.<br><span class="tagp ts">Tested</span> The copy rule and the stripe rule for the rest (105 games tried, no failure).<br><span class="tagp ts">Tested</span> The five-pictures finding below.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The 60 solved games are the ones with small size 1 to 5 where the big size is 3 to 4, 5 to 6, or 7 to 8 times the small size. When it is 2 to 3, 4 to 5, or 6 to 7 times, the board behaves differently and none of those games is solved.</p>
+
+  <h2>8. The surprise: endless games, five pictures</h2>
+  <p>Each pair of sizes is its own game, so you would expect each to have its own board. Here are three hard games.</p>
+  <div class="box">
+    <div class="pics">
+      <figure><canvas id="pc1" width="180" height="180"></canvas><span>Sizes 5 and 17</span></figure>
+      <figure><canvas id="pc2" width="180" height="180"></canvas><span>Sizes 7 and 24</span></figure>
+      <figure><canvas id="pc3" width="180" height="180"></canvas><span>Sizes 5 and 19</span></figure>
     </div>
-    <div class="tier new">
-      <span class="lab">We went where nobody had</span>
-      <ul>
-        <li><span class="tagp pv">Proved</span><strong>60 hard three-jump games solved.</strong> Before this, not a single hard three-jump game was solved. The 60 are the games with small size 1, 2, 3, 4 or 5, where the big size is 3 to 4 times, 5 to 6 times, or 7 to 8 times the small size.</li>
-        <li><span class="tagp pv">Proved</span><strong>A way to solve more of them.</strong> We proved that for these games you only have to check a small part of the board. If two repeating patterns hold there, they hold everywhere. A computer does the check.</li>
-        <li><span class="tagp ts">Tested</span><strong>The same two patterns work for every game in those ranges, not just the 60.</strong> We tried 105 games. It never failed.</li>
-        <li><span class="tagp ts">Tested</span><strong>Our favourite: endless many games, only five boards.</strong> Take every hard three-jump game where the big size is between 3 and 4 times the small size. There are infinitely many. Their boards all follow one of just five layouts. We drew the five layouts from 108 games, then used them to predict 33 bigger games we had never computed. All 33 predictions were exactly right.</li>
-      </ul>
-    </div>
+    <p>Each picture shows the corner of a board, one coloured dot per square. The first two are different games, yet they are the same picture, slightly stretched. The third is a different picture.</p>
   </div>
-
-  <h2>8. The patterns, on the board</h2>
-  <p>Go back to the board, choose "Hard three-jump · sizes 1, 3" and press "Show the answer". The line of squares from the corner going straight up-right, where across equals up, is called the <strong>diagonal</strong>.</p>
-  <ul>
-    <li><strong>Pattern 1: the twin.</strong> Take any square on the diagonal or above it. Go 7 right and 13 up. That square, outlined in green, has the same value. Always.</li>
-    <li><strong>Pattern 2: the stripe.</strong> Just above the diagonal there is a stripe 6 squares wide. Inside it, once you are at least 7 squares from the left edge, the values repeat every 20 squares as you move along the diagonal.</li>
-    <li><strong>Mirror.</strong> Swapping "across" and "up" never changes a value, so everything below the diagonal is a mirror image of what is above it.</li>
-  </ul>
-  <div class="box fig">
-    <svg viewBox="0 0 220 215" width="220" height="215" role="img" aria-label="A square board with a dashed diagonal. A dot above the diagonal and a second dot up and to the right of it are joined by an arrow: they have the same value. A shaded stripe runs along the diagonal.">
-      <rect class="z-frame" x="20" y="10" width="180" height="180"/>
-      <polygon class="z-st" points="20,190 20,160 170,10 200,10"/>
-      <path class="z-diag" d="M20 190L200 10"/>
-      <circle class="g-tok" cx="55" cy="95" r="6"/>
-      <circle class="g-twin" cx="90" cy="30" r="6"/>
-      <path class="g-arrow" d="M58 89L85 39"/><path class="g-head" d="M88 33l-1 10-8-4z"/>
-      <text class="g-mut" x="96" y="66">same value</text>
-      <text class="g-mut" x="120" y="128">stripe</text>
-      <text class="g-txt" x="110" y="208" text-anchor="middle">Hard game, sizes 1 and 3</text>
-    </svg>
-    <div class="cap">
-      <p><strong>Pattern 1.</strong> The red dot and the green dot always have the same value. The green one is 7 right and 13 up.</p>
-      <p><strong>Pattern 2.</strong> Inside the shaded stripe, the values repeat every 20 squares along the dashed diagonal.</p>
-      <p><strong>Mirror.</strong> Fold the board along the dashed line and the two halves match.</p>
-    </div>
-  </div>
-  <p>These three facts let you walk any far-away square back to a small area near the corner, where the values are known. That is how the game is solved.</p>
-  <p>The numbers 7, 13, 6 and 20 belong to sizes 1 and 3. Other sizes have their own numbers, but the same two patterns.</p>
-
-  <h2>9. Five boards</h2>
-  <p>Divide the big size by the small size. Call the result the <strong>ratio</strong>. For sizes 2 and 7 the ratio is 3.5.</p>
-  <p>For every game we looked at with ratio between 3 and 4, the board follows one of five layouts, and the ratio alone decides which:</p>
-  <ul>
-    <li>ratio between 3 and 3.25</li>
-    <li>ratio between 3.25 and 3.33…</li>
-    <li>ratio between 3.33… and 3.5</li>
-    <li>ratio between 3.5 and 3.66…</li>
-    <li>ratio between 3.66… and 4</li>
-  </ul>
+  <p>What decides the picture is the <strong>ratio</strong>: the big size divided by the small size. 17 ÷ 5 = 3.4 and 24 ÷ 7 = 3.43 are close, so those two games match. 19 ÷ 5 = 3.8 is further away.</p>
   <div class="box">
     <svg viewBox="0 0 340 86" width="340" height="86" role="img" aria-label="A number line from 3 to 4 cut into five coloured pieces at 3.25, 3.33, 3.5 and 3.67. Each piece is one board layout.">
       <rect class="r1" x="20" y="24" width="75" height="22"/><rect class="r2" x="95" y="24" width="25" height="22"/><rect class="r3" x="120" y="24" width="50" height="22"/><rect class="r4" x="170" y="24" width="50" height="22"/><rect class="r5" x="220" y="24" width="100" height="22"/>
@@ -281,49 +232,45 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
       <text class="g-mut" x="20" y="66" text-anchor="middle">3</text><text class="g-mut" x="91" y="66" text-anchor="middle">3.25</text><text class="g-mut" x="124" y="80" text-anchor="middle">3.33</text><text class="g-mut" x="170" y="66" text-anchor="middle">3.5</text><text class="g-mut" x="220" y="80" text-anchor="middle">3.67</text><text class="g-mut" x="320" y="66" text-anchor="middle">4</text>
       <text class="g-mut" x="170" y="13" text-anchor="middle">ratio = big size ÷ small size</text>
     </svg>
-    <p>Find a game's ratio on this line. The piece it lands in tells you which of the five layouts its board has. Examples: sizes 5 and 16 have ratio 3.2, so layout 1. Sizes 5 and 17 have ratio 3.4, so layout 3. Sizes 5 and 19 have ratio 3.8, so layout 5.</p>
-    <p>Games whose ratio falls exactly on one of the four borders, such as sizes 2 and 7 with ratio 3.5, were not part of this test.</p>
+    <p>For every game with ratio between 3 and 4, find the ratio on this line. The piece it lands in tells you which of five pictures the board is.</p>
   </div>
-  <p>Two games with the same layout have the same picture. The bigger game's picture is just stretched.</p>
-  <p><span class="tagp pv">Proved</span> We proved the reason this can happen: a board only depends on how the two sizes compare with each other, not on how big they are.</p>
-  <p><span class="tagp ts">Tested</span> That there are exactly five layouts is not proved. We found five in 166 games, and they predicted 33 more games perfectly.</p>
+  <p><span class="tagp ts">Tested</span> We worked out the five pictures from 108 games. Then we used them to predict 33 bigger games we had never computed. All 33 came out exactly right. It is still not proved that this works for every game.</p>
+  <p><span class="tagp pv">Proved</span> We did prove why two games can share a picture at all: a board only depends on how the two sizes compare with each other, not on how big they are.</p>
 
-  <h2>10. Why the "Tested" findings matter too</h2>
-  <p>A tested finding is not certain, so why put it on the page? Three reasons.</p>
+  <h2>9. Why "tested" findings still count</h2>
   <ul>
-    <li><strong>It tells you the answer before the proof exists.</strong> With the five layouts, anyone can work out the board of a game they have never seen, with ratio between 3 and 4. So far that has been right every single time. For most uses, knowing the answer is what counts.</li>
-    <li><strong>It made predictions that could have failed, and did not.</strong> We built the five layouts from 108 games. Then we used them on 33 bigger games we had not looked at. If the idea were wrong, some of those 33 boards would almost surely have come out different. None did. A lucky guess does not survive a test like that.</li>
-    <li><strong>It tells the next person exactly what to prove.</strong> In mathematics, a precise statement that passes every test is called a <strong>conjecture</strong>. Finding the right conjecture is often the hardest step. Before, the hard three-jump game was "complicated pictures". Now it is a short list of exact statements waiting for a proof.</li>
+    <li><strong>They made a risky prediction and got it right.</strong> If the five-pictures idea were wrong, some of those 33 unseen boards would almost surely have come out different.</li>
+    <li><strong>They tell the next person exactly what to prove.</strong> Before, the hard games were "complicated pictures". Now there is a short, exact list of statements waiting for a proof.</li>
   </ul>
-  <p><strong>Why we still keep the two labels apart.</strong> Passing tests is strong evidence, not certainty. Patterns in mathematics have held for millions of cases and then failed. We saw a small version of that ourselves: an early formula for the two-jump game worked on every game where the big size is at most double the small size, and failed on all 1,260 games we tried beyond that. Only a proof rules out that kind of surprise. That is why "Tested" never gets called "Proved" on this page.</p>
+  <p>But tested is not proved. One of our own early formulas passed every test on the easy sizes and then failed on all 1,260 harder ones we tried. Only a proof rules out that kind of surprise.</p>
 
-  <h2>11. Does this matter?</h2>
-  <p>Honestly: it matters a little, to a small group of people, and it is interesting for one bigger reason.</p>
+  <h2>10. Does this matter?</h2>
   <ul>
-    <li><strong>It is not useful in daily life.</strong> This game does not model anything in physics, engineering or money. It is a puzzle in pure mathematics.</li>
-    <li><strong>It answers questions that researchers left open.</strong> The 2024 paper could not solve any hard three-jump game. Now 60 are solved, with a method that solves more.</li>
-    <li><strong>It shows a surprise.</strong> A problem that looks endless and messy, infinitely many games on infinitely large boards, seems to come down to five pictures. Finding hidden order like that is what mathematicians work for.</li>
-    <li><strong>The bigger reason is how it was done.</strong> The computing, the guessing, the proofs and the checking were done by an AI system working with one person, in one day, with a second program checking every proof. That is a new way of doing mathematics, and this is a small, complete example of it.</li>
+    <li><strong>Not for daily life.</strong> It is a puzzle in pure mathematics. It does not help build or cure anything.</li>
+    <li><strong>It answers something researchers left open.</strong> No hard game was solved before. Now 60 are.</li>
+    <li><strong>It found hidden order.</strong> Something that looked endless and messy seems to come down to five pictures.</li>
+    <li><strong>How it was done is new.</strong> An AI system and one person did the computing, guessing and proving in one day, and a separate program checked every proof.</li>
   </ul>
-  <p>It is not a famous unsolved problem, and nobody will win a prize for it. It is a real piece of new mathematics, small and carefully checked.</p>
+  <p>It is not a famous problem and there is no prize. It is a small, real piece of new mathematics, carefully checked.</p>
 
-  <h2>12. What is still unknown</h2>
+  <h2>11. Still unknown</h2>
   <ul>
-    <li><strong>One proof for all hard three-jump games at once.</strong> We solve them one by one with a computer. One proof that covers every game in a range does not exist yet.</li>
-    <li><strong>Hard three-jump games with ratio between 2 and 3, 4 and 5, or 6 and 7.</strong> These follow a different pattern. None of them is solved. Sizes 2 and 5 is one of them; you can see its board above.</li>
-    <li><strong>Whether experts agree this is new.</strong> We read the research papers closest to this and did not find these results. No expert has checked our work yet.</li>
+    <li>One proof that covers all hard games at once. Today they are solved one at a time.</li>
+    <li>The hard games with ratio between 2 and 3, 4 and 5, or 6 and 7. None is solved.</li>
+    <li>Whether experts agree it is new. We searched the research and found nothing like it, but no expert has checked yet.</li>
   </ul>
-
-  <h2>13. How we did it</h2>
-  <ol>
-    <li><strong>Computed.</strong> A program filled in boards with hundreds of millions of squares, using only the rules of the game.</li>
-    <li><strong>Guessed.</strong> We looked for patterns and wrote them down as exact rules. Several guesses were wrong.</li>
-    <li><strong>Tried to break each guess</strong> on much bigger boards. The wrong ones failed.</li>
-    <li><strong>Proved what survived,</strong> in a language called Lean. In Lean, a computer checks every step and refuses anything that does not follow. We also gave it a table with one wrong number on purpose, and it refused it.</li>
-    <li><strong>Read what others had done,</strong> so we could say honestly what was already known.</li>
-  </ol>
 
   <h2>For the curious: exact rules and numbers</h2>
+  <details>
+    <summary>How we did it</summary>
+    <div>
+      <p>1. A program filled in boards with hundreds of millions of squares, using only the rules of the game.</p>
+      <p>2. We looked for patterns and wrote them down as exact rules. Several guesses were wrong.</p>
+      <p>3. We tried to break each rule on much bigger boards. The wrong ones failed.</p>
+      <p>4. We proved what survived in a language called Lean, where a computer checks every step. We also gave it a table with one wrong number on purpose, and it refused it.</p>
+      <p>5. We read what others had done, to say honestly what was already known.</p>
+    </div>
+  </details>
   <p>In these notes <span class="m">a</span> is the small size and <span class="m">b</span> is the big size.</p>
   <details>
     <summary>How the value of a square is defined</summary>
@@ -388,29 +335,33 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <footer>The board on this page is computed in your browser from the rules of the game alone. Test counts and proof results are from the project's own runs, 23 November 2026.</footer>
 </main>
 
+
 <script>
 (function () {
-  var N = 20, a = 1, b = 2, g = 2, G = null, tok = [5, 4], show = false, over = false, busy = false;
-  var board = document.getElementById('board'), explain = document.getElementById('explain'), status = document.getElementById('status');
-  var legend = document.getElementById('legend'), revealBtn = document.getElementById('reveal');
-  var presets = Array.prototype.slice.call(document.querySelectorAll('button.preset[data-a]'));
-
-  function options(x, y) {
+  function mex(vals) { var k = 0; while (vals.indexOf(k) >= 0) k++; return k; }
+  function optionsOf(x, y, a, b, g) {
     var out = [], mv = [[a, b, 'A'], [b, a, 'B']];
     if (g === 3) mv.push([a + b, a + b, 'C']);
     mv.forEach(function (m) { var nx = x - m[0], ny = y - m[1]; if (nx >= 0 && ny >= 0) out.push([nx, ny, m[2]]); });
     return out;
   }
-  function mex(vals) { var k = 0; while (vals.indexOf(k) >= 0) k++; return k; }
-  function compute() {
-    var T = [];
-    for (var s = 0; s <= 2 * (N - 1); s++)
-      for (var x = 0; x < N; x++) { var y = s - x; if (y < 0 || y >= N) continue;
-        if (!T[x]) T[x] = [];
-        T[x][y] = mex(options(x, y).map(function (o) { return T[o[0]][o[1]]; })); }
+  // table of values on [0,W) x [0,H), filled in order of x + y
+  function table(a, b, g, W, H) {
+    var T = [], x, y, s;
+    for (x = 0; x < W; x++) T[x] = new Array(H);
+    for (s = 0; s <= W + H - 2; s++)
+      for (x = Math.max(0, s - H + 1); x < W && x <= s; x++) { y = s - x;
+        T[x][y] = mex(optionsOf(x, y, a, b, g).map(function (o) { return T[o[0]][o[1]]; })); }
     return T;
   }
-  // the proved shift, where there is one: returns [dx, dy] or null
+
+  /* ---------- the playable board ---------- */
+  var N = 20, a = 1, b = 2, g = 2, G = null, tok = [5, 4], show = false, over = false, busy = false;
+  var board = document.getElementById('board'), explain = document.getElementById('explain'), status = document.getElementById('status');
+  var legend = document.getElementById('legend'), revealBtn = document.getElementById('reveal');
+  var presets = Array.prototype.slice.call(document.querySelectorAll('button.preset[data-a]'));
+  function options(x, y) { return optionsOf(x, y, a, b, g); }
+  // the copy rule, where one is known: returns [dx, dy] or null
   function shift(x, y) {
     if (g !== 3) return null;
     if (b <= 2 * a) return (x <= y + 2 * (b - a)) ? [2 * a + b, a + 2 * b] : null;
@@ -420,7 +371,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   }
   function cell(x, y) { return document.getElementById('c' + x + '_' + y); }
   function build() {
-    G = compute();
+    G = table(a, b, g, N, N);
     board.style.gridTemplateColumns = 'repeat(' + (N + 1) + ', 1.5rem)';
     var html = '';
     for (var y = N - 1; y >= 0; y--) {
@@ -444,23 +395,20 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     var t = '';
     if (show) {
       var v0 = G[tok[0]][tok[1]];
-      t = 'The token is on (' + tok[0] + ', ' + tok[1] + '), a ' + (v0 === 0 ? 'losing' : 'winning') + ' square for whoever must move (value ' + v0 + ').';
+      t = 'The token is on (' + tok[0] + ', ' + tok[1] + '). This is a ' + (v0 === 0 ? 'losing' : 'winning') + ' square for whoever must move. Its value is ' + v0 + '.';
       var s = shift(tok[0], tok[1]);
       if (s) { var tx = tok[0] + s[0], ty = tok[1] + s[1];
-        if (tx < N && ty < N) { cell(tx, ty).classList.add('twin'); t += ' Its twin (' + tx + ', ' + ty + ') has the same value, ' + G[tx][ty] + '.'; }
-        else t += ' Its twin (' + tx + ', ' + ty + ') is beyond the part of the board drawn here.'; }
-      else if (g === 3 && b > 2 * a && Math.ceil(b / (2 * a)) * 2 * a - b > a) t += ' No rule is known for this game; these values come from brute force.';
+        if (tx < N && ty < N) { cell(tx, ty).classList.add('twin'); t += ' Its copy, outlined in green at (' + tx + ', ' + ty + '), has the same value.'; } }
+      else if (g === 3 && b > 2 * a && Math.ceil(b / (2 * a)) * 2 * a - b > a) t += ' Nobody has a rule for this game yet. These values come from filling in the board square by square.';
     } else t = 'Tap any other square to put the token there and start again.';
     explain.textContent = t;
   }
   function newGame(x, y) {
-    tok = [x, y]; over = false; busy = false;
-    status.textContent = options(x, y).length ? 'Your turn. Tap an outlined square.' : 'No jump fits from here. Tap another square to start.';
-    if (!options(x, y).length) over = true;
+    tok = [x, y]; busy = false; over = !options(x, y).length;
+    status.textContent = over ? 'No jump fits from here. Tap another square to start.' : 'Your turn. Tap a blue-edged square.';
     paint();
   }
   function start() {
-    // a starting square from which the first player can win
     var cands = [];
     for (var x = 4; x < N - 4; x++) for (var y = 4; y < N - 4; y++) if (G[x][y] !== 0) cands.push([x, y]);
     var c = cands[Math.floor(Math.random() * cands.length)];
@@ -468,10 +416,10 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   }
   function computerMove() {
     var opts = options(tok[0], tok[1]);
-    if (!opts.length) { over = true; busy = false; status.textContent = 'The computer is stuck. You win!'; paint(); return; }
+    if (!opts.length) { over = true; busy = false; status.textContent = 'The computer cannot jump. You win!'; paint(); return; }
     var best = opts.filter(function (o) { return G[o[0]][o[1]] === 0; })[0] || opts[0];
     tok = [best[0], best[1]]; busy = false;
-    if (!options(tok[0], tok[1]).length) { over = true; status.textContent = 'The computer jumped to (' + tok[0] + ', ' + tok[1] + '). You are stuck. You lose.'; }
+    if (!options(tok[0], tok[1]).length) { over = true; status.textContent = 'The computer jumped to (' + tok[0] + ', ' + tok[1] + '). You cannot jump. You lose.'; }
     else status.textContent = 'The computer jumped to (' + tok[0] + ', ' + tok[1] + '). Your turn.';
     paint();
   }
@@ -492,5 +440,35 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     show = !show; revealBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
     revealBtn.textContent = show ? 'Hide the answer' : 'Show the answer'; legend.hidden = !show; paint(); });
   build(); newGame(5, 4);
+
+  /* ---------- part 5: a real board with two matching boxes ---------- */
+  (function () {
+    var el = document.getElementById('miniHard'); if (!el) return;
+    var W = 16, H = 23, T = table(1, 3, 3, W, H), html = '';
+    function inBox(x, y, bx, by) { return x >= bx && x < bx + 3 && y >= by && y < by + 3; }
+    el.style.gridTemplateColumns = 'repeat(' + W + ', 1.12rem)';
+    for (var y = H - 1; y >= 0; y--) for (var x = 0; x < W; x++) {
+      var cls = 'mc v' + T[x][y];
+      if (x === y) cls += ' dg';
+      if (inBox(x, y, 4, 6)) cls += ' bxr';
+      if (inBox(x, y, 11, 19)) cls += ' bxg';
+      html += '<div class="' + cls + '">' + T[x][y] + '</div>';
+    }
+    el.innerHTML = html;
+  })();
+
+  /* ---------- part 8: three boards drawn as pictures ---------- */
+  function picture(id, pa, pb) {
+    var cv = document.getElementById(id); if (!cv || !cv.getContext) return;
+    var L = 6 * (pa + pb), T = table(pa, pb, 3, L, L), ctx = cv.getContext('2d'), k = cv.width / L;
+    var cs = getComputedStyle(document.documentElement);
+    var col = ['--v0', '--v1', '--v2', '--v3'].map(function (n) { return cs.getPropertyValue(n).trim() || '#888'; });
+    for (var x = 0; x < L; x++) for (var y = 0; y < L; y++) {
+      ctx.fillStyle = col[T[x][y]];
+      ctx.fillRect(Math.floor(x * k), Math.floor(cv.height - (y + 1) * k), Math.ceil(k), Math.ceil(k));
+    }
+  }
+  function pictures() { picture('pc1', 5, 17); picture('pc2', 7, 24); picture('pc3', 5, 19); }
+  if (window.requestAnimationFrame) requestAnimationFrame(pictures); else pictures();
 })();
 </script>
