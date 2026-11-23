@@ -127,7 +127,7 @@ footer { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
     </ol>
   </div>
   <p>Why step 1 is allowed: moving the token by <span class="m">(p, p)</span> never changes its value. Why steps 2 and 3 work: after step 1, once you make Jump A you can never make Jump B later, and the other way round. So the game becomes a choice between two straight runs of forced jumps, and only whether each run has even or odd length matters.</p>
-  <p>The same three steps work for any two jumps, not only the mirror pair A and B. We proved it in that generality.</p>
+  <p>The same three steps work for any two jumps, not only the mirror pair A and B, and on boards with any number of dimensions (a 3-D box, or more). We proved it in that generality.</p>
 
   <h3>Result 2: the width of the messy band</h3>
   <p>Far from the diagonal (the line of squares where <span class="m">x = y</span>), the value depends only on the smaller of <span class="m">x</span> and <span class="m">y</span>. Near the diagonal it does not. We found exactly how wide that exceptional band is:</p>
@@ -184,7 +184,6 @@ footer { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
   <ul>
     <li>The three-jump game when <span class="m">b &gt; 2a</span>. We have tested guesses for how the pattern repeats, but no proof. On the board above, choose three jumps with <span class="m">b &gt; 2a</span> to see patterns nobody has explained yet.</li>
     <li>For the three-jump game with <span class="m">b ≤ 2a</span>, the repeat every <span class="m">3(a + b)</span> squares is proved only near the diagonal, within <span class="m">2(b − a)</span> of it.</li>
-    <li>The two-jump rule also seems to work in three dimensions (tested on 400 pairs of jumps). Our Lean proof covers the flat grid only.</li>
   </ul>
 
   <h2>Words used on this page</h2>
