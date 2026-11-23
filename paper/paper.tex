@@ -3,7 +3,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage[margin=1.15in]{geometry}
+\usepackage{float}
+\usepackage[margin=1.1in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -23,10 +24,12 @@
 \newcommand{\fl}[1]{\left\lfloor #1 \right\rfloor}
 \newcommand{\cl}[1]{\left\lceil #1 \right\rceil}
 
-\title[Nim-values of two- and three-move vector subtraction games]{Nim-values of two- and three-move vector subtraction games,\\ with machine-checked proofs}
+\title[Nim-values of two- and three-move vector subtraction games]{Nim-values of two- and three-move\\ vector subtraction games,\\ with machine-checked proofs}
 \author{Shubham Chakrawar}
 \date{November 2026. Draft.}
 
+\raggedbottom
+\emergencystretch=1.5em
 \begin{document}
 
 \begin{abstract}
@@ -210,7 +213,7 @@ For sharpness take $x=a\cl{b/a}$, $y=x+D_0-1$. Then $x<a+b$, so $r=x$ and $t=\cl
 
 Figure~\ref{f:leaper} shows the band for $(a,b)=(2,5)$.
 
-\begin{figure}[ht]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.46\textwidth]{figs/leaper.pdf}
 \caption{Nim-values of the two-move game $\{(2,5),(5,2)\}$. Outside the two lines $|x-y|=D_0=9$ the value depends only on
@@ -243,6 +246,16 @@ In particular {\rm (a)} and {\rm (b)} determine every value.
 For $\G=0$ this is the description of the $P$-positions in Proposition~47 of~\cite{LSY}, with the same vectors $w_1,w_2$.
 Part~(d) says that far above the diagonal the game behaves like a one-heap game with period $2a+b$ in $x$.
 
+Figure~\ref{f:three} (left) shows $T(2,3)$.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/three.pdf}
+\caption{Nim-values of $T(2,3)$ and $T(1,3)$. The arrows are the translation vector and its mirror image: $(7,8)$ on
+the left (Theorem~\ref{t:three}), $(7,13)$ on the right (Theorem~\ref{t:inst}). On the right the dashed lines bound the
+band $|x-y|<6$, in which the values have period $20$ along the diagonal.}\label{f:three}
+\end{figure}
+
 \begin{proof}[Proof outline]
 Parts (c) and (d) follow from (a) and (b): $w_1+w_2=3(a+b)(1,1)$, and in the band $|x-y|\le 2c$ one of the two
 translations applies to $(x,y)$ and the other to its translate; (d) is an induction on $k$.
@@ -252,7 +265,7 @@ Parts (a) and (b) are proved together by strong induction on $x+y$, in the form
 \item[(R)] if neither $w_1$ nor $w_2$ fits in $(x,y)$, then $\G(x,y)=L(x,y)$;
 \item[(T)] if $w_1\le(x,y)$ and $x\le y+c$, then $\G(x,y)=\G\bigl((x,y)-w_1\bigr)$.
 \end{itemize}
-Statement (T) for all such positions is exactly (b), because the two coordinates of $w_1$ differ by $c$.
+Since the two coordinates of $w_1$ differ by $c$, statement (T) for all such positions is exactly (b).
 
 \emph{Step {\rm (R)}.} By Lemma~\ref{l:mex} it suffices that $L$ satisfies the mex rule on the region: for each available
 move the option lies in the region and has a different $L$, and every smaller value is attained. Both are statements about
@@ -273,15 +286,7 @@ The three case analyses are carried out in Lean by linear integer arithmetic (th
 largest, the existence half of the mex rule in Step~(R), is split into $18$ cases. We do not reproduce them here.
 \end{proof}
 
-Figure~\ref{f:three} (left) shows $T(2,3)$.
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{figs/three.pdf}
-\caption{Nim-values of $T(2,3)$ and $T(1,3)$. The arrows are the translation vector and its mirror image: $(7,8)$ on
-the left (Theorem~\ref{t:three}), $(7,13)$ on the right (Theorem~\ref{t:inst}). On the right the dashed lines bound the
-band $|x-y|<6$, in which the values have period $20$ along the diagonal.}\label{f:three}
-\end{figure}
 
 \section{The three-move game for all \texorpdfstring{$a\le b$}{a <= b}: structure and reduction}
 
@@ -463,7 +468,7 @@ shape can only change when the order of two combinations $aI+bJ$ changes; it doe
 checker for symbolic tables, verifying the hypotheses of Theorem~\ref{t:reduce} for all $\alpha,\beta$ in each interval at
 once, would prove Conjecture~\ref{cj:AB} for $m=2$; we have not built it.
 
-\begin{figure}[ht]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figs/shapes.pdf}
 \caption{Nim-values of three games with $3a<b<4a$. The first two have $b/a$ in the same interval $(10/3,7/2)$ and the
@@ -491,8 +496,10 @@ The certificates of Theorem~\ref{t:inst} store the table as base-$4$ digits of n
 evaluation; the largest takes about nine minutes and $80$~GB of memory. Table~\ref{tab:lean} lists the Lean names.
 The repository, with the scripts that reproduce every number in Section~\ref{s:conj}, is available from the author.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
+\caption{Lean names of the main statements.}\label{tab:lean}
+\smallskip
 \begin{tabular}{@{}ll@{}}
 \toprule
 Statement & Lean name \\
@@ -509,7 +516,6 @@ Theorem~\ref{t:reduce} & \lean{ThreeMove.reduce}, \lean{certifiedD} \\
 Theorem~\ref{t:inst} & \lean{ThreeMove.three\_$a$\_$b$}, one per game \\
 \bottomrule
 \end{tabular}
-\caption{Lean names of the main statements.}\label{tab:lean}
 \end{table}
 
 \section*{Use of AI and acknowledgements}

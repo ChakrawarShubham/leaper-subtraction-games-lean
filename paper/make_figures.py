@@ -77,19 +77,19 @@ def fig_leaper():
 
 
 def fig_three():
-    N = 34
+    N = 48
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.9))
     # left: b <= 2a
     a, b = 2, 3
     G = sg([(a, b), (b, a), (a + b, a + b)], N)
-    show(axes[0], G, f"$T({a},{b})$, $b\\leq 2a$", digits=True)
+    show(axes[0], G, f"$T({a},{b})$, $b\\leq 2a$")
     p, r = 2 * a + b, a + 2 * b
     axes[0].annotate("", xy=(p, r), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.3))
     axes[0].annotate("", xy=(r, p), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.3))
     # right: linear regime m = 2
     a, b = 1, 3
     G = sg([(a, b), (b, a), (a + b, a + b)], N)
-    show(axes[1], G, f"$T({a},{b})$, $b>2a$", digits=True)
+    show(axes[1], G, f"$T({a},{b})$, $b>2a$")
     p, r = 4 * a + b, 4 * b + a
     W = r - p
     axes[1].annotate("", xy=(p, r), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.3))
