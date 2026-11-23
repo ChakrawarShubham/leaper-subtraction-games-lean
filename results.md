@@ -99,4 +99,5 @@ Verification (2026-11-23 15:46 UTC, `logs/three_audit_2026-11-23.log`): `lake bu
 Numerical check before the proof: `experiments/three_reduce.py`, 230 pairs (`a ≤ 20`), 600×600 boards, 0 failures.
 
 **Not proved:** anything for `b > 2a`. The period law and the translation `2m·u+v` for higher regimes are tested conjectures
-(`conjectures.md`). The diagonal period is proved only inside the band `|x−y| ≤ 2(b−a)`. Novelty is not established.
+(`conjectures.md`). The diagonal period is proved only inside the band `|x−y| ≤ 2(b−a)`. Novelty is not established: the
+P-positions and the translation vectors for outcomes are already in LSY Prop. 47 (see `novelty_report.md`).

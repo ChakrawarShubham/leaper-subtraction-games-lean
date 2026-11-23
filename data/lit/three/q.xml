@@ -1,0 +1,297 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/JTwY8a4HUyCvv/UhSNdW/CIQbdk</id>
+  <title>arXiv Query: search_query=abs:"Grundy" AND abs:"subtraction"&amp;id_list=&amp;start=0&amp;max_results=50</title>
+  <updated>2026-11-23T15:56:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22Grundy%22+AND+abs:%22subtraction%22&amp;start=0&amp;max_results=50&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>16</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2610.25829v1</id>
+    <title>A classification of the Nim-sequences for the two-element subtraction game with a single pass</title>
+    <updated>2026-10-19T05:45:26Z</updated>
+    <link href="https://arxiv.org/abs/2610.25829v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.25829v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we provide a complete description of the preperiods, periodic lengths, and the Grundy-value sequences of two-element subtraction games with a single pass option.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-19T05:45:26Z</published>
+    <arxiv:comment>14 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Richard M. Low</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.05358v2</id>
+    <title>Purely Periodic Three-move Subtraction Games</title>
+    <updated>2026-09-16T12:03:07Z</updated>
+    <link href="https://arxiv.org/abs/2609.05358v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.05358v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We determine the full Sprague-Grundy sequence and its least period for a class of three-move subtraction games whose sequences are periodic from the start. Write the move set as $S=\{a,b,c\}$, with $0&lt;a&lt;b&lt;c$ and $\gcd(a,b,c)=1$. The case $a=1$ is known and is summarized separately. For $a\ge2$ and $c\ne a+b$, we give three explicit sufficient tests for pure periodicity, associated with the candidate periods $a+b$, $c+a$, and $c+b$. For fixed $a,b$, the tests depend only on $c\bmod(a+b)$ and are computed from the losing positions of the two-move game $\{a,b\}$. Whenever a test succeeds, we give the losing positions in closed form, reconstruct the remaining values, and prove that the least period is the smallest candidate whose test succeeds. The construction shows how the added move $c$ modifies the two-move pattern to form a repeating block. We also give a uniform formulation of the known additive case $c=a+b$. For $a\ge2$, we conjecture that the tests cover every purely periodic non-additive game. In this range, when $c\ge2(a+b)$, we prove necessity for purely periodic games with least period at most $a+b$.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-04T17:05:05Z</published>
+    <arxiv:comment>38 pages, 2 figures, 2 tables; ancillary Lean 4 formalization and verification scripts</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Hikaru Manabe</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.00871v1</id>
+    <title>Construction of a DFA for Computing Grundy Numbers in the Successful Derivation Games on Right-Linear Grammars</title>
+    <updated>2026-09-01T08:04:28Z</updated>
+    <link href="https://arxiv.org/abs/2609.00871v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.00871v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Inoue et al. have introduced the successful derivation game (SDG) on context-free grammars (CFGs), which is a generalization of classic heap-based games including subtraction games and Keyles, and shown that the least upper bound of the Grundy numbers in the SDG on a given CFG G is undecidable in general even when we restrict G to be a linear CFG. This paper shows that for the SDG on a right-linear grammar (RLG), we can construct a DFA for computing the Grundy number of a given position. In other words, for the SDG on an RLG, the set of positions with a given Grundy number c is regular. As a corollary, the least upper bound of the Grundy numbers in the SDG on a given RLG is decidable. We also investigate the complexity of computing the least upper bound of the Grundy numbers in the SDG on a given RLG, and it is shown to be PSPACE-complete.</summary>
+    <category term="cs.FL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-01T08:04:28Z</published>
+    <arxiv:primary_category term="cs.FL"/>
+    <author>
+      <name>Yoshiaki Takata</name>
+    </author>
+    <author>
+      <name>Yusuke Inoue</name>
+    </author>
+    <author>
+      <name>Hiroyuki Seki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.14321v1</id>
+    <title>A Subtraction Nim with a Pass</title>
+    <updated>2026-05-14T03:34:08Z</updated>
+    <link href="https://arxiv.org/abs/2605.14321v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.14321v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider a subtraction Nim with subtraction set {s_1,s_2,s_3={2,4n,4n+2}, where n is a positive integer such that n &gt;= 3. We do not treat the case that n=1 or n=2 in this article. We show that this game satisfies the reverse-mex property of Grundy numbers, i.e., G(x)=mex{G(x+s_1), G(x+s_2), G(x+s_3)}, where the mex is taken over successors rather than predecessors. We modify the rule of this subtraction Nim to allow a one-time pass, that is, a passing move usable at most once during the game, unavailable from terminal positions; once used by either player, it becomes unavailable. In classical Nim, the introduction of a pass move complicates the game, and finding a formula that describes the set of P-positions in traditional three-pile Nim with a pass remains an important open question. In the case of subtraction Nim with a pass, however, the introduction of a pass move does not complicate the game. We prove that this game still satisfies the reverse-mex property of Grundy numbers when a pass move is available.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-14T03:34:08Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Urban Larsson</name>
+    </author>
+    <author>
+      <name>Hikaru Manabe</name>
+    </author>
+    <author>
+      <name>Ryohei Miyadera</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.01231v1</id>
+    <title>Two Games on Arithmetic Functions: SALIQUANT and NONTOTIENT</title>
+    <updated>2023-09-03T17:38:01Z</updated>
+    <link href="https://arxiv.org/abs/2309.01231v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.01231v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the Sprague-Grundy sequences for two normal-play impartial games based on arithmetic functions, first described by Iannucci and Larsson in \cite{sum}. In each game, the set of positions is N (natural numbers). In saliquant, the options are to subtract a non-divisor. Here we obtain several nice number theoretic lemmas, a fundamental theorem, and two conjectures about the eventual density of Sprague-Grundy values.
+  In nontotient, the only option is to subtract the number of relatively prime residues. Here are able to calculate certain Sprague-Grundy values, and start to understand an appropriate class function.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-03T17:38:01Z</published>
+    <arxiv:comment>8 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Paul Ellis</name>
+    </author>
+    <author>
+      <name>Jason Shi</name>
+    </author>
+    <author>
+      <name>Thotsaporn Aek Thanatipanonda</name>
+    </author>
+    <author>
+      <name>Andrew Tu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2007.00721v3</id>
+    <title>Some i-Mark games</title>
+    <updated>2021-06-30T10:20:28Z</updated>
+    <link href="https://arxiv.org/abs/2007.00721v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2007.00721v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $S$ be a set of positive integers, and let $D$ be a set of integers larger than $1$. The game $i$-Mark$(S,D)$ is an impartial combinatorial game introduced by Sopena (2016), which is played with a single pile of tokens. In each turn, a player can subtract $s \in S$ from the pile, or divide the size of the pile by $d \in D$, if the pile size is divisible by $d$. Sopena partially analyzed the games with $S=[1, t-1]$ and $D=\{d\}$ for $d \not\equiv 1 \pmod t$, but left the case $d \equiv 1 \pmod t$ open.
+  We solve this problem by calculating the Sprague-Grundy function of $i$-Mark$([1,t-1],\{d\})$ for $d \equiv 1 \pmod t$, for all $t,d \geq 2$. We also calculate the Sprague-Grundy function of $i$-Mark$(\{2\},\{2k + 1\})$ for all $k$, and show that it exhibits similar behavior. Finally, following Sopena's suggestion to look at games with $|D|&gt;1$, we derive some partial results for the game $i$-Mark$(\{1\}, \{2, 3\})$, whose Sprague-Grundy function seems to behave erratically and does not show any clean pattern. We prove that each value $0,1,2$ occurs infinitely often in its SG sequence, with a maximum gap length between consecutive appearances.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-07-01T19:49:11Z</published>
+    <arxiv:comment>Minor revisions. 12 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Oren Friman</name>
+    </author>
+    <author>
+      <name>Gabriel Nivasch</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1912.12573v3</id>
+    <title>A base-p Sprague-Grundy type theorem for p-calm subtraction games: Welter's game and representations of generalized symmetric groups</title>
+    <updated>2021-01-12T06:21:40Z</updated>
+    <link href="https://arxiv.org/abs/1912.12573v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1912.12573v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For impartial games $Γ$ and $Γ'$, the Sprague-Grundy function of the disjunctive sum $Γ+ Γ'$ is equal to the Nim-sum of their Sprague-Grundy functions. In this paper, we introduce $p$-calm subtraction games, and show that for $p$-calm subtraction games $Γ$ and $Γ'$, the Sprague-Grundy function of a $p$-saturation of $Γ+ Γ'$ is equal to the $p$-Nim-sum of the Sprague-Grundy functions of their $p$-saturations. Here a $p$-Nim-sum is the result of addition without carrying in base $p$ and a $p$-saturation of $Γ$ is an impartial game obtained from $Γ$ by adding some moves. It will turn out that Nim and Welter's game are $p$-calm. Further, using the $p$-calmness of Welter's game, we generalize a relation between Welter's game and representations of symmetric groups to disjunctive sums of Welter's games and representations of generalized symmetric groups; this result is described combinatorially in terms of Young diagrams.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-12-29T03:17:08Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Yuki Irie</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1806.00474v1</id>
+    <title>Comply/Constrain Subtraction</title>
+    <updated>2018-05-31T00:14:40Z</updated>
+    <link href="https://arxiv.org/abs/1806.00474v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1806.00474v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A comply/constrain game or a game with a Muller twist is a game where the next player is allowed to place constraints on opponent's next move. We develop a closed form formula for the Grundy value of the single-pile subtraction game where the next player may determine whether the previous player has to select a move from the set of some first k natural numbers or its complement. We also investigate the periodicity of Grundy values when the set of legal moves is from a set of finite arithmetic sequences.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-05-31T00:14:40Z</published>
+    <arxiv:comment>Comments welcome; 9 pages 1 figure</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Archishman Sravankumar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1707.07966v2</id>
+    <title>The switch operators and push-the-button games: a sequential compound over rulesets</title>
+    <updated>2017-12-21T08:01:54Z</updated>
+    <link href="https://arxiv.org/abs/1707.07966v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1707.07966v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study operators that combine combinatorial games. This field was initiated by Sprague-Grundy (1930s), Milnor (1950s) and Berlekamp-Conway-Guy (1970-80s) via the now classical disjunctive sum operator on (abstract) games. The new class consists in operators for rulesets, dubbed the switch-operators. The ordered pair of rulesets (R 1 , R 2) is compatible if, given any position in R 1 , there is a description of how to move in R 2. Given compatible (R 1 , R 2), we build the push-the-button game R 1 R 2 , where players start by playing according to the rules R 1 , but at some point during play, one of the players must switch the rules to R 2 , by pushing the button ". Thus, the game ends according to the terminal condition of ruleset R 2. We study the pairwise combinations of the classical rulesets Nim, Wythoff and Euclid. In addition, we prove that standard periodicity results for Subtraction games transfer to this setting, and we give partial results for a variation of Domineering, where R 1 is the game where the players put the domino tiles horizontally and R 2 the game where they play vertically (thus generalizing the octal game 0.07).</summary>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-07-25T12:58:20Z</published>
+    <arxiv:comment>Journal of Theoretical Computer Science (TCS), Elsevier, A Para{î}tre</arxiv:comment>
+    <arxiv:primary_category term="cs.DM"/>
+    <author>
+      <name>Eric Duchene</name>
+      <arxiv:affiliation>GOAL</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Marc Heinrich</name>
+      <arxiv:affiliation>GOAL</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Urban Larsson</name>
+      <arxiv:affiliation>GOAL</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Aline Parreau</name>
+      <arxiv:affiliation>GOAL</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1503.05751v2</id>
+    <title>An Aperiodic Subtraction Game of Nim-dimension Two</title>
+    <updated>2015-03-25T19:47:16Z</updated>
+    <link href="https://arxiv.org/abs/1503.05751v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1503.05751v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In a recent arXiv-manuscript Fox studies infinite subtraction games with a finite (ternary) and aperiodic Sprague-Grundy function. Here we provide an elementary example of a game with the given properties, namely the game given by the subtraction set $\{F_{2n+1}-1\}$, where $F_i$ is the $i$th Fibonacci number, and where $n$ ranges over the positive integers. Our definition of nim-dimension reflects the precise number of power-of-two-components generated by the games; the group of nim-values is of order four so the dimension is two (in the classical definition this dimension would have been one). Thanks to Carlos Santos for an enlightening discussion on this matter.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-03-19T12:59:58Z</published>
+    <arxiv:comment>2 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Urban Larsson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1407.2823v1</id>
+    <title>On Aperiodic Subtraction Games with Bounded Nim Sequence</title>
+    <updated>2014-07-10T15:11:46Z</updated>
+    <link href="https://arxiv.org/abs/1407.2823v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1407.2823v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Subtraction games are a class of impartial combinatorial games whose positions correspond to nonnegative integers and whose moves correspond to subtracting one of a fixed set of numbers from the current position. Though they are easy to define, sub- traction games have proven difficult to analyze. In particular, few general results about their Sprague-Grundy values are known. In this paper, we construct an example of a subtraction game whose sequence of Sprague-Grundy values is ternary and aperiodic, and we develop a theory that might lead to a generalization of our construction.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-07-10T15:11:46Z</published>
+    <arxiv:comment>45 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Nathan Fox</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1208.6134v1</id>
+    <title>The Period of the subtraction games</title>
+    <updated>2012-08-30T10:58:53Z</updated>
+    <link href="https://arxiv.org/abs/1208.6134v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1208.6134v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Subtraction games is a class of impartial combinatorial games, They with finite subtraction sets are known to have periodic nim-sequences. So people try to find the regular of the games. But for specific of Sprague-Grundy Theory, it is too difficult to find, they obtained some conclusions just by simple observing. This paper used PTFN algorithm to analyze the period of the Subtraction games. It is more suitable than Sprague-Grundy Theory, and this paper obtained four conclusions by PTFN algorithm . This algorithm provide a new direction to study the subtraction games' period.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-08-30T10:58:53Z</published>
+    <arxiv:comment>5 pages, 2 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Zhihui Qin</name>
+    </author>
+    <author>
+      <name>Guanglei He</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1208.3832v2</id>
+    <title>A New Algorithm for the Subtraction Games</title>
+    <updated>2012-08-30T10:59:14Z</updated>
+    <link href="https://arxiv.org/abs/1208.3832v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1208.3832v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Subtraction games is a class of combinatorial games. It was solved since the Sprague-Grundy Theory was put forward. This paper described a new algorithm for subtraction games. The new algorithm can find win or lost positions in subtraction games. In addition, it is much simpler than Sprague-Grundy Theory in one pile of the games.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-08-19T13:12:06Z</published>
+    <arxiv:comment>5 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Guanglei He</name>
+    </author>
+    <author>
+      <name>Zhihui Qin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1202.4597v1</id>
+    <title>A restriction of Euclid</title>
+    <updated>2012-02-21T11:17:29Z</updated>
+    <link href="https://arxiv.org/abs/1202.4597v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1202.4597v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Euclid is a well known two-player impartial combinatorial game. A position in Euclid is a pair of positive integers and the players move alternately by subtracting a positive integer multiple of one of the integers from the other integer without making the result negative. The player who makes the last move wins. There is a variation of Euclid due to Grossman in which the game stops when the two entrees are equal. We examine a further variation that we called M-Euclid in which the game stops when one of the entrees is a positive integer multiple of the other. We solve the Sprague-Grundy function for M-Euclid and compare the Sprague-Grundy functions of the three games.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-02-21T11:17:29Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Grant Cairns</name>
+    </author>
+    <author>
+      <name>Nhan Bao Ho</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1201.0171v2</id>
+    <title>Subtraction Division Games</title>
+    <updated>2012-06-01T21:21:52Z</updated>
+    <link href="https://arxiv.org/abs/1201.0171v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1201.0171v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A Subtraction-Division game is a two player combinatorial game with three parameters: a set S, a set D, and a number n. The game starts at n, and is a race to say the number 1. Each player, on their turn, can either move the total to n-s for some s in S or to \lceil\frac{n}{d}\rceil, for some d in D (i.e. either subtract s or divide by d and round up).
+  This paper examines in detail the Sprague-Grundy sequences for the games when |S|=|D|=1. For a large class of these games, the patterns in the sequences allow for a characterization of all the winning positions. The paper also proves that, for the same large class, these sequences are automatic. In the process, a large family of recurrences that completely determine their behavior is constructed.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-12-30T19:15:16Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Elizabeth Kupin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1108.1239v2</id>
+    <title>Winning strategies for aperiodic subtraction games</title>
+    <updated>2011-08-09T05:41:57Z</updated>
+    <link href="https://arxiv.org/abs/1108.1239v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1108.1239v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We provide a winning strategy for sums of games of MARK-t, an impartial game played on the nonnegative integers where each move consists of subtraction by an integer between 1 and t-1 inclusive, or division by t, rounding down when necessary. Our algorithm computes the Sprague-Grundy values for arbitrary n in quadratic time. This solves a problem posed by Aviezri Fraenkel. In addition, we characterize the P-positions and N-positions for the game in misère play.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-08-05T02:18:30Z</published>
+    <arxiv:comment>6 pages, no figuress, added references, fixed typos, made proofs more efficient</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Alan Guo</name>
+    </author>
+  </entry>
+</feed>

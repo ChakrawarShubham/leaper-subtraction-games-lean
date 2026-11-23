@@ -59,9 +59,34 @@ Sources: [LSY arXiv:2307.12458](https://arxiv.org/abs/2307.12458) · [DET arXiv:
 
 ## Addendum (2026-11-23): three-move game `{(a,b),(b,a),(a+b,a+b)}`, `a ≤ b ≤ 2a`
 
-Classification **C** (potentially original; search limited). What is known to us: Larsson–Saha–Yokoo treat **outcomes** (P-positions)
-of this additive family for `b ≤ 2a` (their Prop. 47, as read earlier); the one-pile additive game `{a,b,a+b}` is classical. In the
-papers read and swept for the two-move work (list above) we found no statement of the nim-values, the translation by `2u+v`, or
-the period `3(a+b)` for the two-dimensional game. **No new search dedicated to the three-move game was run**, so this is weaker
-evidence than for the two-move result. Unlike the two-move theorem, the proof is not a few lines (wall cases need a real case
-analysis), so if it is new it is a more substantial result. A specialist check remains the reliable test.
+**Bottom line.** Classification **C for the nim-values, A for the outcomes.** The P-positions (value 0) are already in
+Larsson–Saha–Yokoo, **Proposition 47** ("symmetric additive", `a ≥ b/2`), described by update rules with the *same* vectors
+`r₁ = (2a+b, 2b+a)` and `r₂ = (2b+a, 2a+b)` that we found. What we did not find anywhere is the nim-value statement
+(values 0–3, `G = Lr` on the small region, translation of all values by `w₁` for `x ≤ y + 2(b−a)`, diagonal period `3(a+b)`).
+So the three-move result is a **nim-value refinement of a known outcome result**, the same relation the two-move theorem
+has to LSY's two-move solution.
+
+| Our item | Prior work | Relation |
+|---|---|---|
+| P-positions for `b ≤ 2a`, via translations `w₁`, `w₂` | LSY Prop. 47 (arXiv:2307.12458 v3 and v4, identical text) | Known. LSY write the proof for `S = {(1,2),(2,1),(3,3)}` only and state that "one can check that the method of proof generalizes to `a < b ≤ 2a`". Our Lean proof covers all `a ≤ b ≤ 2a` and includes their statement as the case `G = 0`. |
+| `b > 2a` is more complex | LSY Fig. 16, 18 and §10 | They observe periodic but more complex patterns; no statement. Our period conjecture T3 is not in LSY. |
+| 1-D game `{a, b, a+b}` | Winning Ways vol. 3 p. 529; Larsson–Manabe arXiv:2603.10414 (2026, full nim-values in the primitive quadratic regime) | 1-D only. Our 2-D linear/quadratic period dichotomy (T3) mirrors this; relating the two is open. |
+
+**Search performed (2026-11-23).**
+- Read LSY v3 and v4: §9 (outcome segmentation), Prop. 47 and its proof, Def. 48, §10 open problems, Conjectures 49–50. LSY
+  study outcomes only; Prop. 47 says nothing about nim-values.
+- DET (arXiv:2602.14325): their games always contain a transfer move with a positive coordinate, so `T(a,b)` is not a special case.
+- Full-text grep of the 42 previously downloaded combinatorial-game papers for "symmetric additive" and the move set: 0 hits.
+  The 1-D three-move papers (2609.05358, 2603.10414, 2601.18715, 2510.24280, 2607.27989) never mention dimension two.
+- Forward citations (Semantic Scholar): LSY still 2 (2606.01175, 2605.23213, both irrelevant, as before); Larsson–Saha survey 6, all 1-D;
+  DET query rate-limited (429), not completed. Crossref cited-by count for the LSY journal DOI: 0.
+- arXiv API sweep of 2026 submissions (7 queries: subtraction game(s), vector subtraction, impartial + two-dimensional,
+  nim-values + dimension, additive + subtraction, Grundy + subtraction): new combinatorial-game papers 2605.14321, 2608.17654,
+  2611.09157, all 1-D or unrelated to vector games.
+- 3 web searches (1 extended): only LSY, DET, the survey and 1-D papers.
+
+**Assessment.** Novelty of the nim-values is plausible but modest *relative to LSY*: the key structure (the translation vectors) is
+theirs for outcomes. Our additions are (i) the full nim-values, (ii) the exact validity region of the translation, (iii) a complete
+general proof, machine-checked, where LSY prove one instance and sketch the rest. A paper should present it this way, citing
+Prop. 47 prominently. The open `b > 2a` regimes, which LSY flag as complex, remain the more substantial target.
+Limitations as before: no Google Scholar, no books checked, no specialist consulted.
