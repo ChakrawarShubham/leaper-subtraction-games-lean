@@ -1,32 +1,33 @@
-"""Symbolic certificate for the three-move game T(a,b) in the regime 3a < b < 4a  (m = 2).
+"""Symbolic certificate for the three-move game T(a,b) in a linear regime (2m-1)a <= b <= 2ma, m >= 2.
 
-For each of the five ratio ranges (cut points 13/4, 10/3, 7/2, 11/3) the file data/three_symbolic_m2.json holds a
-symbolic table: breakpoints  i*alpha + j*beta  (alpha = b - 3a, beta = 4a - b) on each axis and one value per cell.
-This script PROVES, with the SMT solver Z3 (linear integer arithmetic, all queries must be UNSAT), that for ALL
-integers alpha, beta >= 1 in the range the table function D satisfies every hypothesis of the Lean theorem
-`ThreeMove.certifiedD` with  a = alpha+beta, b = 4alpha+3beta, p = 4a+b, r = 4b+a,
-X = 3p+r+a+b, Y = 2p+2r+2b, Y1 = 8b:
+data/three_symbolic_m{m}.json (made by experiments/three_symbolic_gen.py) holds, for consecutive closed ranges of b/a
+covering [2m-1, 2m], a symbolic table: breakpoints  i*alpha + j*beta  (alpha = b-(2m-1)a, beta = 2ma-b) on each axis and
+one value per cell.  This script PROVES, with the SMT solver Z3 (linear integer arithmetic), that for ALL integers
+alpha, beta >= 0 (a >= 1) in each range the table function D satisfies every hypothesis of the Lean theorem
+`ThreeMove.certifiedD` with  a = alpha+beta, b = 2m*alpha+(2m-1)*beta, p = 2ma+b, r = 2mb+a,
+X = 3p+r+a+b, Y = max(2p+2r+2b, 6mb+a+1), Y1 = 4mb:
 
   hwin  the mex rule at every (x, y) in [0,X) x [0,Y)
   h1    D(x+p, y+r) = D(x, y)   for x < a+b, x <= y <= Y1
   h2    D(x+p, y+r) = D(x, y)   for a+b <= x < 2p+r+a+b, x <= y < x+(b-a)
   h3    D(x+q, y+q) = D(x, y)   for p <= x < 2p+b, x <= y < x+(r-p),  q = p+r
-(hX, hY, hsat of `certifiedD` are elementary and checked here as well.)
+(hp, hr, hX, hY, hsat of `certifiedD` are elementary and checked here as well, and the ranges are checked to cover [2m-1, 2m].)
+Consequence: statements (A) and (B) hold in T(a,b) for every a >= 1 and (2m-1)a <= b <= 2ma.
 
 Method: a cell is a product of two intervals between consecutive breakpoints.  For a cell and a shift, the cells that
 the shifted point can fall into are found by feasibility queries; for each combination of target cells that would
 violate the required property, the joint constraint system must be infeasible for all parameters.
 
-Usage: python scripts/check_symbolic_m2.py [range ...] [--closed] [--corrupt]     (default: all five ranges, open)
+Usage: python scripts/check_symbolic.py m [--corrupt]
 """
 import sys, json, itertools, time
 from multiprocessing import Pool
 import z3
 
-RANGES = [(3, 1, 13, 4), (13, 4, 10, 3), (10, 3, 7, 2), (7, 2, 11, 3), (11, 3, 4, 1)]
-DATA = json.load(open('data/three_symbolic_m2.json'))
+M = int(sys.argv[1])
+DATA = json.load(open(f'data/three_symbolic_m{M}.json'))['ranges']
+RANGES = [(d['lo'][0], d['lo'][1], d['hi'][0], d['hi'][1]) for d in DATA]
 CORRUPT = '--corrupt' in sys.argv
-CLOSED = '--closed' in sys.argv      # include the end points of each ratio range (and alpha = 0 / beta = 0)
 NONE, OUT = -1, -2          # shifted coordinate below 0 / at or beyond the window
 
 _ctx = {}
@@ -35,17 +36,18 @@ def ctx(k):
     """Z3 objects for range k (built once per process)."""
     if k in _ctx: return _ctx[k]
     al, be, x, y = z3.Ints('al be x y')
-    a = al + be; b = 4 * al + 3 * be
-    p = 4 * a + b; r = 4 * b + a; q = p + r
-    X = 3 * p + r + a + b; Y = 2 * p + 2 * r + 2 * b; Y1 = 8 * b
+    a = al + be; b = 2 * M * al + (2 * M - 1) * be
+    p = 2 * M * a + b; r = 2 * M * b + a; q = p + r
+    X = 3 * p + r + a + b; Y1 = 4 * M * b
+    Y = 2 * p + 2 * r + 2 * b if M <= 3 else 6 * M * b + a + 1
     ln, ld, hn, hd = RANGES[k]
-    cone = [al >= 1, be >= 1, ln * a < ld * b, hd * b < hn * a]
-    if CLOSED: cone = [al >= 0, be >= 0, a >= 1, ln * a <= ld * b, hd * b <= hn * a]
-    d = DATA[str(k)]
+    d = DATA[k]
+    cone = [al >= 0, be >= 0, a >= 1, ln * a <= ld * b, hd * b <= hn * a]      # closed range, end points included
+    if d.get('open_hi'): cone[-1] = hd * b < hn * a                            # ... except where the next range starts at hi
     bx = [i * al + j * be for i, j in d['xforms']] + [X]
     by = [i * al + j * be for i, j in d['yforms']] + [Y]
     T = [row[:] for row in d['table']]
-    if CORRUPT: T[len(T) // 2][len(T[0]) // 2] ^= 1
+    if CORRUPT and k == 0: T[len(T) // 2][len(T[0]) // 2] ^= 1
     s = z3.Solver(); s.add(*cone)
     c = dict(al=al, be=be, x=x, y=y, a=a, b=b, p=p, r=r, q=q, X=X, Y=Y, Y1=Y1, cone=cone, bx=bx, by=by, T=T, s=s,
              nx=len(bx) - 1, ny=len(by) - 1)
@@ -145,12 +147,11 @@ def pre(k):
     hyp = z3.And(a + b <= p, p + 2 * (b - a) <= r, 3 * p + r + (a + b) <= X,
                  Y1 + r + 1 <= Y, 2 * p + 2 * r + (a + b) + (b - a) <= Y, a + b <= Y1)
     if feasible(c, [z3.Not(hyp)]): bad.append(f'range {k}: size hypotheses hp/hr/hX/hY fail')
-    # hsat: for x < a+b:  b*(x/a) <= Y1 = 8b  and  b*((x+p)/a) <= Y1 + r.
-    # It suffices that x/a <= 4 and (x+p)/a <= 12, i.e. x < 5a and x + p < 13a (then 12b <= Y1 + r = 12b + a).
+    # hsat: for x < a+b:  b*(x/a) <= Y1 = 4mb  and  b*((x+p)/a) <= Y1 + r = 6mb + a.
+    # It suffices that x/a <= 2m and (x+p)/a <= 6m, i.e. x < (2m+1)a and x + p < (6m+1)a.
     x = c['x']
-    if feasible(c, [x >= 0, x < a + b, x >= 5 * a]): bad.append(f'range {k}: hsat part 1')
-    if feasible(c, [x >= 0, x < a + b, x + p >= 13 * a]): bad.append(f'range {k}: hsat part 2')
-    if feasible(c, [Y1 != 8 * b]): bad.append(f'range {k}: Y1')
+    if feasible(c, [x >= 0, x < a + b, x >= (2 * M + 1) * a]): bad.append(f'range {k}: hsat part 1')
+    if feasible(c, [x >= 0, x < a + b, x + p >= (6 * M + 1) * a]): bad.append(f'range {k}: hsat part 2')
     return bad
 
 def run_range(k, pool):
@@ -163,18 +164,27 @@ def run_range(k, pool):
     return bad, cx, cy, mx, time.time() - t0
 
 if __name__ == '__main__':
-    ks = [int(v) for v in sys.argv[1:] if v.isdigit()] or [0, 1, 2, 3, 4]
+    from fractions import Fraction
     allbad = []
-    for k in ks:
+    ends = [Fraction(2 * M - 1)]
+    for (ln, ld, hn, hd) in RANGES:
+        if Fraction(ln, ld) != ends[-1]: allbad.append(f'ranges not contiguous at {ln}/{ld}')
+        ends.append(Fraction(hn, hd))
+    if ends[-1] != 2 * M: allbad.append('ranges do not reach 2m')
+    tot = 0
+    for k in range(len(RANGES)):
         with Pool(100) as pool:
             bad, cx, cy, mx, t1 = run_range(k, pool)
         t0 = time.time()
         with Pool(100, initializer=init, initargs=(cx, cy)) as pool:
             out = pool.map(check_row, [(k, i) for i in range(ctx(k)['nx'])], chunksize=1)
         fails = bad + [f for fl, _ in out for f in fl]
-        nq = sum(n for _, n in out)
-        print(f'range {k} {RANGES[k]}: {ctx(k)["nx"]} x {ctx(k)["ny"]} cells; max targets per shift {mx}; '
+        nq = sum(n for _, n in out); tot += ctx(k)['nx'] * ctx(k)['ny']
+        ln, ld, hn, hd = RANGES[k]
+        print(f'range {k} [{Fraction(ln, ld)}, {Fraction(hn, hd)}{")" if DATA[k].get("open_hi") else "]"}: {ctx(k)["nx"]} x {ctx(k)["ny"]} cells; max targets per shift {mx}; '
               f'{nq} infeasibility queries; failures {len(fails)}; {t1:.0f}s + {time.time()-t0:.0f}s', flush=True)
-        for f in fails[:8]: print('   ', f)
+        for f in fails[:6]: print('   ', f)
         allbad += fails
-    print('RESULT', '(closed ranges):' if CLOSED else '(open ranges):', 'ALL HYPOTHESES VERIFIED for every alpha, beta in the listed ranges' if not allbad else f'{len(allbad)} FAILURES')
+    print(f'RESULT m={M}:', f'ALL HYPOTHESES VERIFIED for every a >= 1, {2*M-1}a <= b <= {2*M}a ({len(RANGES)} ranges, {tot} cells)'
+          if not allbad else f'{len(allbad)} FAILURES')
+    for f in allbad[:3]: print('  ', f)

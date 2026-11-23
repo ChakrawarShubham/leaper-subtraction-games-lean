@@ -1,0 +1,4 @@
+  end point b = 14a: games 6  cells 296 x 590  x-forms ok  y-forms ok
+cut points: 13, 40/3, 27/2, 41/3, 14 | all ranges fitted
+RESULT m=7: ALL HYPOTHESES VERIFIED for every a >= 1, 13a <= b <= 14a (5 ranges, 2901982 cells)
+m=7 wall 46.93s
