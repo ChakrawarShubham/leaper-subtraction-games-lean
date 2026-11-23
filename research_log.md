@@ -204,3 +204,7 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   with representatives of size a~70, b~250 (10M-cell windows each): infeasible. Also a strict/weak inequality subtlety at the
   band edge (needs the closed band and the diagonal from x >= 0).
 - Feasible route: symbolic certificates for the five tables. Needs a symbolic checker (new Lean framework). Not built.
+- 20:25 UTC: experiments/three_symbolic.py. For each of the five ranges, every breakpoint has a unique common form
+  i*alpha + j*beta across the training games (7 <= a <= 19) and the cell tables coincide; the resulting symbolic tables
+  (data/three_symbolic_m2.json) reproduce the full window tables of 33 fresh games (24 <= a <= 29) exactly. Step 1 of the
+  symbolic certificate is done; the Lean checker for symbolic tables is not built.

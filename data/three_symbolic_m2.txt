@@ -1,0 +1,6 @@
+range 0 ((3, 1, 13, 4)): 26 training games; breakpoint counts {138}; distinct tables 1; x-forms ok; y-forms ok
+range 1 ((13, 4, 10, 3)): 10 training games; breakpoint counts {138}; distinct tables 1; x-forms ok; y-forms ok
+range 2 ((10, 3, 7, 2)): 18 training games; breakpoint counts {137}; distinct tables 1; x-forms ok; y-forms ok
+range 3 ((7, 2, 11, 3)): 18 training games; breakpoint counts {135}; distinct tables 1; x-forms ok; y-forms ok
+range 4 ((11, 3, 4, 1)): 36 training games; breakpoint counts {134}; distinct tables 1; x-forms ok; y-forms ok
+prediction of fresh games (24 <= a <= 29) from the symbolic tables: 33 exact, 0 wrong
