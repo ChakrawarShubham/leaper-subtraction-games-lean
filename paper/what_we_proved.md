@@ -98,6 +98,37 @@ determined by a finite table.
 table that Lean's kernel checks. The pairs: `a=1`: `b=3..8`; `a=2`: `b=6..8, 10..12, 14..16`; `a=3`: `b=9..12, 15..18, 21..24`;
 `a=4`: `b=12..16, 20..24, 28..32`; `a=5`: `b=15..20, 25..30, 35..40`.
 
+## 5b. The remaining ranges `2ma < b < (2m+1)a`: reduction with a margin, and 12 solved games
+
+**Theorem 7′ (reduction with a margin).** In Theorem 7, let `D, X₀ ≥ 0` and replace (A), (B) by
+
+- (A_D) `G(x+p, y+r) = G(x,y)` for all `y ≥ x + D`;
+- (B_D) `G(x+q, y+q) = G(x,y)` for all `X₀ ≤ x ≤ y < x + (r−p) + D`.
+
+If (A_D) holds whenever `x < a+b`, and whenever `a+b ≤ x < X₀+q+a+b` and `D ≤ y−x < D+(b−a)`, and (B_D) holds whenever
+`X₀ ≤ x < X₀+p+b`, then (A_D) and (B_D) hold in full. Theorem 7 is the case `D = 0`, `X₀ = p`.
+
+**Theorem 9.** For the 12 pairs below, with `(p,r) = 2(b−ma)·u + a·v`, statements (A_D) and (B_D) hold in `T(a,b)`:
+
+| `(a,b)` | `m` | `(p,r)` | `D` | `X₀` | `q = p+r` |
+|---|---|---|---|---|---|
+| (2,5) | 1 | (22,34) | 2 | 22 | 56 |
+| (3,7) | 1 | (45,65) | 6 | 58 | 110 |
+| (3,8) | 1 | (54,89) | 3 | 54 | 143 |
+| (4,9) | 1 | (76,106) | 12 | 110 | 182 |
+| (4,11) | 1 | (100,170) | 4 | 100 | 270 |
+| (5,11) | 1 | (115,157) | 20 | 178 | 272 |
+| (5,12) | 1 | (130,193) | 10 | 152 | 323 |
+| (5,13) | 1 | (145,233) | 10 | 168 | 378 |
+| (2,9) | 2 | (38,94) | 2 | 38 | 132 |
+| (3,13) | 2 | (81,191) | 6 | 81 | 272 |
+| (3,14) | 2 | (90,233) | 3 | 90 | 323 |
+| (2,13) | 3 | (54,186) | 2 | 54 | 240 |
+
+Each of these games is therefore determined by a finite table. `(2,5)` is the second game pictured in the 2024 paper.
+
+*Lean:* `ThreeMove.reduceD`, `certifiedQ` (`lean/src/ThreeReduceD.lean`); `ThreeMove.threeQ_a_b` (`lean/src/ThreeQInst_a_b.lean`).
+
 ---
 
 ## 6. Not proved
@@ -111,7 +142,8 @@ Tested on large tables with no counterexample, and stated as conjectures in `con
 - **Twenty local patterns.** Only 20 of the 4096 possible depth-two neighbourhoods occur in the interior of the band.
 - **Five board shapes for `3a < b < 4a`.** The table of values on the certificate window takes exactly five forms, one for
   each of the ranges of `b/a` cut out by `13/4, 10/3, 7/2, 11/3` (tested on 166 games).
-- **The period law** in the quadratic regimes `2ma < b < (2m+1)a`. Nothing is proved there.
+- **Theorem 9 for all coprime `a, b`** with `2ma < b < (2m+1)a`, with `D = a((2m+1)a − b)` and `X₀ = p + q` (tested on 95 games,
+  `a ≤ 12`, `m ≤ 4`). The formula `2(b−ma)·u + a·v` was found by exhaustive search over vectors and is not explained.
 
 ## 7. Relation to earlier work
 
@@ -119,5 +151,5 @@ Tested on large tables with no counterexample, and stated as conjectures in `con
   `b ≤ 2a` (their Proposition 47, proof written for `(a,b) = (1,2)`). Theorems 1 and 4 give the full values.
 - Danai, Ellis, Thanatipanonda (2026), Lemma 3.2: `G(x+u+v) = G(x)` in two-move games. Theorem 1 uses it (re-proved in Lean).
 - For `T(a,b)` with `b > 2a`, the 2024 paper shows pictures of `(1,5)` and `(2,5)` and proves nothing. We found no proved
-  solution of any such game in the literature. `(1,5)` is covered by Theorem 8; `(2,5)` is not.
+  solution of any such game in the literature. `(1,5)` is covered by Theorem 8 and `(2,5)` by Theorem 9.
 - Novelty has not been confirmed by a specialist. Search details: `novelty_report.md`.

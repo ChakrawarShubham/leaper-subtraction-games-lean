@@ -161,3 +161,29 @@ coordinate (`sat`). So the game is completely solved by a finite table, with pro
 
 **Not proved:** (A) and (B) for all `a, b` in the linear regimes (conjectures T2a, T2b: tested on 105 pairs, certified on the
 games above); any closed formula for the band; anything in the quadratic regimes.
+
+---
+
+# Addendum (2026-11-23, night): quadratic regimes `2ma < b < (2m+1)a`
+
+**New Lean theorems** (`lean/src/ThreeReduceD.lean`, `ThreeQInst_a_b.lean`).
+```lean
+theorem reduceD (ha : 0 < a) (hab : a ≤ b) (p r D X0 : ℕ) (hp : a + b ≤ p) (hr : p + 2 * (b - a) ≤ r) (hG : IsSG a b G)
+    (H1 : ∀ x y, x < a + b → x + D ≤ y → G (x + p) (y + r) = G x y)
+    (H2 : ∀ x y, a + b ≤ x → x < X0 + (p + r) + (a + b) → x + D ≤ y → y < x + D + (b - a) → G (x + p) (y + r) = G x y)
+    (H3 : ∀ x y, X0 ≤ x → x < X0 + p + b → x ≤ y → y < x + (r - p) + D → G (x + (p + r)) (y + (p + r)) = G x y) :
+    (∀ x y, x + D ≤ y → G (x + p) (y + r) = G x y) ∧
+    (∀ x y, X0 ≤ x → x ≤ y → y < x + (r - p) + D → G (x + (p + r)) (y + (p + r)) = G x y)
+
+theorem threeQ_2_5 (hG : IsSG 2 5 G) :
+    (∀ x y, x + 2 ≤ y → G (x + 22) (y + 34) = G x y) ∧
+    (∀ x y, 22 ≤ x → x ≤ y → y < x + 12 + 2 → G (x + 56) (y + 56) = G x y)
+```
+`reduce` is the case `D = 0`, `X0 = p`. Certified games (translation `2(b−ma)·u + a·v`; parameters in
+`paper/what_we_proved.md`, Theorem 9): (2,5) (3,7) (3,8) (4,9) (4,11) (5,11) (5,12) (5,13) (2,9) (3,13) (3,14) (2,13).
+Check times 10 s to 733 s (`logs/three_quad.log`). Axioms of `reduceD`, `certifiedQ`, `threeQ_2_5`: `[propext, Quot.sound]`.
+Negative test: one corrupted table digit makes the check fail. `threeQ_2_5` is in the default build; re-check the others with
+`bash scripts/verify_three_instances.sh a b`. `bash scripts/verify_lean.sh` passes (18,324 jobs).
+
+**Totals:** 72 games with `b > 2a` solved in Lean (60 linear + 12 quadratic; 45 coprime).
+**Not proved:** T5 for all `a, b` (tested on 95 games).

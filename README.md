@@ -31,13 +31,14 @@ papers) found nothing. But given DET's lemma the proof is short. Assessment: **p
 | 4 | Three-move game `{(a,b),(b,a),(a+b,a+b)}`: values, shift, diagonal period | all `a ≤ b ≤ 2a` | `ThreeMove.threeMove_main`, `translation`, `diag_period` | `lean/src/ThreeMove.lean` (+ `ThreeDefs`, `ThreeRM*`, `ThreeC1*`) |
 | 5 | Three-move game: reduction of the shift and band statements to a finite window | all `a ≤ b` | `ThreeMove.reduce`, `sat`, `certifiedD` | `lean/src/ThreeReduce.lean`, `ThreeCert.lean` |
 | 6 | Three-move game solved for individual games with `b > 2a` | 60 games: every `a ≤ 5` in the linear regimes `m = 2,3,4` (list in `results.md`) | `ThreeMove.three_a_b` | `lean/src/ThreeInst_a_b.lean` |
+| 7 | Reduction with a margin above the diagonal; games solved in the quadratic regimes `2ma < b < (2m+1)a` | 12 coprime games incl. `(2,5)`: translation `2(b−ma)·u + a·v` | `ThreeMove.reduceD`, `certifiedQ`, `threeQ_a_b` | `lean/src/ThreeReduceD.lean`, `ThreeQInst_a_b.lean` |
 
-**Not proved** (tested conjectures, `conjectures.md`): items 5–6 for all `a, b` in the linear regimes at once (T2a–T2c, local
-shift rule); anything in the quadratic regimes `2ma < b < (2m+1)a`.
+**Not proved** (tested conjectures, `conjectures.md`): items 5–7 for all `a, b` at once (T2a–T2c and the local shift rule in the
+linear regimes; T5 in the quadratic regimes `2ma < b < (2m+1)a`).
 
 **Where each proof lives.** `Proof.lean` is a single self-contained file for items 1 and 3 only. Items 2, 4, 5, 6 are separate
 modules in `lean/src/` and are checked by `lake build`; `demo/AllTheorems.lean` imports everything in the default build and
-prints the statement and axioms of every main theorem. Certificates other than `(1,3)`, `(1,4)`, `(1,5)` are not in the default
+prints the statement and axioms of every main theorem. Certificates other than `(1,3)`, `(1,4)`, `(1,5)`, `(2,5)` are not in the default
 build because the large ones need minutes and tens of GB each; re-check them with `scripts/verify_three_instances.sh`.
 
 **Novelty.** Items 1–4 add full nim-values to outcome results already in the literature (LSY 2024, incl. their Prop. 47; DET

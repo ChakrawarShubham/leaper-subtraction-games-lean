@@ -39,10 +39,11 @@ three-move game $\{(a,b),(b,a),(a+b,a+b)\}$ when $b\le 2a$. We determine the ful
 cases: a three-case parity formula for every two-move game in every dimension, and corner values with a translation rule
 for the three-move game with $a\le b\le 2a$. For the three-move game with $b>2a$, where no solution of any single game
 appears to be in the literature, we prove a reduction theorem valid for all $a\le b$: two periodicity statements hold
-everywhere as soon as they hold on an explicit finite window. We use it to solve $60$ games with $b>2a$ ($33$ up to scaling).
-All theorems are formally verified in Lean~4 with Mathlib. We also report computational evidence for the general statement,
-for a local rule below the diagonal, and for a classification of the games with $3a<b<4a$ into five combinatorial shapes;
-these remain conjectures.
+everywhere as soon as they hold on an explicit finite window. We use it to solve $72$ games with $b>2a$ ($45$ up to scaling),
+including the two games that Larsson, Saha and Yokoo show in pictures without analysis.
+All theorems are formally verified in Lean~4 with Mathlib. We also report computational evidence for a general statement: one formula for the translation vector, valid for every
+$b>2a$, together with a local rule below the diagonal and a classification of the games with $3a<b<4a$ into five
+combinatorial shapes. These remain conjectures.
 \end{abstract}
 
 \maketitle
@@ -101,21 +102,25 @@ of~\cite{LSY}, now with a proof for all $a\le b\le 2a$.
 \item \textbf{$T(a,b)$ for all $a\le b$ (Theorems~\ref{t:class}--\ref{t:reduce}).} Values depend on a position only
 through the lattice combinations $aI+bJ$ below each coordinate; values are eventually constant along rows; and a
 translation statement (A) together with a diagonal-period statement (B) hold everywhere once they hold on a finite window.
+A variant allows the translation to fail in a strip of fixed width above the diagonal.
 \item \textbf{Solved games with $b>2a$ (Theorem~\ref{t:inst}).} For $m\in\{2,3,4\}$, $a\le 5$ and
 $(2m-1)a\le b\le 2ma$, statements (A) and (B) hold with translation vector $(2ma+b,2mb+a)$ and diagonal period
 $(2m+1)(a+b)$. Each of these $60$ games ($33$ up to scaling) is thereby determined by a finite table. This includes $T(1,5)$,
 one of the two games pictured in~\cite{LSY}.
+\item \textbf{Solved games in the remaining ranges (Theorem~\ref{t:quad}).} For $12$ coprime pairs with
+$2ma<b<(2m+1)a$, including $T(2,5)$, the other game pictured in~\cite{LSY}, the analogous statements hold with the
+translation vector $2(b-ma)\,u+a\,v$, at distance at least $D$ above the diagonal for an explicit small $D$.
 \end{enumerate}
 
-Section~\ref{s:conj} states what we could \emph{not} prove: (A) and (B) for all $a,b$ with $(2m-1)a\le b\le 2ma$, a
-local rule describing how values change under the translation below the diagonal, a classification of the games with
-$3a<b<4a$ into five shapes, and a period formula for the remaining ranges $2ma<b<(2m+1)a$.
+Section~\ref{s:conj} states what we could \emph{not} prove: the statements of items (5) and (6) for all $a,b$ in the
+respective ranges, a local rule describing how values change under the translation below the diagonal, and a
+classification of the games with $3a<b<4a$ into five shapes.
 
 \subsection{On novelty}\label{ss:novelty}
 We searched for the statements above in~\cite{LSY}, \cite{DET}, the papers citing them that we could find, and recent
 arXiv submissions on subtraction games (November 2026), and did not find them. The search was not exhaustive and no
 specialist has yet reviewed the claim. Items (1)--(3) are refinements of known outcome results, and item (1) in
-particular is a short step from~\cite{DET}. To our knowledge items (4) and (5) contain the first proved solutions of
+particular is a short step from~\cite{DET}. To our knowledge items (4)--(6) contain the first proved solutions of
 games $T(a,b)$ with $b>2a$. A formal proof establishes correctness, not novelty.
 
 \section{Preliminaries}
@@ -383,11 +388,33 @@ Theorem~\ref{t:sat} the values $\G(x,y)$ and $\G(x+p,y+r)$ are constant in $y$ f
 a finite check.
 \end{remark}
 
+For the ranges $2ma<b<(2m+1)a$ we need a variant in which the translation is only claimed at distance at least $D$ above
+the diagonal, and the diagonal period only from $x\ge X_0$ on. For integers $D,X_0\ge 0$ consider
+\begin{itemize}
+\item[(A$_D$)] $\G(x+p,\,y+r)=\G(x,y)$ for all $y\ge x+D$;
+\item[(B$_D$)] $\G(x+q,\,y+q)=\G(x,y)$ for all $X_0\le x\le y<x+W+D$.
+\end{itemize}
+
+\begin{theorem}[reduction with a margin]\label{t:reduceD}
+Assume \eqref{e:pr}. Suppose that {\rm (A$_D$)} holds for all $x<a+b$, and whenever $a+b\le x<X_0+q+a+b$ and
+$D\le y-x<D+c$, and that {\rm (B$_D$)} holds whenever $X_0\le x<X_0+p+b$. Then {\rm (A$_D$)} and {\rm (B$_D$)} hold in full.
+\end{theorem}
+
+\begin{proof}
+The proof of Theorem~\ref{t:reduce} goes through with every coordinate difference shifted by $D$ where (A) is used, the
+band $[0,W)$ replaced by $[0,W+D)$, and the bound $x\ge p$ in (B) replaced by $x\ge X_0$. For (A$_D$) at $P$ with
+$D\le y-x<D+c$ and $x\ge X_0+q+a+b$, the $u$-options of $P+w$ and $P'+w$ have coordinate difference in $[D+W-c,D+W)$,
+the $v$-options are translates of points with difference in $[D+c,D+2c)$, and the $s$-options of points with difference in
+$[D,D+c)$; all of these lie in $[D,W+D)$, where both (A$_D$) and (B$_D$) are available by induction. For (B$_D$) at $P$,
+when $P-v$ lies above the band, $R-w$ has coordinate difference in $[D,D+c)$, and the same chain of equalities applies.
+Theorem~\ref{t:reduce} is the case $D=0$, $X_0=p$.
+\end{proof}
+
 \section{Solved games with \texorpdfstring{$b>2a$}{b > 2a}}
 
 The intervals $(2m-1)a\le b\le 2ma$ and $2ma<b<(2m+1)a$, $m\ge 1$, partition the range $b\ge a$. We call the first kind
 \emph{linear} and the second \emph{quadratic}, by analogy with the one-heap game~\cite{LM} and because of the period lengths
-observed in Section~\ref{s:conj}. Theorem~\ref{t:three} is the linear range $m=1$.
+found below. Theorem~\ref{t:three} is the linear range $m=1$.
 
 \begin{theorem}\label{t:inst}
 Let $m\in\{2,3,4\}$, $1\le a\le 5$ and $(2m-1)a\le b\le 2ma$. Put $p=2ma+b$ and $r=2mb+a$. Then in $T(a,b)$:
@@ -428,6 +455,54 @@ the form of Theorem~\ref{t:reduce}. First, for $m\ge 2$ the translation (A) fail
 we computed, whereas for $m=1$ it extends to $x\le y+2c$. Second, as a consequence, the translation by $w$ and its mirror
 image no longer overlap, so the diagonal period in the band does not follow from (A) and has to be established separately
 as (B).
+
+\subsection{The ranges \texorpdfstring{$2ma<b<(2m+1)a$}{2ma < b < (2m+1)a}}
+In these ranges no vector satisfies (A) on the whole half-plane $y\ge x$ in the games we searched, but a translation
+exists once a thin strip above the diagonal is excluded. An exhaustive search over all vectors up to about two diagonal
+periods, in thirteen games, found in each game that the vectors valid from a small distance $D$ on are exactly the multiples of
+\begin{equation}\label{e:wq}
+  w=2(b-ma)\,u+a\,v=\bigl(a(3b-2ma),\ 2b(b-ma)+a^2\bigr).
+\end{equation}
+At the two ends of the range, $b=2ma$ and $b=(2m+1)a$, this is $a$ times the vector $2m\,u+v$, respectively
+$2(m+1)\,u+v$, of the neighbouring linear range.
+
+\begin{theorem}\label{t:quad}
+For each pair $(a,b)$ in Table~\ref{tab:quad}, with $(p,r)$ given by \eqref{e:wq}, $q=p+r$, $W=r-p$ and the listed
+$D$ and $X_0$, statements {\rm (A$_D$)} and {\rm (B$_D$)} hold in $T(a,b)$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{t:reduceD}, with certificates as in the proof of Theorem~\ref{t:inst}.
+\end{proof}
+
+\begin{table}[!htb]
+\centering
+\caption{The games of Theorem~\ref{t:quad}.}\label{tab:quad}
+\smallskip
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$(a,b)$ & $m$ & $(p,r)$ & $D$ & $X_0$ & $q$ \\
+\midrule
+$(2,5)$ & 1 & $(22,34)$ & 2 & 22 & 56 \\
+$(3,7)$ & 1 & $(45,65)$ & 6 & 58 & 110 \\
+$(3,8)$ & 1 & $(54,89)$ & 3 & 54 & 143 \\
+$(4,9)$ & 1 & $(76,106)$ & 12 & 110 & 182 \\
+$(4,11)$ & 1 & $(100,170)$ & 4 & 100 & 270 \\
+$(5,11)$ & 1 & $(115,157)$ & 20 & 178 & 272 \\
+$(5,12)$ & 1 & $(130,193)$ & 10 & 152 & 323 \\
+$(5,13)$ & 1 & $(145,233)$ & 10 & 168 & 378 \\
+$(2,9)$ & 2 & $(38,94)$ & 2 & 38 & 132 \\
+$(3,13)$ & 2 & $(81,191)$ & 6 & 81 & 272 \\
+$(3,14)$ & 2 & $(90,233)$ & 3 & 90 & 323 \\
+$(2,13)$ & 3 & $(54,186)$ & 2 & 54 & 240 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As before, each of these games is determined by a finite table: positions with $x\ge p$ and $y-x\ge W+D$ are reduced by
+(A$_D$), positions in the band with $x\ge X_0+q$ by (B$_D$), and the strip $x<p$ is handled by Theorem~\ref{t:sat}. The
+game $T(2,5)$ is the second game pictured in~\cite{LSY}; its values are invariant under translation by $(22,34)$ for
+$y\ge x+2$, and have period $56$ along the diagonal for $x\ge 22$, $0\le y-x<14$.
 
 \section{Experiments and conjectures}\label{s:conj}
 
@@ -475,14 +550,18 @@ once, would prove Conjecture~\ref{cj:AB} for $m=2$; we have not built it.
 same combinatorial shape; the third has $b/a\in(11/3,4)$.}\label{f:shapes}
 \end{figure}
 
-\begin{conjecture}[quadratic ranges]\label{cj:quad}
-Let $m\ge 1$ and $2ma<b<(2m+1)a$. For every $d\ge 0$ the sequence $x\mapsto\G(x,x+d)$ is eventually periodic, and the
-least common multiple of the periods over all $d$ is $(a+b)\bigl(2b-(2m-1)a\bigr)/\gcd(a,b)$.
+\begin{conjecture}[the remaining ranges]\label{cj:quad}
+Let $m\ge 1$, $2ma<b<(2m+1)a$ and $\gcd(a,b)=1$, and let $(p,r)$ be given by \eqref{e:wq}, $q=p+r$, $W=r-p$. Then
+{\rm (A$_D$)} and {\rm (B$_D$)} hold with $D=a\bigl((2m+1)a-b\bigr)$ and $X_0=p+q$.
 \end{conjecture}
 
-Observed on $134$ pairs, on a selection of diagonals $d\le 5(a+b)$. For $(a,b)=(2,5)$, the second game pictured
-in~\cite{LSY}, the predicted period is $56$. We have no proved statement in these ranges, and the method of
-Theorem~\ref{t:reduce} does not apply as it stands, since we did not find a translation of the form (A) there.
+Tested for the $95$ coprime pairs with $a\le 12$, $m\le 4$ and $q\le 3000$, on tables of side $3q+2p$, without exception.
+The smallest admissible $D$ equals $a((2m+1)a-b)$ in $48$ of these games and is smaller in the others; the smallest
+admissible $X_0$ is $p$ in $61$ games and never exceeds $p+0.35\,q$. Here $q=(a+b)\bigl(2b-(2m-1)a\bigr)$ grows
+quadratically with the moves, in contrast to $(2m+1)(a+b)$ in the linear ranges; a similar contrast is known for the
+one-heap game~\cite{LM}. Together with Conjecture~\ref{cj:AB}, this would give a translation vector for every $b>2a$:
+$2m\,u+v$ in the linear ranges and \eqref{e:wq} in the others, the two agreeing up to the factor $a$ where the ranges meet.
+We do not know why the factor $a$ and the margin $D$ appear.
 
 \section{Formalization}\label{s:lean}
 
@@ -492,7 +571,7 @@ depend only on Lean's standard axioms. In each case the statement is about an ar
 Sprague--Grundy property, and existence and uniqueness of such a function are proved separately, so the results are not
 vacuous. We did not use a library of combinatorial game theory; the definitions are self-contained and short.
 
-The certificates of Theorem~\ref{t:inst} store the table as base-$4$ digits of natural numbers and are checked by kernel
+The certificates of Theorems~\ref{t:inst} and~\ref{t:quad} store the table as base-$4$ digits of natural numbers and are checked by kernel
 evaluation; the largest takes about nine minutes and $80$~GB of memory. Table~\ref{tab:lean} lists the Lean names.
 The repository, with the scripts that reproduce every number in Section~\ref{s:conj}, is available from the author.
 
@@ -514,6 +593,8 @@ Theorem~\ref{t:class} & \lean{ThreeMove.class\_transfer} \\
 Theorem~\ref{t:sat} & \lean{ThreeMove.sat} \\
 Theorem~\ref{t:reduce} & \lean{ThreeMove.reduce}, \lean{certifiedD} \\
 Theorem~\ref{t:inst} & \lean{ThreeMove.three\_$a$\_$b$}, one per game \\
+Theorem~\ref{t:reduceD} & \lean{ThreeMove.reduceD}, \lean{certifiedQ} \\
+Theorem~\ref{t:quad} & \lean{ThreeMove.threeQ\_$a$\_$b$}, one per game \\
 \bottomrule
 \end{tabular}
 \end{table}

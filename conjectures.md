@@ -103,3 +103,20 @@ breakpoint is a fixed combination `iα + jβ` of `α = b−3a`, `β = 4a−b`.
 `α, β` in the cone of each range) together with `reduce` would prove T2a and T2b for every `3a < b < 4a`. A cruder rigorous
 route through `class_transfer` and Farey intervals is sound but needs several hundred large certificates, which is infeasible
 with the present checker.
+
+## Addendum (2026-11-23, night): quadratic regimes `2ma < b < (2m+1)a`
+
+**T5 (tested; proved for 12 games).** Let `gcd(a,b) = 1`, `2ma < b < (2m+1)a`, `w = 2(b−ma)·u + a·v = (p, r)`, `q = p+r`,
+`W = r−p`, `D = a((2m+1)a − b)`. Then `G(P+w) = G(P)` for all `P` with `y − x ≥ D`, and `G(P+(q,q)) = G(P)` for
+`x ≥ p+q`, `0 ≤ y−x < W+D`.
+
+- Found by exhaustive search over translation vectors (`experiments/three_quad_search.py`, 13 games): no vector is valid on the
+  whole half-plane `y ≥ x`; the multiples of `w` are the only vectors valid from a small distance on.
+- Tested: 95 coprime pairs, `a ≤ 12`, `m ≤ 4`, `q ≤ 3000`, tables of side `3q+2p` (`experiments/three_quad_rule.py`,
+  `data/three_quad_rule_big.json`): 95/95. Minimal `D` equals `a((2m+1)a−b)` in 48 games, smaller otherwise; minimal band start
+  is `p` in 61 games and at most `p + 0.35q`.
+- At `b = 2ma` and `b = (2m+1)a` the vector is `a` times the linear-regime vector, so T2a and T5 together give one translation
+  vector for every `b > 2a`. `q` equals the period conjectured earlier (T3, quadratic case), which T5 now implies.
+- **Proved in Lean for 12 games** (`threeQ_a_b`, with the minimal `D` and band start of each game): (2,5) (3,7) (3,8) (4,9)
+  (4,11) (5,11) (5,12) (5,13) (2,9) (3,13) (3,14) (2,13), via `ThreeMove.reduceD`.
+- Open: a proof for all `a, b`; why the factor `a` and the margin `D` appear.
