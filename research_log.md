@@ -139,3 +139,18 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   needed an explicit predicate; one rewrite direction). Φ_fin2 recovers TwoMove.Φ. verify_lean.sh passes.
 - A side agent resumed by the user edited GameProof.lean, setup.sh, verify_lean.sh and demo/VecAxioms.lean in parallel; its
   changes were consistent and were kept.
+
+## 2026-11-23 ≈16:15 UTC — Step 1 of the b > 2a plan: Larsson–Manabe 2026 read; 2-D vs 1-D comparison (Opus 5.5)
+- Read arXiv:2603.10414 (Larsson–Manabe, *Additive subtraction games*, v2) in full. Theorem 1: for the 1-D game {a,b,a+b}
+  with a < δ=b−a < 2a, gcd(a,δ)=1 (i.e. 2a<b<3a), P-positions W0 = {n + a⌊n/a⌋ + b⌊n/δ⌋}, and values 1,2,3 on
+  W0+a, W0−b, (W0−δ)∖W0; heap period a(3δ+a). Proof: anti-collision + reachability + a collision-counting argument
+  (Section 4, the hard part). Section 7 asks only 1-D questions; no 2-D content.
+- experiments/three_vs_1d.py: their formula re-checked against 1-D brute force on every primitive pair with a ≤ 8: 0 mismatches.
+- 2-D vs 1-D (/tmp wedge scripts, N=1500): in linear regimes m=2,3 the 2-D values equal the 1-D values g1(min(x,y))
+  outside a wedge around the diagonal whose edges run in the direction of the translation 2m·u+v (all mismatches lie
+  within a bounded offset, ≤ 95 rows for the pairs tested, of the line through the origin along 2m·u+v). So the 2-D game
+  = the 1-D additive game in the outer segments, plus a genuinely 2-D wedge (LSY's "middle segment").
+- Consequences: (i) any solution of a 2-D quadratic regime contains Larsson–Manabe's theorem (the outer segments), so a
+  Lean proof there would first have to formalize their collision counting: keep quadratic regimes as conjectures.
+  (ii) For linear regimes the outer segments are 1-D linear-regime games (Winning Ways' complete case), and the wedge is
+  governed by 2m·u+v, the same structure as the proved m=1 case. Step 2 (discovery for 3a ≤ b ≤ 4a) is a go.
