@@ -1,12 +1,12 @@
 <title>Leaper Game Values</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: one reading column (about 68 characters), with a single wide interactive board the reader keeps coming back to. */
+/* Layout: a short story in one reading column; one live board in the middle; the technical detail folded away at the end. */
 :root {
   --bg: #f7f8fa; --surface: #ffffff; --fg: #1b2330; --muted: #5a6577; --line: #d9dee7;
   --accent: #1f5fbf; --accent-soft: #e6eefb;
-  --v0: #eceff4; --v1: #9fd8cf; --v2: #f4cf7a; --v3: #c9b3ee; --cell-fg: #18202c;
+  --v0: #1b2330; --v0fg: #ffffff; --v1: #9fd8cf; --v2: #f4cf7a; --v3: #c9b3ee; --cell-fg: #18202c;
   --sel: #c2262e; --ok: #1d7a46; --warn: #9a5b00;
   --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --body: Inter, "Segoe UI", system-ui, sans-serif;
@@ -15,388 +15,330 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #12161d; --surface: #1a202a; --fg: #e6eaf1; --muted: #9aa5b8; --line: #303949;
   --accent: #7fb0ff; --accent-soft: #1d2b44;
-  --v0: #262d39; --v1: #1f6f66; --v2: #8a6a17; --v3: #5b4592; --cell-fg: #f1f4f9;
+  --v0: #e6eaf1; --v0fg: #12161d; --v1: #1f6f66; --v2: #8a6a17; --v3: #5b4592; --cell-fg: #f1f4f9;
   --sel: #ff7a80; --ok: #6fd39b; --warn: #f0b860; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #12161d; --surface: #1a202a; --fg: #e6eaf1; --muted: #9aa5b8; --line: #303949;
   --accent: #7fb0ff; --accent-soft: #1d2b44;
-  --v0: #262d39; --v1: #1f6f66; --v2: #8a6a17; --v3: #5b4592; --cell-fg: #f1f4f9;
+  --v0: #e6eaf1; --v0fg: #12161d; --v1: #1f6f66; --v2: #8a6a17; --v3: #5b4592; --cell-fg: #f1f4f9;
   --sel: #ff7a80; --ok: #6fd39b; --warn: #f0b860; color-scheme: dark }
 
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; }
-main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
-h1 { font-family: var(--display); font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; margin: 0; text-wrap: balance; }
-h2 { font-family: var(--display); font-size: 1.45rem; line-height: 1.25; margin: 1.6rem 0 0; text-wrap: balance; }
-h3 { font-family: var(--display); font-size: 1.1rem; margin: .6rem 0 0; }
+main { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.05rem; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.1rem, 6.5vw, 3.1rem); line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; margin: 2rem 0 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-size: 1.08rem; margin: 0; }
 p, ul, ol { margin: 0; }
 ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: .35rem; }
-.lede { font-size: 1.15rem; color: var(--muted); }
+.lede { font-size: 1.2rem; color: var(--muted); }
+.kicker { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
 code, .m { font-family: var(--mono); font-size: .92em; }
-.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
-.rule { background: var(--accent-soft); border-radius: 8px; padding: .9rem 1.1rem; display: flex; flex-direction: column; gap: .4rem; }
-.term { font-weight: 600; }
-.controls { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end; }
-.controls label { display: flex; flex-direction: column; gap: .2rem; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-select { font: inherit; font-size: 1rem; padding: .35rem .5rem; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
-select:focus-visible, .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.boardwrap { overflow-x: auto; }
-#board { display: grid; gap: 2px; width: max-content; font-family: var(--mono); font-size: .8rem; font-variant-numeric: tabular-nums; }
-.cell { width: 1.55rem; height: 1.55rem; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; border-radius: 3px; color: var(--cell-fg); font: inherit; cursor: pointer; }
-.cell.v0 { background: var(--v0); } .cell.v1 { background: var(--v1); } .cell.v2 { background: var(--v2); } .cell.v3 { background: var(--v3); }
-.cell.sel { box-shadow: 0 0 0 2px var(--sel); }
-.cell.opt { box-shadow: 0 0 0 2px var(--accent); }
-.cell.twin { box-shadow: 0 0 0 2px var(--ok); }
-.axis { width: 1.55rem; height: 1.55rem; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .7rem; }
-.legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .88rem; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: .35rem; }
-.sw { width: .95rem; height: .95rem; border-radius: 3px; display: inline-block; }
-.ring { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; background: var(--surface); }
-#explain { min-height: 7.5rem; font-size: .97rem; }
-#check { font-weight: 600; }
-.good { color: var(--ok); } .open { color: var(--warn); }
-table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.tablewrap { overflow-x: auto; }
-.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-dl { margin: 0; display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; gap: .5rem 1rem; }
-dt { font-weight: 600; } dd { margin: 0; min-width: 0; }
-@media (max-width: 30rem) { dl { grid-template-columns: 1fr; gap: .1rem; } dd { margin-bottom: .5rem; } }
-footer { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
-.tldr { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .55rem; }
-.tldr h2 { margin: 0; font-size: 1.15rem; }
-.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-top: 2.2rem; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .7rem; }
+.big { font-family: var(--display); font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }
 .fig { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
 .fig svg { flex: 0 0 auto; max-width: 100%; height: auto; }
-.fig .cap { flex: 1 1 14rem; min-width: 0; display: flex; flex-direction: column; gap: .5rem; font-size: .97rem; }
+.fig .cap { flex: 1 1 14rem; min-width: 0; display: flex; flex-direction: column; gap: .5rem; }
 .g-line { stroke: var(--line); } .g-cell { fill: var(--surface); stroke: var(--line); }
 .g-tok { fill: var(--sel); } .g-land { fill: var(--accent-soft); stroke: var(--accent); }
 .g-arrow { stroke: var(--accent); fill: none; stroke-width: 2.2; } .g-head { fill: var(--accent); }
 .g-txt { fill: var(--fg); font-family: var(--mono); font-size: 12px; } .g-mut { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
-.done li::marker { color: var(--ok); } .notdone li::marker { color: var(--warn); }
+.solved { display: flex; flex-direction: column; gap: .7rem; }
+.solved .row { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .85rem 1.1rem; display: grid; grid-template-columns: 7.5rem 1fr; gap: .3rem 1rem; align-items: baseline; }
+.solved .tag { font-family: var(--display); font-weight: 600; }
+.solved .st { font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; }
+.st.full { color: var(--ok); } .st.part { color: var(--warn); }
+.solved .txt { min-width: 0; grid-column: 2; }
+@media (max-width: 30rem) { .solved .row { grid-template-columns: 1fr; } .solved .txt { grid-column: 1; } }
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+button.preset { font: inherit; font-size: .92rem; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+button.preset[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+button.preset:focus-visible, .cell:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.boardwrap { overflow-x: auto; }
+#board { display: grid; gap: 2px; width: max-content; font-family: var(--mono); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.cell { width: 1.5rem; height: 1.5rem; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; border-radius: 3px; color: var(--cell-fg); font: inherit; cursor: pointer; }
+.cell.v0 { background: var(--v0); color: var(--v0fg); } .cell.v1 { background: var(--v1); } .cell.v2 { background: var(--v2); } .cell.v3 { background: var(--v3); }
+.cell.sel { box-shadow: 0 0 0 2px var(--sel); }
+.cell.opt { box-shadow: 0 0 0 2px var(--accent); }
+.cell.twin { box-shadow: 0 0 0 3px var(--ok); }
+.axis { width: 1.5rem; height: 1.5rem; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .68rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .86rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.sw { width: .95rem; height: .95rem; border-radius: 3px; display: inline-block; }
+.ring { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; background: var(--surface); }
+#explain { min-height: 3.2rem; font-size: .95rem; color: var(--muted); }
+.status { font-family: var(--display); font-weight: 600; font-size: 1.1rem; min-height: 1.8rem; }
+.cell.hid { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: transparent; }
+.cell.tok::after { content: ""; width: .95rem; height: .95rem; border-radius: 50%; background: var(--sel); position: absolute; }
+.cell { position: relative; }
+.cell.opt.hid { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
+.cell.tok.hid { box-shadow: inset 0 0 0 1px var(--line); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .2rem 1.1rem; }
+details[open] { padding-bottom: 1rem; }
+summary { cursor: pointer; font-family: var(--display); font-weight: 600; padding: .65rem 0; }
+details > div { display: flex; flex-direction: column; gap: .7rem; font-size: .97rem; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+.num { font-variant-numeric: tabular-nums; }
+footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
 </style>
 
 <main>
-  <h1>A board game, a pattern, and a proof a computer checked</h1>
-  <p class="lede">A token sits on a grid. Two players take turns jumping it toward the corner. Whoever cannot jump loses. We worked out who wins from every square, and a computer verified the reasoning step by step.</p>
+  <p class="kicker">A solved game</p>
+  <h1>Who wins the jumping game?</h1>
+  <p class="lede">A token, a grid, two players. We found rules that name the winner from any square on an endless board, and a computer checked every step of the reasoning.</p>
 
-  <div class="tldr">
-    <h2>The short version</h2>
-    <p><strong>The question.</strong> For a simple jumping game on a grid, can you tell who wins from any starting square without playing the game out?</p>
-    <p><strong>The answer.</strong> Yes, in many cases. We found exact rules, proved them, and had every proof checked by a computer program called Lean, which accepts nothing that does not follow logically.</p>
-    <p><strong>What is new.</strong> Earlier research already knew which squares are losing for the simpler versions of the game. We added the full "value" of every square, which says more than win or lose. For harder versions that earlier research showed only as pictures, we completely solved 54 individual games.</p>
-    <p><strong>What is not done.</strong> The harder versions do not yet have one rule covering all of them at once, and no expert has reviewed the work yet.</p>
-  </div>
-
-  <h2>The game in one picture</h2>
+  <h2>The game</h2>
   <div class="box fig">
     <svg viewBox="0 0 236 236" width="236" height="236" role="img" aria-label="A five by five grid. A token on square 3,3 can jump to square 2,1, to square 1,2, or to square 0,0.">
-      <g>
-        <rect class="g-cell" x="28" y="8" width="200" height="200"/>
-        <path class="g-line" d="M68 8V208M108 8V208M148 8V208M188 8V208M28 48H228M28 88H228M28 128H228M28 168H228" fill="none"/>
-        <rect class="g-land" x="110" y="130" width="36" height="36" rx="4"/>
-        <rect class="g-land" x="70" y="90" width="36" height="36" rx="4"/>
-        <rect class="g-land" x="30" y="170" width="36" height="36" rx="4"/>
-        <circle class="g-tok" cx="168" cy="68" r="12"/>
-        <path class="g-arrow" d="M160 80L134 138"/><path class="g-head" d="M130 147l-1-11 9 4z"/>
-        <path class="g-arrow" d="M156 74L98 100"/><path class="g-head" d="M89 104l7-9 4 9z"/>
-        <path class="g-arrow" d="M158 78L60 176"/><path class="g-head" d="M53 183l3-11 8 8z"/>
-        <text class="g-txt" x="128" y="160" text-anchor="middle">A</text>
-        <text class="g-txt" x="80" y="120" text-anchor="middle">B</text>
-        <text class="g-txt" x="48" y="200" text-anchor="middle">C</text>
-        <text class="g-mut" x="48" y="224" text-anchor="middle">0</text><text class="g-mut" x="88" y="224" text-anchor="middle">1</text><text class="g-mut" x="128" y="224" text-anchor="middle">2</text><text class="g-mut" x="168" y="224" text-anchor="middle">3</text><text class="g-mut" x="208" y="224" text-anchor="middle">4</text>
-        <text class="g-mut" x="16" y="192" text-anchor="middle">0</text><text class="g-mut" x="16" y="152" text-anchor="middle">1</text><text class="g-mut" x="16" y="112" text-anchor="middle">2</text><text class="g-mut" x="16" y="72" text-anchor="middle">3</text><text class="g-mut" x="16" y="32" text-anchor="middle">4</text>
-      </g>
+      <rect class="g-cell" x="28" y="8" width="200" height="200"/>
+      <path class="g-line" d="M68 8V208M108 8V208M148 8V208M188 8V208M28 48H228M28 88H228M28 128H228M28 168H228" fill="none"/>
+      <rect class="g-land" x="110" y="130" width="36" height="36" rx="4"/>
+      <rect class="g-land" x="70" y="90" width="36" height="36" rx="4"/>
+      <rect class="g-land" x="30" y="170" width="36" height="36" rx="4"/>
+      <circle class="g-tok" cx="168" cy="68" r="12"/>
+      <path class="g-arrow" d="M160 80L134 138"/><path class="g-head" d="M130 147l-1-11 9 4z"/>
+      <path class="g-arrow" d="M156 74L98 100"/><path class="g-head" d="M89 104l7-9 4 9z"/>
+      <path class="g-arrow" d="M158 78L60 176"/><path class="g-head" d="M53 183l3-11 8 8z"/>
+      <text class="g-txt" x="128" y="160" text-anchor="middle">A</text>
+      <text class="g-txt" x="80" y="120" text-anchor="middle">B</text>
+      <text class="g-txt" x="48" y="200" text-anchor="middle">C</text>
+      <text class="g-mut" x="48" y="224" text-anchor="middle">0</text><text class="g-mut" x="88" y="224" text-anchor="middle">1</text><text class="g-mut" x="128" y="224" text-anchor="middle">2</text><text class="g-mut" x="168" y="224" text-anchor="middle">3</text><text class="g-mut" x="208" y="224" text-anchor="middle">4</text>
+      <text class="g-mut" x="16" y="192" text-anchor="middle">0</text><text class="g-mut" x="16" y="152" text-anchor="middle">1</text><text class="g-mut" x="16" y="112" text-anchor="middle">2</text><text class="g-mut" x="16" y="72" text-anchor="middle">3</text><text class="g-mut" x="16" y="32" text-anchor="middle">4</text>
     </svg>
     <div class="cap">
-      <p>Here the jump sizes are 1 and 2. The red token is on the square 3 across, 3 up.</p>
-      <p><strong>Jump A:</strong> 1 left and 2 down. <strong>Jump B:</strong> 2 left and 1 down. In the three-jump version there is also <strong>Jump C:</strong> both at once, 3 left and 3 down.</p>
-      <p>The token may never leave the grid. If it is your turn and no jump fits, you lose.</p>
+      <p>Players take turns jumping the token toward the bottom-left corner.</p>
+      <p><strong>A:</strong> 1 left, 2 down. <strong>B:</strong> 2 left, 1 down. In the harder version there is also <strong>C:</strong> both at once.</p>
+      <p>The token must stay on the board. <strong>If you cannot jump, you lose.</strong></p>
     </div>
   </div>
-  <p><strong>A tiny example</strong> with only jumps A and B. Start on the square (3, 3). Whichever jump you make, to (2, 1) or to (1, 2), your opponent can jump straight to the corner (0, 0). Now it is your turn and nothing fits, so you lose. So (3, 3) is a losing square for whoever must move from it. Our rules tell you this for any square, however far away, without playing anything out.</p>
+  <p>The jump sizes, 1 and 2 here, can be any two whole numbers. We call them <span class="m">a</span> and <span class="m">b</span>, with <span class="m">a</span> the smaller. Each choice is a different game.</p>
 
-  <h2>What was achieved</h2>
-  <ul class="done">
-    <li><strong>Two-jump game, completely solved.</strong> One short rule gives the value of every square, for any two jump shapes and on boards of any dimension.</li>
-    <li><strong>An exact width for the "messy" zone.</strong> Near the diagonal the pattern is irregular. We found exactly how wide that zone is and proved it cannot be narrower.</li>
-    <li><strong>Three-jump game, solved when the larger jump size is at most twice the smaller.</strong> The win/lose answer was known; we proved the full values for every such game.</li>
-    <li><strong>Three-jump game beyond that limit: 54 games solved one by one.</strong> We proved a general theorem that turns each such game into a finite check, then ran the check inside the proof checker. One of these games appears in a 2024 research paper only as a picture.</li>
-    <li><strong>Three precise rules for the remaining cases,</strong> tested on 105 games without a single failure, stated as open conjectures for others to prove.</li>
-    <li><strong>Every proved statement is machine-checked.</strong> No step rests on "trust me".</li>
-  </ul>
+  <h2>What "winning" means</h2>
+  <p>There is no luck and nothing hidden. So if both players play perfectly, the result is decided before the first jump: every square is either a <strong>winning square</strong> or a <strong>losing square</strong> for the player about to move.</p>
+  <p>Try the square (3, 3) with jumps A and B only. Whichever jump you make, your opponent jumps straight to the corner, and you are stuck. So (3, 3) is a losing square.</p>
+  <p class="big">Solving the game means knowing this for every square of an infinitely large board, without playing anything out.</p>
 
-  <h2>How the work went</h2>
-  <ol>
-    <li><strong>Compute.</strong> A program filled in boards with hundreds of millions of squares using only the rules of the game.</li>
-    <li><strong>Look and guess.</strong> We looked for patterns and wrote them down as formulas. Several first guesses were wrong.</li>
-    <li><strong>Try to break it.</strong> Each guess was tested on far larger boards. The wrong ones failed and were thrown out or repaired.</li>
-    <li><strong>Prove it.</strong> The surviving formulas were proved in Lean, about 2,700 lines of proof in total plus one table per individually solved game.</li>
-    <li><strong>Check what was already known.</strong> We read the closest research papers in full. Part of what we found was already known, and this page says which part.</li>
-    <li><strong>Go past the known results.</strong> For the harder games we found new rules, proved the theorem that reduces each game to a finite check, and solved 54 games with it.</li>
-  </ol>
-
-  <p class="eyebrow">From here on: the details</p>
-
-  <h2>1. The rules, precisely</h2>
-  <p>Take a grid of squares. Each square has an address <span class="m">(x, y)</span>: <span class="m">x</span> counts steps to the right and <span class="m">y</span> counts steps up, both starting from 0. The corner square is <span class="m">(0, 0)</span>.</p>
-  <p>Put one token on some square. Pick two whole numbers <span class="m">a</span> and <span class="m">b</span> with <span class="m">1 ≤ a ≤ b</span>. Two players take turns. On your turn you must make one of these jumps:</p>
-  <ul>
-    <li><span class="term">Jump A:</span> move the token <span class="m">a</span> squares left and <span class="m">b</span> squares down, to <span class="m">(x − a, y − b)</span>.</li>
-    <li><span class="term">Jump B:</span> move it <span class="m">b</span> squares left and <span class="m">a</span> squares down, to <span class="m">(x − b, y − a)</span>.</li>
-  </ul>
-  <p>The token must stay on the grid, so neither coordinate may go below 0. <strong>If it is your turn and no jump is possible, you lose.</strong> Every jump moves the token closer to the corner, so the game always ends.</p>
-  <p>With <span class="m">a = 1</span>, <span class="m">b = 2</span> these are two of the jumps a chess knight makes. Mathematicians call a piece that jumps <span class="m">(a, b)</span> a <em>leaper</em>, which is where the name of this page comes from.</p>
-  <p>We also studied a <span class="term">three-jump version</span> with one extra option, <span class="term">Jump C:</span> do A and B together in one turn, landing on <span class="m">(x − a − b, y − a − b)</span>.</p>
-
-  <h2>2. The number written on each square</h2>
-  <p>Assume both players play perfectly. Then every square is one of two kinds: the player about to move from it will win, or will lose. We record more than that. Each square gets a whole number called its <span class="term">value</span>, built by one rule:</p>
-  <div class="rule">
-    <p><strong>The rule.</strong> Look at every square you can jump to from here and collect their values. The value of this square is the smallest whole number (0, 1, 2, …) that is <em>not</em> in that collection.</p>
-    <p>A square with no legal jump has an empty collection, so its value is 0.</p>
-  </div>
-  <p>Example: if the squares you can reach have values 0 and 2, the smallest missing number is 1, so this square has value 1. If they have values 0 and 1, this square has value 2.</p>
-  <p><strong>Value 0 means the player to move loses.</strong> Here is why. A square has value 0 exactly when none of the squares it leads to has value 0. And a square with any other value always leads to at least one square of value 0. So from a non-zero square you can hand your opponent a 0, and from a 0 square you can only hand them a non-zero. The player who keeps receiving 0s eventually receives a square with no jumps and loses.</p>
-  <p>The values above 0 carry extra information that matters when several boards are played at once. They are known as nim-values or Sprague–Grundy values, after the people who invented the idea.</p>
-
-  <h2>3. Try it</h2>
-  <p>This board is computed live in your browser using only the rule above. Tap any square to see how its value comes from the squares it can jump to.</p>
+  <h2>Play it</h2>
+  <p>You against the computer. The red dot is the token and you move first. <strong>Tap one of the outlined squares to jump there.</strong> The computer then jumps, and so on, until someone is stuck.</p>
   <div class="box">
-    <div class="controls">
-      <label for="selA">a<select id="selA"></select></label>
-      <label for="selB">b<select id="selB"></select></label>
-      <label for="selG">game<select id="selG"><option value="2">two jumps (A, B)</option><option value="3">three jumps (A, B, C)</option></select></label>
+    <div class="controls" role="group" aria-label="Choose a game">
+      <button class="preset" id="p1" data-a="1" data-b="2" data-g="2" aria-pressed="true">Jumps A, B · sizes 1, 2</button>
+      <button class="preset" id="p2" data-a="1" data-b="2" data-g="3" aria-pressed="false">Add jump C · sizes 1, 2</button>
+      <button class="preset" id="p3" data-a="1" data-b="3" data-g="3" aria-pressed="false">Add jump C · sizes 1, 3</button>
+      <button class="preset" id="p4" data-a="2" data-b="5" data-g="3" aria-pressed="false">Unsolved · sizes 2, 5</button>
     </div>
-    <div class="legend">
-      <span><i class="sw" style="background:var(--v0)"></i>0 (player to move loses)</span>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div class="boardwrap"><div id="board" role="grid" aria-label="Game board"></div></div>
+    <div class="controls">
+      <button class="preset" id="again">New game</button>
+      <button class="preset" id="reveal" aria-pressed="false">Show the answer</button>
+    </div>
+    <div class="legend" id="legend" hidden>
+      <span><i class="sw" style="background:var(--v0)"></i>losing square for whoever must move (value 0)</span>
       <span><i class="sw" style="background:var(--v1)"></i>1</span>
       <span><i class="sw" style="background:var(--v2)"></i>2</span>
       <span><i class="sw" style="background:var(--v3)"></i>3</span>
-      <span><i class="ring" style="box-shadow:0 0 0 2px var(--sel)"></i>square you tapped</span>
-      <span><i class="ring" style="box-shadow:0 0 0 2px var(--accent)"></i>where it can jump</span>
-      <span><i class="ring" style="box-shadow:0 0 0 2px var(--ok)"></i>shifted twin (three-jump game)</span>
+      <span><i class="ring" style="box-shadow:0 0 0 3px var(--ok)"></i>twin of the token's square</span>
     </div>
-    <div class="boardwrap"><div id="board" role="grid" aria-label="Game board with the value of each square"></div></div>
     <p id="explain"></p>
-    <p id="check"></p>
+  </div>
+  <p>The computer never makes a mistake, because it knows which squares are losing. Press <strong>Show the answer</strong> to see what it sees: dark squares are losing for whoever must move from them, and every other square is winning. The whole trick is to always jump onto a dark square.</p>
+  <p>The numbers 1, 2, 3 on winning squares are a finer score called the <strong>value</strong>. It matters when several boards are played at once, and it is much harder to work out than win or lose. Finding the values is what we did.</p>
+
+  <h2>The finding</h2>
+  <p class="big">The board looks chaotic, but it is built from one finite tile, copied forever.</p>
+  <p>On the board above, choose "Add jump C · sizes 1, 3" and press "Show the answer". The token's <strong>twin</strong>, outlined in green, sits 7 squares right and 13 up, and always has the same value. Repeat the shift and you can reach any far-away square from a small region near the corner.</p>
+  <p>The surprise is what happens at the diagonal. The shift works on one side of it and its mirror image works on the other, but along the diagonal itself there is a band that follows its own separate rhythm. Just across the diagonal the shift almost works: it leaves 0s and 2s alone and only ever swaps a 1 with a 3. Nobody had described this structure before, as far as we could find.</p>
+  <p>Once you know the tile and the shifts, an infinite board becomes a finite table. That is what "solved" means here.</p>
+
+  <h2>What we solved</h2>
+  <div class="solved">
+    <div class="row"><span class="tag">Jumps A, B</span><span class="st full">Solved for every a and b</span>
+      <p class="txt">A three-line rule gives the value of any square. It also works for any two jump shapes, and on boards with three or more dimensions.</p></div>
+    <div class="row"><span class="tag">A, B, C<br>b ≤ 2a</span><span class="st full">Solved for every a and b</span>
+      <p class="txt">An explicit rule near the corner, plus one shift, gives every value. Who wins was known since 2024; the full values were not.</p></div>
+    <div class="row"><span class="tag">A, B, C<br>b &gt; 2a</span><span class="st part">60 games solved, one at a time</span>
+      <p class="txt">We proved a theorem that turns each such game into a finite check, then ran the check for 60 games. A 2024 research paper shows one of them, sizes 1 and 5, only as a picture. A single rule for all of them is still open.</p></div>
   </div>
 
-  <h2>4. What we found</h2>
-  <p>Filling the board by the rule works, but it is slow: to know one far-away square you must first fill in every square before it. We wanted a <span class="term">formula</span>: a short calculation that gives the value of any square directly from <span class="m">x</span>, <span class="m">y</span>, <span class="m">a</span> and <span class="m">b</span>.</p>
+  <h2>Why you can trust it</h2>
+  <p>Every proof was written in <strong>Lean</strong>, a language in which a computer checks each logical step and rejects anything that does not follow. Nothing here rests on "it worked in the tests". The tests came first, on boards with hundreds of millions of squares, and they threw out several wrong guesses before any proof was attempted.</p>
 
-  <h3>Result 1: the two-jump game, for every a and b</h3>
-  <div class="rule">
-    <ol>
-      <li>Let <span class="m">p = a + b</span>. Subtract <span class="m">p</span> from both <span class="m">x</span> and <span class="m">y</span>, again and again, as long as both stay at 0 or above. Call the result <span class="m">(x′, y′)</span>.</li>
-      <li>Count how many times Jump A could be made in a row from <span class="m">(x′, y′)</span>. Call it <span class="m">A</span>. Count the same for Jump B and call it <span class="m">B</span>.</li>
-      <li>If <span class="m">A</span> and <span class="m">B</span> are both even, the value is <strong>0</strong>.<br>
-          If one is odd and the other is even and at least 2, the value is <strong>2</strong>.<br>
-          In every other case the value is <strong>1</strong>.</li>
-    </ol>
-  </div>
-  <p>Why step 1 is allowed: moving the token by <span class="m">(p, p)</span> never changes its value. Why steps 2 and 3 work: after step 1, once you make Jump A you can never make Jump B later, and the other way round. So the game becomes a choice between two straight runs of forced jumps, and only whether each run has even or odd length matters.</p>
-  <p>The same three steps work for any two jumps, not only the mirror pair A and B, and on boards with any number of dimensions (a 3-D box, or more). We proved it in that generality.</p>
-
-  <h3>Result 2: the width of the messy band</h3>
-  <p>Far from the diagonal (the line of squares where <span class="m">x = y</span>), the value depends only on the smaller of <span class="m">x</span> and <span class="m">y</span>. Near the diagonal it does not. We found exactly how wide that exceptional band is:</p>
-  <div class="rule"><p>If <span class="m">x</span> and <span class="m">y</span> differ by at least <span class="m">(b − a) × ⌈b / a⌉</span>, the value depends only on the smaller coordinate. (<span class="m">⌈b / a⌉</span> means <span class="m">b ÷ a</span> rounded up.) This number cannot be made smaller: one step closer to the diagonal there is always a square that breaks the pattern.</p></div>
-
-  <h3>Result 3: the three-jump game, when b is at most 2a</h3>
-  <p>Adding Jump C makes the game much harder. For <span class="m">a ≤ b ≤ 2a</span> we proved two facts that together give every value:</p>
-  <div class="rule">
-    <p><strong>Shift rule.</strong> Take a square with <span class="m">x ≤ y + 2(b − a)</span>, meaning it is on or above the diagonal, or below it by at most <span class="m">2(b − a)</span>. Move <span class="m">2a + b</span> to the right and <span class="m">a + 2b</span> up. The new square has the same value.</p>
-    <p><strong>Corner rule.</strong> Call a square <em>small</em> if you cannot subtract <span class="m">(2a + b, a + 2b)</span> from it and you cannot subtract <span class="m">(a + 2b, 2a + b)</span> from it without leaving the grid. On a small square the value is a count of how many of these three statements are true:</p>
-    <ol>
-      <li>one Jump A or one Jump B fits;</li>
-      <li>two jumps in a row fit (A then A, or A then B, or B then B);</li>
-      <li>three equal jumps in a row fit (A, A, A or B, B, B).</li>
-    </ol>
-  </div>
-  <p>The board is symmetric: swapping <span class="m">x</span> and <span class="m">y</span> never changes a value. So the shift rule also has a mirror-image version for squares below the diagonal. Using the two shift rules to walk any square back to a small one, then the corner rule, gives its value. One consequence: near the diagonal the whole pattern repeats every <span class="m">3(a + b)</span> squares.</p>
-  <p>Set the board above to "three jumps", tap a square, and the green outline shows its shifted twin.</p>
-
-  <h3>Result 4: individual three-jump games with b larger than 2a</h3>
-  <p>When <span class="m">b &gt; 2a</span> the pattern is more complicated, and we do not have one formula for all <span class="m">a</span> and <span class="m">b</span>. We proved something different: a general theorem that turns each such game into a finite check, and then we ran that check, inside the proof checker, for 54 specific games.</p>
-  <div class="rule">
-    <p><strong>What is proved for each of those games</strong> (for example <span class="m">a = 1, b = 3</span>):</p>
-    <ol>
-      <li>On or above the diagonal, a fixed shift keeps the value. For <span class="m">(1, 3)</span> the shift is 7 right and 13 up.</li>
-      <li>In a band next to the diagonal, the values repeat along the diagonal. For <span class="m">(1, 3)</span> the band is 6 squares wide and the pattern repeats every 20 squares.</li>
-    </ol>
-    <p>Together with the mirror symmetry, these two facts reduce every square of the infinite board to a finite table, so each of these games is completely solved.</p>
-  </div>
-  <p>The 54 games are those with <span class="m">a ≤ 5</span> where <span class="m">b</span> lies between an odd multiple of <span class="m">a</span> and the next even multiple (for example <span class="m">3a ≤ b ≤ 4a</span>). Six larger games in the same family were too big for the check to finish and are not counted. One of the 54, <span class="m">(1, 5)</span>, appears in the 2024 paper only as a picture with no proof.</p>
-
-  <h2>5. How we know it is true</h2>
-  <p>There are two different levels of certainty, and we used both.</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Method</th><th>What it does</th><th>What it can tell you</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Testing</strong></td><td>Fill in huge boards by the rule and compare every square with the formula.</td><td>The formula is right on the squares tested. It says nothing certain about the infinitely many squares not tested.</td></tr>
-      <tr><td><strong>Proof</strong></td><td>A logical argument that covers every square and every allowed <span class="m">a</span>, <span class="m">b</span> at once.</td><td>The formula is right always, if the argument has no mistake.</td></tr>
-      <tr><td><strong>Machine-checked proof</strong></td><td>The argument is written in a strict language called Lean. A program checks each step and refuses anything that does not follow.</td><td>The argument has no gaps. People can still misread what was proved, but the steps themselves are verified.</td></tr>
-    </tbody>
-  </table></div>
-  <p>What we actually ran:</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Check</th><th>Size</th><th>Outcome</th></tr></thead>
-    <tbody>
-      <tr><td>Two-jump formula, mirror jumps</td><td class="num">1,755 choices of (a, b); 667,597,889 squares</td><td>0 mismatches</td></tr>
-      <tr><td>Two-jump formula, any two jumps</td><td class="num">1,176 pairs of jumps; 5,762,400 squares</td><td>0 mismatches</td></tr>
-      <tr><td>Three-jump rules, b ≤ 2a</td><td class="num">230 choices of (a, b); 600 × 600 boards</td><td>0 failures</td></tr>
-      <tr><td>Lean proof, two-jump results</td><td class="num">1,079 lines</td><td>Accepted by Lean</td></tr>
-      <tr><td>Lean proof, three-jump result</td><td class="num">858 lines in 26 files</td><td>Accepted by Lean on 23 November 2026</td></tr>
-      <tr><td>Lean proof, 54 games with b &gt; 2a</td><td class="num">one general theorem plus a table per game</td><td>Accepted by Lean on 23 November 2026</td></tr>
-    </tbody>
-  </table></div>
-  <p>The Lean proofs contain no placeholders (Lean lets you write <code>sorry</code> to skip a step; ours has none) and no extra assumptions beyond the three standard ones that almost all Lean mathematics uses.</p>
-  <p>The discovery went in this order: compute many boards, look at them, guess a formula, try hard to break the guess with bigger tests, and only then prove it. Several early guesses were wrong and the tests caught them. For example, a simpler two-jump formula worked for <span class="m">b ≤ 2a</span> and failed on every one of the 1,260 tested cases with <span class="m">b &gt; 2a</span>.</p>
-
-  <h2>6. What is new, and what is not</h2>
+  <h2>What is not claimed</h2>
   <ul>
-    <li><strong>Already known:</strong> which squares have value 0 in every two-jump game (Larsson, Saha and Yokoo, 2024), and the fact that shifting by <span class="m">(a + b, a + b)</span> keeps the value (Danai, Ellis and Thanatipanonda, 2026).</li>
-    <li><strong>Also already known:</strong> for the three-jump game with <span class="m">b ≤ 2a</span>, the same 2024 paper describes which squares have value 0 (their Proposition 47), using the same two shifts <span class="m">(2a + b, a + 2b)</span> and <span class="m">(a + 2b, 2a + b)</span> that we found. They wrote out the proof for <span class="m">a = 1, b = 2</span> and said the general case works the same way.</li>
-    <li><strong>Not found anywhere we looked:</strong> the full values 0, 1, 2 for two-jump games, the band-width rule, and the full values 0 to 3 for the three-jump game. We read the papers above in full, searched papers that cite them, and searched arXiv for 2026 papers on these games.</li>
-    <li><strong>What that means:</strong> the results may be new. We cannot be sure, because no search covers everything and we have not asked an expert in this field. A machine-checked proof shows a statement is true. It does not show that nobody proved it before.</li>
-    <li><strong>How big is it:</strong> the two-jump result has a short proof once the 2026 shift fact is known, so it is a modest result. The three-jump result extends a known win/lose answer to the full values, with a complete proof for every <span class="m">a</span> and <span class="m">b</span> that a computer checked. That argument is longer, with many special cases near the edges of the board.</li>
+    <li><strong>Not everything is new.</strong> For the first two rows above, earlier papers already knew which squares are losing. Our addition is the full values and complete, machine-checked proofs.</li>
+    <li><strong>No expert has reviewed this yet.</strong> We searched the research literature and did not find these results, but a search cannot prove that something has never been done.</li>
+    <li><strong>The last row is unfinished.</strong> The rules behind the 60 games held in tests on 105 games, but they are not proved for all games at once. Games like "sizes 2, 5" follow a harder pattern and none of them is solved.</li>
   </ul>
 
-  <h2>7. What is still open</h2>
-  <ul>
-    <li>The three-jump game when <span class="m">b &gt; 2a</span>, for all <span class="m">a</span> and <span class="m">b</span> at once. We have proofs for 54 individual games and rules that held in every test on 105 games, but no single proof covering every case. The cases where <span class="m">b</span> lies between an even multiple of <span class="m">a</span> and the next odd multiple (for example <span class="m">2a &lt; b &lt; 3a</span>) are harder still, and we have no proof for any of them.</li>
-    <li>For the three-jump game with <span class="m">b ≤ 2a</span>, the repeat every <span class="m">3(a + b)</span> squares is proved only near the diagonal, within <span class="m">2(b − a)</span> of it.</li>
-  </ul>
+  <h2>Go deeper</h2>
+  <details>
+    <summary>How the value of a square is defined</summary>
+    <div>
+      <p>Collect the values of all the squares you can jump to. The value of your square is the smallest whole number (0, 1, 2, …) that is not in that collection. A square with no legal jump has value 0.</p>
+      <p>Value 0 means losing: from a 0 you can only move to non-zero squares, and from any non-zero square you can always move to a 0. These numbers are called nim-values or Sprague–Grundy values.</p>
+    </div>
+  </details>
+  <details>
+    <summary>The rule for jumps A and B</summary>
+    <div>
+      <ol>
+        <li>Subtract <span class="m">a + b</span> from both coordinates as many times as you can without going below 0.</li>
+        <li>From the square you reach, count how many A jumps fit in a row, and how many B jumps fit in a row.</li>
+        <li>Both counts even: value 0. One odd and the other even and at least 2: value 2. Otherwise: value 1.</li>
+      </ol>
+      <p>Why it works: after step 1, making an A jump rules out ever making a B jump, and the reverse. The game becomes a choice between two forced runs, and only their lengths' parity matters.</p>
+      <p>We also proved exactly how far from the diagonal the pattern is irregular: within <span class="m">(b − a) × ⌈b / a⌉</span> squares, and no less.</p>
+    </div>
+  </details>
+  <details>
+    <summary>The rule for A, B, C when b ≤ 2a</summary>
+    <div>
+      <p><strong>Shift.</strong> For any square on or above the diagonal, or below it by at most <span class="m">2(b − a)</span>, moving <span class="m">2a + b</span> right and <span class="m">a + 2b</span> up keeps the value. The mirror image holds below the diagonal.</p>
+      <p><strong>Corner.</strong> Where that shift no longer fits, the value counts how many of these are possible: one A or B jump; two jumps in a row; three equal jumps in a row.</p>
+      <p>Near the diagonal the pattern repeats every <span class="m">3(a + b)</span> squares.</p>
+    </div>
+  </details>
+  <details>
+    <summary>What is proved for the 60 games with b &gt; 2a</summary>
+    <div>
+      <p>These are the games with <span class="m">a ≤ 5</span> where <span class="m">b</span> lies between an odd multiple of <span class="m">a</span> and the next even multiple, such as <span class="m">3a ≤ b ≤ 4a</span>. Write <span class="m">m</span> for half of that even multiple.</p>
+      <p><strong>Shift.</strong> On or above the diagonal, moving <span class="m">2ma + b</span> right and <span class="m">2mb + a</span> up keeps the value.</p>
+      <p><strong>Band.</strong> Within <span class="m">(2m − 1)(b − a)</span> of the diagonal, the values repeat along the diagonal every <span class="m">(2m + 1)(a + b)</span> squares.</p>
+      <p>A general theorem, proved for all <span class="m">a ≤ b</span>, says these two statements hold everywhere once they hold on a specific finite region. Lean then checked that region itself for each of the 60 games.</p>
+    </div>
+  </details>
+  <details>
+    <summary>The numbers</summary>
+    <div class="tablewrap"><table>
+      <thead><tr><th>What</th><th>Size</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>Test of the A, B rule</td><td class="num">1,755 games; 667,597,889 squares</td><td>0 mismatches</td></tr>
+        <tr><td>Test of the rule for any two jumps</td><td class="num">1,176 games in 2-D, 400 in 3-D</td><td>0 mismatches</td></tr>
+        <tr><td>Test of the b ≤ 2a rules</td><td class="num">230 games</td><td>0 failures</td></tr>
+        <tr><td>Test of the b &gt; 2a rules</td><td class="num">105 games; over 100 million squares</td><td>0 failures</td></tr>
+        <tr><td>Lean proofs</td><td class="num">about 2,700 lines, plus one table per solved game</td><td>all accepted</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details>
+    <summary>Earlier research this builds on</summary>
+    <div>
+      <p>Larsson, Saha and Yokoo (2024) found the losing squares for all two-jump games and, for A, B, C with <span class="m">b ≤ 2a</span>, described them using the same shift. They note that <span class="m">b &gt; 2a</span> is more complex and show pictures.</p>
+      <p>Danai, Ellis and Thanatipanonda (2026) proved that shifting by <span class="m">(a + b, a + b)</span> keeps the value in two-jump games, which our A, B rule uses.</p>
+      <p>Larsson and Manabe (2026) solved a one-row version of the A, B, C game. Far from the diagonal, our board agrees with it.</p>
+    </div>
+  </details>
 
-  <h2>Words used on this page</h2>
-  <dl>
-    <dt>Square (x, y)</dt><dd>The square <span class="m">x</span> steps right and <span class="m">y</span> steps up from the corner <span class="m">(0, 0)</span>.</dd>
-    <dt>Jump</dt><dd>One legal move of the token. It must land on the grid.</dd>
-    <dt>Value</dt><dd>The smallest whole number not among the values of the squares you can jump to. Value 0 means the player to move loses.</dd>
-    <dt>Diagonal</dt><dd>The squares where <span class="m">x = y</span>.</dd>
-    <dt>Formula</dt><dd>A direct calculation of a square's value, without filling in the board.</dd>
-    <dt>Lean</dt><dd>A programming language for writing mathematical proofs so that a computer can check every step.</dd>
-  </dl>
-
-  <footer>Board, values and formula comparisons on this page are computed in your browser from the rules stated here. The test counts and Lean results are from the project's own runs.</footer>
+  <footer>The board on this page is computed in your browser from the rules of the game alone. Test counts and proof results are from the project's own runs, 23 November 2026.</footer>
 </main>
 
 <script>
 (function () {
-  var N = 24;
-  var selA = document.getElementById('selA'), selB = document.getElementById('selB'), selG = document.getElementById('selG');
-  var board = document.getElementById('board'), explain = document.getElementById('explain'), check = document.getElementById('check');
-  var G = null, sel = null;
+  var N = 20, a = 1, b = 2, g = 2, G = null, tok = [5, 4], show = false, over = false, busy = false;
+  var board = document.getElementById('board'), explain = document.getElementById('explain'), status = document.getElementById('status');
+  var legend = document.getElementById('legend'), revealBtn = document.getElementById('reveal');
+  var presets = Array.prototype.slice.call(document.querySelectorAll('button.preset[data-a]'));
 
-  function fillSelect(el, lo, hi, val) {
-    el.innerHTML = '';
-    for (var i = lo; i <= hi; i++) { var o = document.createElement('option'); o.value = i; o.textContent = i; el.appendChild(o); }
-    el.value = Math.min(Math.max(val, lo), hi);
-  }
-  fillSelect(selA, 1, 4, 1); fillSelect(selB, 1, 8, 2);
-
-  function moves(a, b, g) { var m = [[a, b, 'A'], [b, a, 'B']]; if (g === 3) m.push([a + b, a + b, 'C']); return m; }
-  function options(x, y, a, b, g) {
-    var out = [], seen = {};
-    moves(a, b, g).forEach(function (m) {
-      var nx = x - m[0], ny = y - m[1];
-      if (nx >= 0 && ny >= 0 && !seen[nx + ',' + ny]) { seen[nx + ',' + ny] = 1; out.push([nx, ny, m[2]]); }
-    });
+  function options(x, y) {
+    var out = [], mv = [[a, b, 'A'], [b, a, 'B']];
+    if (g === 3) mv.push([a + b, a + b, 'C']);
+    mv.forEach(function (m) { var nx = x - m[0], ny = y - m[1]; if (nx >= 0 && ny >= 0) out.push([nx, ny, m[2]]); });
     return out;
   }
   function mex(vals) { var k = 0; while (vals.indexOf(k) >= 0) k++; return k; }
-  function compute(a, b, g, size) {
+  function compute() {
     var T = [];
-    for (var s = 0; s <= 2 * (size - 1); s++)
-      for (var x = 0; x < size; x++) { var y = s - x; if (y < 0 || y >= size) continue;
+    for (var s = 0; s <= 2 * (N - 1); s++)
+      for (var x = 0; x < N; x++) { var y = s - x; if (y < 0 || y >= N) continue;
         if (!T[x]) T[x] = [];
-        T[x][y] = mex(options(x, y, a, b, g).map(function (o) { return T[o[0]][o[1]]; })); }
+        T[x][y] = mex(options(x, y).map(function (o) { return T[o[0]][o[1]]; })); }
     return T;
   }
-  // Result 1: two-jump formula
-  function f2(a, b, x, y) {
-    var p = a + b, k = Math.floor(Math.min(x, y) / p); x -= k * p; y -= k * p;
-    var A = Math.min(Math.floor(x / a), Math.floor(y / b)), B = Math.min(Math.floor(x / b), Math.floor(y / a));
-    if (A % 2 === 0 && B % 2 === 0) return 0;
-    if ((A % 2 === 1 && B % 2 === 0 && B > 0) || (B % 2 === 1 && A % 2 === 0 && A > 0)) return 2;
-    return 1;
+  // the proved shift, where there is one: returns [dx, dy] or null
+  function shift(x, y) {
+    if (g !== 3) return null;
+    if (b <= 2 * a) return (x <= y + 2 * (b - a)) ? [2 * a + b, a + 2 * b] : null;
+    var m = Math.ceil(b / (2 * a));
+    if ((2 * m - 1) * a <= b && b <= 2 * m * a && y >= x) return [2 * m * a + b, 2 * m * b + a];
+    return null;
   }
-  // Result 3: three-jump rules (only for a <= b <= 2a)
-  function corner(a, b, x, y) {
-    var s1 = (x >= a && y >= b) || (x >= b && y >= a);
-    var s2 = (x >= 2 * a && y >= 2 * b) || (x >= a + b && y >= a + b) || (x >= 2 * b && y >= 2 * a);
-    var s3 = (x >= 3 * a && y >= 3 * b) || (x >= 3 * b && y >= 3 * a);
-    return (s1 ? 1 : 0) + (s2 ? 1 : 0) + (s3 ? 1 : 0);
-  }
-  function f3(a, b, x, y) {
-    var c = b - a, w = [2 * a + b, a + 2 * b];
-    for (;;) {
-      if (x >= w[0] && y >= w[1] && x <= y + c) { x -= w[0]; y -= w[1]; }
-      else if (x >= w[1] && y >= w[0] && y <= x + c) { x -= w[1]; y -= w[0]; }
-      else break;
-    }
-    return corner(a, b, x, y);
-  }
-
-  function render() {
-    var a = +selA.value, b = +selB.value, g = +selG.value;
-    G = compute(a, b, g, N);
-    board.style.gridTemplateColumns = 'repeat(' + (N + 1) + ', 1.55rem)';
+  function cell(x, y) { return document.getElementById('c' + x + '_' + y); }
+  function build() {
+    G = compute();
+    board.style.gridTemplateColumns = 'repeat(' + (N + 1) + ', 1.5rem)';
     var html = '';
     for (var y = N - 1; y >= 0; y--) {
       html += '<div class="axis">' + y + '</div>';
-      for (var x = 0; x < N; x++)
-        html += '<button class="cell v' + G[x][y] + '" id="c' + x + '_' + y + '" data-x="' + x + '" data-y="' + y + '" aria-label="square ' + x + ', ' + y + ', value ' + G[x][y] + '">' + G[x][y] + '</button>';
+      for (var x = 0; x < N; x++) html += '<button class="cell" id="c' + x + '_' + y + '" data-x="' + x + '" data-y="' + y + '"></button>';
     }
     html += '<div class="axis"></div>';
     for (var x2 = 0; x2 < N; x2++) html += '<div class="axis">' + x2 + '</div>';
     board.innerHTML = html;
-
-    // live comparison with the formula on a larger board than the one drawn
-    var M = 90, T = compute(a, b, g, M), bad = 0, x3, y3;
-    if (g === 2) {
-      for (x3 = 0; x3 < M; x3++) for (y3 = 0; y3 < M; y3++) if (T[x3][y3] !== f2(a, b, x3, y3)) bad++;
-      check.className = bad ? 'open' : 'good';
-      check.textContent = 'Result 1 compared with the rule on a ' + M + ' × ' + M + ' board, just now: ' + (M * M - bad) + ' of ' + (M * M) + ' squares agree.';
-    } else if (b <= 2 * a) {
-      for (x3 = 0; x3 < M; x3++) for (y3 = 0; y3 < M; y3++) if (T[x3][y3] !== f3(a, b, x3, y3)) bad++;
-      check.className = bad ? 'open' : 'good';
-      check.textContent = 'Result 3 compared with the rule on a ' + M + ' × ' + M + ' board, just now: ' + (M * M - bad) + ' of ' + (M * M) + ' squares agree.';
-    } else {
-      check.className = 'open';
-      check.textContent = 'Three jumps with b greater than 2a: no formula to compare with. This board shows the values from the rule only.';
-    }
-    sel = null;
-    select(Math.min(N - 1, a + b + 2), Math.min(N - 1, a + b + 3));
   }
-
-  function select(x, y) {
-    var a = +selA.value, b = +selB.value, g = +selG.value;
-    Array.prototype.forEach.call(board.querySelectorAll('.sel,.opt,.twin'), function (e) { e.classList.remove('sel', 'opt', 'twin'); });
-    var el = document.getElementById('c' + x + '_' + y); if (!el) return;
-    el.classList.add('sel');
-    var opts = options(x, y, a, b, g), vals = [];
-    opts.forEach(function (o) { document.getElementById('c' + o[0] + '_' + o[1]).classList.add('opt'); vals.push(G[o[0]][o[1]]); });
-    var t = 'Square (' + x + ', ' + y + '). ';
-    if (!opts.length) t += 'No jump fits, so there is nothing to collect and the value is 0. The player to move loses here.';
-    else {
-      t += 'It can jump to ' + opts.map(function (o) { return '(' + o[0] + ', ' + o[1] + ') by Jump ' + o[2] + ', which has value ' + G[o[0]][o[1]]; }).join('; ') + '. ';
-      var u = vals.filter(function (v, i) { return vals.indexOf(v) === i; }).sort();
-      t += 'The collected values are {' + u.join(', ') + '}. The smallest whole number missing is ' + G[x][y] + ', so this square has value ' + G[x][y] + '. ';
-      t += G[x][y] === 0 ? 'The player to move loses.' : 'The player to move wins by jumping to a square of value 0.';
+  function paint() {
+    var opts = (over || busy) ? [] : options(tok[0], tok[1]);
+    for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) {
+      var c = cell(x, y), v = G[x][y];
+      c.className = 'cell ' + (show ? 'v' + v : 'hid');
+      c.textContent = show ? v : '';
+      c.setAttribute('aria-label', 'square ' + x + ', ' + y + (show ? ', value ' + v : ''));
     }
-    if (g === 3 && b <= 2 * a && x <= y + 2 * (b - a)) {
-      var tx = x + 2 * a + b, ty = y + a + 2 * b;
-      if (tx < N && ty < N) { document.getElementById('c' + tx + '_' + ty).classList.add('twin'); t += ' Shifted twin: (' + tx + ', ' + ty + ') has value ' + G[tx][ty] + '.'; }
-      else t += ' Its shifted twin (' + tx + ', ' + ty + ') is off the drawn board.';
-    }
-    explain.textContent = t; sel = [x, y];
+    opts.forEach(function (o) { cell(o[0], o[1]).classList.add('opt'); });
+    cell(tok[0], tok[1]).classList.add('tok');
+    var t = '';
+    if (show) {
+      var v0 = G[tok[0]][tok[1]];
+      t = 'The token is on (' + tok[0] + ', ' + tok[1] + '), a ' + (v0 === 0 ? 'losing' : 'winning') + ' square for whoever must move (value ' + v0 + ').';
+      var s = shift(tok[0], tok[1]);
+      if (s) { var tx = tok[0] + s[0], ty = tok[1] + s[1];
+        if (tx < N && ty < N) { cell(tx, ty).classList.add('twin'); t += ' Its twin (' + tx + ', ' + ty + ') has the same value, ' + G[tx][ty] + '.'; }
+        else t += ' Its twin (' + tx + ', ' + ty + ') is beyond the part of the board drawn here.'; }
+      else if (g === 3 && b > 2 * a && Math.ceil(b / (2 * a)) * 2 * a - b > a) t += ' No rule is known for this game; these values come from brute force.';
+    } else t = 'Tap any other square to put the token there and start again.';
+    explain.textContent = t;
   }
-
-  board.addEventListener('click', function (e) { var c = e.target.closest('.cell'); if (c) select(+c.dataset.x, +c.dataset.y); });
-  selA.addEventListener('change', function () { if (+selB.value < +selA.value) selB.value = selA.value; render(); });
-  selB.addEventListener('change', function () { if (+selB.value < +selA.value) selA.value = Math.min(4, +selB.value); render(); });
-  selG.addEventListener('change', render);
-  render();
+  function newGame(x, y) {
+    tok = [x, y]; over = false; busy = false;
+    status.textContent = options(x, y).length ? 'Your turn. Tap an outlined square.' : 'No jump fits from here. Tap another square to start.';
+    if (!options(x, y).length) over = true;
+    paint();
+  }
+  function start() {
+    // a starting square from which the first player can win
+    var cands = [];
+    for (var x = 4; x < N - 4; x++) for (var y = 4; y < N - 4; y++) if (G[x][y] !== 0) cands.push([x, y]);
+    var c = cands[Math.floor(Math.random() * cands.length)];
+    newGame(c[0], c[1]);
+  }
+  function computerMove() {
+    var opts = options(tok[0], tok[1]);
+    if (!opts.length) { over = true; busy = false; status.textContent = 'The computer is stuck. You win!'; paint(); return; }
+    var best = opts.filter(function (o) { return G[o[0]][o[1]] === 0; })[0] || opts[0];
+    tok = [best[0], best[1]]; busy = false;
+    if (!options(tok[0], tok[1]).length) { over = true; status.textContent = 'The computer jumped to (' + tok[0] + ', ' + tok[1] + '). You are stuck. You lose.'; }
+    else status.textContent = 'The computer jumped to (' + tok[0] + ', ' + tok[1] + '). Your turn.';
+    paint();
+  }
+  board.addEventListener('click', function (e) {
+    var c = e.target.closest('.cell'); if (!c || busy) return;
+    var x = +c.dataset.x, y = +c.dataset.y;
+    var legal = !over && options(tok[0], tok[1]).some(function (o) { return o[0] === x && o[1] === y; });
+    if (!legal) { if (x !== tok[0] || y !== tok[1]) newGame(x, y); return; }
+    tok = [x, y]; busy = true; status.textContent = 'The computer is thinking…'; paint();
+    setTimeout(computerMove, 600);
+  });
+  presets.forEach(function (p) { p.addEventListener('click', function () {
+    a = +p.dataset.a; b = +p.dataset.b; g = +p.dataset.g;
+    presets.forEach(function (q) { q.setAttribute('aria-pressed', q === p ? 'true' : 'false'); });
+    build(); if (g === 3 && b > 2 * a && shift(3, 5)) newGame(3, 5); else start(); }); });
+  document.getElementById('again').addEventListener('click', start);
+  revealBtn.addEventListener('click', function () {
+    show = !show; revealBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    revealBtn.textContent = show ? 'Hide the answer' : 'Show the answer'; legend.hidden = !show; paint(); });
+  build(); newGame(5, 4);
 })();
 </script>

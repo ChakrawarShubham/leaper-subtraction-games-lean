@@ -180,3 +180,4 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
 - Batch of 60 games (a<=5, m=2,3,4), detached. First launch failed for 56 (Python int->str digit limit); fixed by emitting hex.
   46 passed within ~10 min, 0 failed, 14 large ones still running at the time of writing (60-80 GB RSS each).
 - 18:06 UTC: 54/60 certified, 0 failed. (5,35)-(5,40) stopped by hand after 46 min at ~200 GB RSS each (machine memory pressure); not verified.
+- 18:50 UTC: (5,35)-(5,40) certified with row-packed tables (certifiedD): 544 s, ~80 GB each. Total 60/60.

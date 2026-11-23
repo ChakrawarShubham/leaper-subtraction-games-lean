@@ -30,7 +30,7 @@ papers) found nothing. But given DET's lemma the proof is short. Assessment: **p
 | 3 | Leaper formula and band-width law | all `1 ≤ a ≤ b` | `Leaper.leaper_sg_general`, `band_outside`, `band_sharp` | `Proof.lean` |
 | 4 | Three-move game `{(a,b),(b,a),(a+b,a+b)}`: values, shift, diagonal period | all `a ≤ b ≤ 2a` | `ThreeMove.threeMove_main`, `translation`, `diag_period` | `lean/src/ThreeMove.lean` (+ `ThreeDefs`, `ThreeRM*`, `ThreeC1*`) |
 | 5 | Three-move game: reduction of the shift and band statements to a finite window | all `a ≤ b` | `ThreeMove.reduce`, `sat`, `certifiedD` | `lean/src/ThreeReduce.lean`, `ThreeCert.lean` |
-| 6 | Three-move game solved for individual games with `b > 2a` | the games listed in `results.md` | `ThreeMove.three_a_b` | `lean/src/ThreeInst_a_b.lean` |
+| 6 | Three-move game solved for individual games with `b > 2a` | 60 games: every `a ≤ 5` in the linear regimes `m = 2,3,4` (list in `results.md`) | `ThreeMove.three_a_b` | `lean/src/ThreeInst_a_b.lean` |
 
 **Not proved** (tested conjectures, `conjectures.md`): items 5–6 for all `a, b` in the linear regimes at once (T2a–T2c, local
 shift rule); anything in the quadratic regimes `2ma < b < (2m+1)a`.
