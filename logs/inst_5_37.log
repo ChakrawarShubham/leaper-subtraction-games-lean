@@ -1,1 +1,5 @@
 lean/src/ThreeInst_5_37.lean m=4 p=77 r=301 X=574 Y=852 Y1=550 cells=489048
+stopped by hand after 46 min at ~200 GB RSS (memory pressure on the machine); not verified
+Command exited with non-zero status 143
+ThreeInst_5_37 wall=2775.23s rss=200953052KB
+ThreeInst_5_37 exit=143

@@ -147,10 +147,10 @@ two finite sets. `sat` (once `y ≥ b⌊x/a⌋` the second coordinate no longer 
 no `native_decide`).
 
 **Certified instances.** With `(p,r) = (2ma+b, 2mb+a)` in the linear regime `(2m−1)a ≤ b ≤ 2ma`, `m ≥ 2`, the theorem
-`three_a_b : IsSG a b G → (A) ∧ (B)` is proved for these 46 games (of 60 attempted: all pairs with `a ≤ 5`, `m ∈ {2,3,4}`):
-(1,3) (1,4) (1,5) (1,6) (1,7) (1,8) (2,6) (2,7) (2,8) (2,10) (2,11) (2,12) (2,14) (2,15) (2,16) (3,9) (3,10) (3,11) (3,12) (3,15) (3,16) (3,17) (3,18) (3,21) (3,22) (3,23) (4,12) (4,13) (4,14) (4,15) (4,16) (4,20) (4,21) (4,22) (4,23) (4,24) (5,15) (5,16) (5,17) (5,18) (5,19) (5,20) (5,25) (5,26) (5,27) (5,28) 
-The other attempts had not finished when this was written (the larger tables need more than 10 minutes and 60–80 GB of memory
-each; see `logs/inst_a_b.log`); none has failed. `(1,5)` is one of the two games pictured as unsolved in LSY Fig. 16.
+`three_a_b : IsSG a b G → (A) ∧ (B)` is proved for these 54 games (of 60 attempted: all pairs with `a ≤ 5`, `m ∈ {2,3,4}`):
+(1,3) (1,4) (1,5) (1,6) (1,7) (1,8) (2,6) (2,7) (2,8) (2,10) (2,11) (2,12) (2,14) (2,15) (2,16) (3,9) (3,10) (3,11) (3,12) (3,15) (3,16) (3,17) (3,18) (3,21) (3,22) (3,23) (3,24) (4,12) (4,13) (4,14) (4,15) (4,16) (4,20) (4,21) (4,22) (4,23) (4,24) (4,28) (4,29) (4,30) (4,31) (4,32) (5,15) (5,16) (5,17) (5,18) (5,19) (5,20) (5,25) (5,26) (5,27) (5,28) (5,29) (5,30)
+The remaining six, `(5,35)`–`(5,40)`, were stopped by hand after 46 minutes at about 200 GB of memory each and are **not**
+verified; none of the 60 failed. `(1,5)` is one of the two games pictured as unsolved in LSY Fig. 16.
 Example: `three_1_3 : IsSG 1 3 G → (∀ x y, x ≤ y → G (x+7) (y+13) = G x y) ∧ (∀ x y, 7 ≤ x → x ≤ y → y < x+6 → G (x+20) (y+20) = G x y)`.
 Axioms: `reduce`, `certified`, `three_1_3`, `three_1_4`, `three_1_5` depend only on `[propext, Quot.sound]`.
 Negative test: flipping one table entry makes the certificate fail.

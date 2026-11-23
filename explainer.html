@@ -148,7 +148,7 @@ footer { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
   <p>Set the board above to "three jumps", tap a square, and the green outline shows its shifted twin.</p>
 
   <h3>Result 4: individual three-jump games with b larger than 2a</h3>
-  <p>When <span class="m">b &gt; 2a</span> the pattern is more complicated, and we do not have one formula for all <span class="m">a</span> and <span class="m">b</span>. We proved something different: a general theorem that turns each such game into a finite check, and then we ran that check, inside the proof checker, for 46 specific games.</p>
+  <p>When <span class="m">b &gt; 2a</span> the pattern is more complicated, and we do not have one formula for all <span class="m">a</span> and <span class="m">b</span>. We proved something different: a general theorem that turns each such game into a finite check, and then we ran that check, inside the proof checker, for 54 specific games.</p>
   <div class="rule">
     <p><strong>What is proved for each of those games</strong> (for example <span class="m">a = 1, b = 3</span>):</p>
     <ol>
@@ -157,7 +157,7 @@ footer { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
     </ol>
     <p>Together with the mirror symmetry, these two facts reduce every square of the infinite board to a finite table, so each of these games is completely solved.</p>
   </div>
-  <p>The 46 games are those with <span class="m">a ≤ 5</span> where <span class="m">b</span> lies between an odd multiple of <span class="m">a</span> and the next even multiple (for example <span class="m">3a ≤ b ≤ 4a</span>), as far as the computer had finished checking when this was written. One of them, <span class="m">(1, 5)</span>, appears in the 2024 paper only as a picture with no proof.</p>
+  <p>The 54 games are those with <span class="m">a ≤ 5</span> where <span class="m">b</span> lies between an odd multiple of <span class="m">a</span> and the next even multiple (for example <span class="m">3a ≤ b ≤ 4a</span>). Six larger games in the same family were too big for the check to finish and are not counted. One of the 54, <span class="m">(1, 5)</span>, appears in the 2024 paper only as a picture with no proof.</p>
 
   <h2>5. How we know it is true</h2>
   <p>There are two different levels of certainty, and we used both.</p>
@@ -178,7 +178,7 @@ footer { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
       <tr><td>Three-jump rules, b ≤ 2a</td><td class="num">230 choices of (a, b); 600 × 600 boards</td><td>0 failures</td></tr>
       <tr><td>Lean proof, two-jump results</td><td class="num">1,079 lines</td><td>Accepted by Lean</td></tr>
       <tr><td>Lean proof, three-jump result</td><td class="num">858 lines in 26 files</td><td>Accepted by Lean on 23 November 2026</td></tr>
-      <tr><td>Lean proof, 46 games with b &gt; 2a</td><td class="num">one general theorem plus a table per game</td><td>Accepted by Lean on 23 November 2026</td></tr>
+      <tr><td>Lean proof, 54 games with b &gt; 2a</td><td class="num">one general theorem plus a table per game</td><td>Accepted by Lean on 23 November 2026</td></tr>
     </tbody>
   </table></div>
   <p>The Lean proofs contain no placeholders (Lean lets you write <code>sorry</code> to skip a step; ours has none) and no extra assumptions beyond the three standard ones that almost all Lean mathematics uses.</p>
@@ -195,7 +195,7 @@ footer { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
 
   <h2>7. What is still open</h2>
   <ul>
-    <li>The three-jump game when <span class="m">b &gt; 2a</span>, for all <span class="m">a</span> and <span class="m">b</span> at once. We have proofs for 46 individual games and rules that held in every test on 105 games, but no single proof covering every case. The cases where <span class="m">b</span> lies between an even multiple of <span class="m">a</span> and the next odd multiple (for example <span class="m">2a &lt; b &lt; 3a</span>) are harder still, and we have no proof for any of them.</li>
+    <li>The three-jump game when <span class="m">b &gt; 2a</span>, for all <span class="m">a</span> and <span class="m">b</span> at once. We have proofs for 54 individual games and rules that held in every test on 105 games, but no single proof covering every case. The cases where <span class="m">b</span> lies between an even multiple of <span class="m">a</span> and the next odd multiple (for example <span class="m">2a &lt; b &lt; 3a</span>) are harder still, and we have no proof for any of them.</li>
     <li>For the three-jump game with <span class="m">b ≤ 2a</span>, the repeat every <span class="m">3(a + b)</span> squares is proved only near the diagonal, within <span class="m">2(b − a)</span> of it.</li>
   </ul>
 
