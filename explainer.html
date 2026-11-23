@@ -101,9 +101,9 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     <div class="tier new">
       <span class="lab">Completely new, as far as we could find</span>
       <ul>
-        <li><strong>60 games solved that nobody had solved.</strong> In the three-jump game, once one jump size is more than twice the other, the 2024 research paper on this game shows only pictures and calls the case "more complex". We solved 60 such games completely, with proof.</li>
-        <li><strong>The hidden structure of those games.</strong> We discovered how their boards are built: one shift on each side of the diagonal, a band along the diagonal with its own separate repeat, and a precise rule for how the two fit together. This was not described anywhere.</li>
-        <li><strong>A theorem that makes more games solvable on demand.</strong> For any jump sizes, it reduces the infinite board to a finite region that a computer can check. Any further game of this kind can now be settled by running one script.</li>
+        <li><strong>The hidden structure of the hard games.</strong> In the three-jump game, once one jump size is more than twice the other, the 2024 research paper on this game shows only pictures and calls the case "more complex". We discovered how those boards are built: one shift on each side of the diagonal, a band along the diagonal with its own separate repeat, and a precise rule for how the two fit together.</li>
+        <li><strong>A way to solve any one of them.</strong> We proved a theorem that, for any pair of jump sizes, reduces the infinite board to a finite region a computer can check. Solving one more game now takes minutes of computer time and no new mathematics.</li>
+        <li><strong>The first such games actually solved.</strong> Each pair of jump sizes is its own game on its own infinite board. We ran the check for 60 of them (every pair with the smaller size up to 5, in the first three families) and all 60 passed. The number is a sample, not a limit: there are infinitely many of these games, and a single proof covering all of them at once is still missing.</li>
       </ul>
     </div>
     <div class="tier ext">
@@ -200,8 +200,8 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
       <p class="txt">A three-line rule gives the value of any square. It also works for any two jump shapes, and on boards with three or more dimensions.</p></div>
     <div class="row"><span class="tag">A, B, C<br>b ≤ 2a</span><span class="st full">Solved for every a and b</span>
       <p class="txt">An explicit rule near the corner, plus one shift, gives every value. Who wins was known since 2024; the full values were not.</p></div>
-    <div class="row"><span class="tag">A, B, C<br>b &gt; 2a</span><span class="st part">60 games solved, one at a time</span>
-      <p class="txt">We proved a theorem that turns each such game into a finite check, then ran the check for 60 games. A 2024 research paper shows one of them, sizes 1 and 5, only as a picture. A single rule for all of them is still open.</p></div>
+    <div class="row"><span class="tag">A, B, C<br>b &gt; 2a</span><span class="st part">Solvable one game at a time</span>
+      <p class="txt">We proved a theorem that turns each such game into a finite check, then ran the check for 60 games as a sample. A 2024 research paper shows one of them, sizes 1 and 5, only as a picture. One proof covering all of these games at once is still open.</p></div>
   </div>
 
   <h2>Why you can trust it</h2>
