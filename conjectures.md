@@ -55,3 +55,25 @@ before formalizing.)
 | **T1** | `a ≤ b ≤ 2a`: `G = Lr` where neither `w₁=2u+v` nor `w₂=u+2v` fits; `G(P+w₁)=G(P)` for `x ≤ y+2(b−a)`; diagonal period `3(a+b)` in the band `|x−y| ≤ 2(b−a)` | 230 pairs (`a ≤ 20`), 600² boards, 0 failures | **Proved in Lean** (`ThreeMove.threeMove_main`, `translation`, `value_small`, `diag_period`, `upper_formula`, `far_value`) |
 | T2 | Linear regime `(2m−1)a ≤ b ≤ 2ma`, `m ≥ 2`: `G(P + 2m·u + v) = G(P)` for `y ≥ x` | 171/171 pairs (`a ≤ 9`, includes `m=1`) | Conjecture, tested only |
 | T3 | Diagonal period law: `(2m+1)(a+b)` in linear regimes; `(a+b)(2b−(2m−1)a)/gcd(a,b)` for `2ma < b < (2m+1)a`; `3a` for `a=b` | quadratic 134/134; linear 279/294 by the detector, the 15 others being `a=b` and three detector artifacts re-checked on 20000² tables | Conjecture, tested only (proved only for `m=1` inside the band, via T1) |
+
+## Addendum (2026-11-23, later): structure of the linear regimes `m ≥ 2` of the three-move game
+
+Setting: `(2m−1)a ≤ b ≤ 2ma`, `m ≥ 2`, `c = b−a`, `w₁ = 2m·u+v = (2ma+b, 2mb+a)`, `q = (2m+1)(a+b)`, `W = (2m−1)c`.
+Tested exhaustively on 1500×1500 tables for all 105 pairs with `m ∈ {2,3,4}`, `a ≤ 7` (`experiments/three_linear_structure.py`,
+output in `data/three_linear_structure.txt`). **All conjectural; nothing here is proved.**
+
+| ID | Statement | Evidence |
+|----|-----------|----------|
+| T2a | `G(P+w₁) = G(P)` for **every** `P` with `y ≥ x` (and it fails immediately below the diagonal) | 105/105 pairs, 92.8M positions |
+| T2b | Band: `G(P+(q,q)) = G(P)` whenever `0 ≤ y−x < W` and `x ≥ 2ma+b` (the restriction on `x` is needed: 0/105 without it) | 105/105 pairs, 12.5M positions |
+| T2c | Swap rule: for `−c ≤ y−x < 0`, either `G(Q+w₁) = G(Q)` or `{G(Q), G(Q+w₁)} = {1,3}` | 105/105 pairs, 2.86M positions, 1.15M actual swaps |
+
+Remarks. (i) For `m = 1` the translation is valid down to `y−x ≥ −2c`, so the two mirror translations overlap and give the
+diagonal period; for `m ≥ 2` they do not overlap, and the band `|y−x| < W` has its own diagonal period (T2b), which does not
+follow from T2a. (ii) T2a + T2b + symmetry imply the period law T3 in linear regimes. (iii) T2c is exactly what makes T2a
+consistent: at `P` with `0 ≤ y−x < c` the `u`-option of `P+w₁` is not the translate of the `u`-option of `P`, but the only
+discrepancies seen are `3→1` when the options of `P` have values `{3,3,2}` and `1→3` when they are `{1,1,0}`, which leave the mex
+unchanged. (iv) Outside a wedge around the diagonal bounded by lines in direction `w₁` and its mirror, `G(x,y) = g(min(x,y))`
+with `g` the 1-D game `{a,b,a+b}` (`experiments/three_vs_1d.py`). (v) On the strip `x < 2ma+b`, `y ≥ x`, the value is the
+Sprague–Grundy value of a king-step game (moves `(1,0),(0,1),(1,1)`) on the 3-row lattice staircase
+`{(I,J) : aI+bJ ≤ x, bI+aJ ≤ y}`; no closed form has been extracted.

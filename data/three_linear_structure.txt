@@ -1,0 +1,8 @@
+105 pairs (m=2,3,4; a<=7), 1500x1500 tables
+(A) translation on y>=x: exact in 105 pairs; positions tested 92837724
+(B) band diagonal period, x>=2ma+b: exact in 105 pairs; positions 12537420
+(B0) same without x restriction: exact in 0 pairs
+(D) 1<->3 swap rule on -c<=d<0: exact in 105 pairs; positions 2857722 ; actual swaps 1148186
+failures A: []
+failures B: []
+failures D: []

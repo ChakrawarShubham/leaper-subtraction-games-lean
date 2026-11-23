@@ -154,3 +154,14 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   Lean proof there would first have to formalize their collision counting: keep quadratic regimes as conjectures.
   (ii) For linear regimes the outer segments are 1-D linear-regime games (Winning Ways' complete case), and the wedge is
   governed by 2m·u+v, the same structure as the proved m=1 case. Step 2 (discovery for 3a ≤ b ≤ 4a) is a go.
+
+## 2026-11-23 ≈16:30–17:00 UTC — Step 2: discovery for linear regimes m>=2 (Fable 5.2)
+- G != L (longest u/v run) on the small region for m=2; values stay <= 3. The m=1 corner formula does not generalize.
+- Translation by w1=2m*u+v is exact on y>=x and fails right below the diagonal (m=1: valid down to -2c). Hence the two mirror
+  translations do not overlap for m>=2 and the m=1 proof trick (G(P-w1)=G(P-w1-w2)=G(P-w2)) is unavailable.
+- Band |y-x| < (2m-1)c: periodic along the diagonal with period (2m+1)(a+b) from x >= 2ma+b; no other translation found there.
+- Option-matching at P with 0<=d<c fails for the u-option, but only via 1<->3 swaps in two specific configurations.
+- Lattice reformulation: position (x,y) = king-step game on {(I,J): aI+bJ<=x, bI+aJ<=y}; strip x<2ma+b has 3 rows.
+- All three rules (T2a, T2b, T2c) hold on 105 pairs (m=2,3,4; a<=7), 1500^2 tables. Recorded as conjectures.
+- Stop-or-go: a proof needs an explicit description of the band (a 2-parameter periodic pattern), not just a corner formula.
+  That is a larger project than m=1 and its success is uncertain.
