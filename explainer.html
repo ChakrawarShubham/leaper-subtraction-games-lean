@@ -83,12 +83,52 @@ th { font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; color:
 .tablewrap { overflow-x: auto; }
 .num { font-variant-numeric: tabular-nums; }
 footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
+.tiers { display: flex; flex-direction: column; gap: .7rem; }
+.tier { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1.1rem; display: flex; flex-direction: column; gap: .45rem; }
+.tier.new { border-color: var(--ok); border-width: 2px; }
+.tier .lab { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.tier.new .lab { color: var(--ok); } .tier.ext .lab { color: var(--accent); } .tier.old .lab { color: var(--muted); }
+.tier ul { gap: .3rem; }
 </style>
 
 <main>
   <p class="kicker">A solved game</p>
   <h1>Who wins the jumping game?</h1>
   <p class="lede">A token, a grid, two players. We found rules that name the winner from any square on an endless board, and a computer checked every step of the reasoning.</p>
+
+  <h2>What is new here</h2>
+  <div class="tiers">
+    <div class="tier new">
+      <span class="lab">Completely new, as far as we could find</span>
+      <ul>
+        <li><strong>60 games solved that nobody had solved.</strong> In the three-jump game, once one jump size is more than twice the other, the 2024 research paper on this game shows only pictures and calls the case "more complex". We solved 60 such games completely, with proof.</li>
+        <li><strong>The hidden structure of those games.</strong> We discovered how their boards are built: one shift on each side of the diagonal, a band along the diagonal with its own separate repeat, and a precise rule for how the two fit together. This was not described anywhere.</li>
+        <li><strong>A theorem that makes more games solvable on demand.</strong> For any jump sizes, it reduces the infinite board to a finite region that a computer can check. Any further game of this kind can now be settled by running one script.</li>
+      </ul>
+    </div>
+    <div class="tier ext">
+      <span class="lab">Known answer, taken further</span>
+      <ul>
+        <li><strong>Two-jump game.</strong> Researchers knew which squares are losing. We found and proved the full value of every square, for every pair of jumps and in any number of dimensions, and the exact width of the irregular zone near the diagonal.</li>
+        <li><strong>Three-jump game, one jump size at most twice the other.</strong> The losing squares were known, with a proof written out for one game. We proved the full values for every such game.</li>
+      </ul>
+    </div>
+    <div class="tier old">
+      <span class="lab">Already known, not ours</span>
+      <ul>
+        <li>Which squares are losing in the two cases above, and the idea that a shift can preserve them.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What we actually did</h2>
+  <ol>
+    <li><strong>Computed</strong> boards with hundreds of millions of squares, using nothing but the rules of the game.</li>
+    <li><strong>Spotted patterns</strong> in them and wrote each one down as an exact rule. Several first guesses were wrong.</li>
+    <li><strong>Attacked every rule</strong> with larger tests until it either broke or survived.</li>
+    <li><strong>Proved the survivors</strong> in Lean, a language where a computer checks every logical step. About 2,700 lines of proof, plus a certified table for each of the 60 games.</li>
+    <li><strong>Read the research</strong> to separate what was already known from what is new. The three boxes above are the result.</li>
+  </ol>
 
   <h2>The game</h2>
   <div class="box fig">
@@ -154,7 +194,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <p>The surprise is what happens at the diagonal. The shift works on one side of it and its mirror image works on the other, but along the diagonal itself there is a band that follows its own separate rhythm. Just across the diagonal the shift almost works: it leaves 0s and 2s alone and only ever swaps a 1 with a 3. Nobody had described this structure before, as far as we could find.</p>
   <p>Once you know the tile and the shifts, an infinite board becomes a finite table. That is what "solved" means here.</p>
 
-  <h2>What we solved</h2>
+  <h2>The full scorecard</h2>
   <div class="solved">
     <div class="row"><span class="tag">Jumps A, B</span><span class="st full">Solved for every a and b</span>
       <p class="txt">A three-line rule gives the value of any square. It also works for any two jump shapes, and on boards with three or more dimensions.</p></div>
