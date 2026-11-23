@@ -62,3 +62,11 @@ both be used, so the value is decided by the parities of two chain lengths. `Φ_
 Exploration → conjecture → adversarial search → formal proof → literature check, in about 35 minutes of wall time, with every claim
 - (Details of other services running on the machine are omitted from the public copy.)
 `training/README.md`.
+
+## (optional, +2 min) Three-move game
+Add the move `(a+b, a+b)`. For `a ≤ b ≤ 2a` the values repeat under the shift `(2a+b, a+2b)` and equal an explicit threshold
+count `Lr` near the origin; Lean-verified (`ThreeMove.threeMove_main`).
+```bash
+python experiments/three_reduce.py                                                   # 230 pairs, 0 failures
+(cd lean/GameProof && lake env lean /home/ubuntu/shubham/test_math/demo/ThreeAxioms.lean)
+```

@@ -47,3 +47,11 @@ function of the one-heap subtraction game `{a,b}`; and there is a position with 
 `1` otherwise. (Origin: proposed in a side session while discussing the leaper proof. The key fact is that from `y` the two moves can never both be
 used, so play is a choice between two forced chains. Independently re-checked here with `python discovery.py twomove`
 before formalizing.)
+
+## Addendum (2026-11-23): three-move game `T(a,b) = {(a,b),(b,a),(a+b,a+b)}`
+
+| ID | Statement | Evidence | Status |
+|----|-----------|----------|--------|
+| **T1** | `a ≤ b ≤ 2a`: `G = Lr` where neither `w₁=2u+v` nor `w₂=u+2v` fits; `G(P+w₁)=G(P)` for `x ≤ y+2(b−a)`; diagonal period `3(a+b)` in the band `|x−y| ≤ 2(b−a)` | 230 pairs (`a ≤ 20`), 600² boards, 0 failures | **Proved in Lean** (`ThreeMove.threeMove_main`, `translation`, `value_small`, `diag_period`, `upper_formula`, `far_value`) |
+| T2 | Linear regime `(2m−1)a ≤ b ≤ 2ma`, `m ≥ 2`: `G(P + 2m·u + v) = G(P)` for `y ≥ x` | 171/171 pairs (`a ≤ 9`, includes `m=1`) | Conjecture, tested only |
+| T3 | Diagonal period law: `(2m+1)(a+b)` in linear regimes; `(a+b)(2b−(2m−1)a)/gcd(a,b)` for `2ma < b < (2m+1)a`; `3a` for `a=b` | quadratic 134/134; linear 279/294 by the detector, the 15 others being `a=b` and three detector artifacts re-checked on 20000² tables | Conjecture, tested only (proved only for `m=1` inside the band, via T1) |

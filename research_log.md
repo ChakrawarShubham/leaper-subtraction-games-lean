@@ -112,3 +112,14 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
 - Strip values = L(P) := longest run of u/v leaps. Global guesses "L-3M" and "min over lattice reductions" both WRONG (12/90).
 - Correct (experiments/three_reduce.py, 230 pairs a<=20, 600^2): (R) G=L wherever neither 2u+v nor u+2v fits (L<=3);
   (T) translation for y-x>=-2c; greedy reduction + L reproduces G on 20000 random positions/pair. 0 failures.
+
+## 2026-11-23 07:10–07:40 and 15:29–15:50 UTC — Three-move game, a<=b<=2a: Lean proof
+- Proof plan (joint strong induction: (R) small-region value = Lr; (T) translation by w1 for x <= y+(b-a)) validated by brute force
+  (experiments/three_proofplan.py), then formalized: ThreeMove.lean + arithmetic lemmas RM_u/RM_v/RM_s/RM_ex/C1_A/C1_B/C1_C/C1_ex/C2.
+- Arithmetic lemmas are `unfold Lr; ifs_omega` (DFS over if-conditions with omega). One omega call with Lr_spec: too slow (>10 min).
+- RM_ex as one lemma: still running after 3+ min / 17 GB when the session ended (process died with it). Split into 18 cases
+  (value 0/1/2 x six regions): 17 compiled in 3 s - 209 s; case 0D still running after 15 min. Cause: DFS splits the ifs in goal
+  order, the witness (v-option) comes late. Fix: state the witness directly (RM_ex_0D_aux) -> 21 s.
+- 15:46 UTC: lake build OK (18306 jobs); token audit clean; axioms [propext, Classical.choice, Quot.sound] for all six theorems.
+  Commit d747dd8, tag v2-three-move.
+- Lesson: long jobs must be launched detached (setsid nohup); background tasks die with the session.

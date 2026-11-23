@@ -56,3 +56,12 @@ Sources: [LSY arXiv:2307.12458](https://arxiv.org/abs/2307.12458) · [DET arXiv:
 [arXiv:1902.02131](https://arxiv.org/abs/1902.02131) · [arXiv:2601.18715](https://arxiv.org/pdf/2601.18715v2) ·
 [arXiv:2405.20054](https://arxiv.org/html/2405.20054v2) · [arXiv:2606.01175](https://arxiv.org/abs/2606.01175) ·
 [arXiv:2605.23213](https://arxiv.org/abs/2605.23213)
+
+## Addendum (2026-11-23): three-move game `{(a,b),(b,a),(a+b,a+b)}`, `a ≤ b ≤ 2a`
+
+Classification **C** (potentially original; search limited). What is known to us: Larsson–Saha–Yokoo treat **outcomes** (P-positions)
+of this additive family for `b ≤ 2a` (their Prop. 47, as read earlier); the one-pile additive game `{a,b,a+b}` is classical. In the
+papers read and swept for the two-move work (list above) we found no statement of the nim-values, the translation by `2u+v`, or
+the period `3(a+b)` for the two-dimensional game. **No new search dedicated to the three-move game was run**, so this is weaker
+evidence than for the two-move result. Unlike the two-move theorem, the proof is not a few lines (wall cases need a real case
+analysis), so if it is new it is a more substantial result. A specialist check remains the reliable test.

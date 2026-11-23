@@ -21,6 +21,12 @@ periodicity along `u+v` (Danai–Ellis–Thanatipanonda 2026, Lemma 3.2). No pap
 paper was read, and a forward-citation search of LSY (Semantic Scholar, OpenCitations, Crossref, and an arXiv full-text sweep of 21 game
 papers) found nothing. But given DET's lemma the proof is short. Assessment: **potentially new, modest**. See `novelty_report.md`.
 
+## Update (2026-11-23): three-move game
+Adding the move `(a+b, a+b)` gives the game `T(a,b)`. For `a ≤ b ≤ 2a` its nim-values are now Lean-verified
+(`ThreeMove.threeMove_main` in `lean/src/Three*.lean`): they equal an explicit threshold count `Lr` near the origin and are
+invariant under the shift `(2a+b, a+2b)` on and above the diagonal band, giving diagonal period `3(a+b)`. See the addenda in
+`results.md`, `conjectures.md`, `novelty_report.md`. `b > 2a` is conjectural. `scripts/verify_lean.sh` checks both parts.
+
 ## Files
 | File | Contents |
 |---|---|

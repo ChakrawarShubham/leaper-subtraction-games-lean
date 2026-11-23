@@ -67,3 +67,36 @@ argument and chain analysis.
   only, **not** proved in Lean (the Lean proof is for `ℕ²`).
 - The `decide +kernel` board check was inconclusive and is not counted.
 - **No fine-tuning was performed** (deferred by the user; `training/README.md`).
+
+---
+
+# Addendum (2026-11-23): three-move game, `a ≤ b ≤ 2a`
+
+Game `T(a,b)`: from `(x,y)` move by subtracting `u=(a,b)`, `v=(b,a)` or `u+v=(a+b,a+b)`. Write `w₁ = 2u+v = (2a+b, a+2b)`,
+`w₂ = u+2v`. Lean files: `lean/src/Three*.lean` (26 files, 858 lines; main file `ThreeMove.lean`). **Not** part of the
+single-file `Proof.lean`; it is checked by `lake build` and `demo/ThreeAxioms.lean`.
+
+```lean
+def Lr (a b x y : ℕ) : ℕ :=
+  (if (a ≤ x ∧ b ≤ y) ∨ (b ≤ x ∧ a ≤ y) then 1 else 0) +
+  (if (2*a ≤ x ∧ 2*b ≤ y) ∨ (a+b ≤ x ∧ a+b ≤ y) ∨ (2*b ≤ x ∧ 2*a ≤ y) then 1 else 0) +
+  (if (3*a ≤ x ∧ 3*b ≤ y) ∨ (3*b ≤ x ∧ 3*a ≤ y) then 1 else 0)
+
+theorem threeMove_main (a b : ℕ) (ha : 0 < a) (hab : a ≤ b) (hb : b ≤ 2 * a) :
+    ∃! G : ℕ → ℕ → ℕ, IsSG a b G ∧
+      (∀ x y, x ≤ y + 2 * (b - a) → G (x + (2*a+b)) (y + (a+2*b)) = G x y) ∧
+      (∀ x y, ¬(2*a+b ≤ x ∧ a+2*b ≤ y) → ¬(a+2*b ≤ x ∧ 2*a+b ≤ y) → G x y = Lr a b x y)
+```
+For any `G` with `IsSG a b G` (hypotheses `0 < a ≤ b ≤ 2a`):
+- `translation`: `x ≤ y + 2(b−a) → G(x+2a+b, y+a+2b) = G(x,y)` (mirror statement by the symmetry `IsSG.symm`);
+- `value_small`: `G = Lr` wherever neither `w₁` nor `w₂` fits;
+- `diag_period`: `|x−y| ≤ 2(b−a) → G(x+3(a+b), y+3(a+b)) = G(x,y)`;
+- `upper_formula`: `r < 2a+b`, `r ≤ Y+2(b−a)` → `G(r+k(2a+b), Y+k(a+2b)) = Lr(r,Y)`;
+- `far_value`: additionally `3b ≤ Y` → that value is `⌊r/a⌋`.
+
+Verification (2026-11-23 15:46 UTC, `logs/three_audit_2026-11-23.log`): `lake build` completed (18,306 jobs); no
+`sorry`/`admit`/custom axioms/`native_decide`; all six theorems depend only on `[propext, Classical.choice, Quot.sound]`.
+Numerical check before the proof: `experiments/three_reduce.py`, 230 pairs (`a ≤ 20`), 600×600 boards, 0 failures.
+
+**Not proved:** anything for `b > 2a`. The period law and the translation `2m·u+v` for higher regimes are tested conjectures
+(`conjectures.md`). The diagonal period is proved only inside the band `|x−y| ≤ 2(b−a)`. Novelty is not established.
