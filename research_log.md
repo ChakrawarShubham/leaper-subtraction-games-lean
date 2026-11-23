@@ -181,3 +181,15 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   46 passed within ~10 min, 0 failed, 14 large ones still running at the time of writing (60-80 GB RSS each).
 - 18:06 UTC: 54/60 certified, 0 failed. (5,35)-(5,40) stopped by hand after 46 min at ~200 GB RSS each (machine memory pressure); not verified.
 - 18:50 UTC: (5,35)-(5,40) certified with row-packed tables (certifiedD): 544 s, ~80 GB each. Total 60/60.
+
+## 2026-11-23 ≈19:15 UTC — time-boxed attempt at a general proof (Fable 5.2); no proof found
+- Family a=1 (b=3..8): inside the band the only translation of any kind (all (dx,dy) up to the period) is the diagonal period;
+  57-70 of every 72-81 columns are breakpoints at b=7,8. So a=1 is not an easier family: the band pattern grows with b.
+- Every band point reduces, by the reflect-and-shift map, in at most two steps to the "small region" where neither shift fits:
+  the strip x < 2ma+b plus a bounded triangle 2ma+b <= x <= y < 2mb+a. On that region the value depends only on which of the
+  lattice points (I,J), I,J <= 2m, are feasible (the analogue of Lr for m=1); no closed form extracted.
+- Local shift rule as a purely local statement (experiments/three_local_identity.py): of the 4096 logically possible depth-2
+  neighbourhoods the identity tau(Q) = mex{tau(options)} fails on 375, so the rule does not prove itself. But only 20 depth-2
+  neighbourhoods occur in the interior of the band (12 games), and the identity holds on all 20.
+- What a general proof would need: either a closed form for the band, or a proof that only those 20 neighbourhoods occur.
+  Neither is in hand.

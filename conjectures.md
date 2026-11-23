@@ -85,3 +85,8 @@ from the walls, `G(Q+w₁)` is a function of the pattern alone:
 For `−W−c ≤ y−x < −W` the shift changes nothing. No ambiguous pattern was observed. Only 8–10 option patterns occur in each
 sub-band of width `c` (`experiments/three_tiles.py`). This refines T2c. Consequence used in the proof plan: at `P` with
 `0 ≤ y−x < c`, the mex is unchanged because the patterns of `P` are `(0;3,3,2)` or `(2;1,1,0)` whenever its `u`-option changes.
+
+### Only 20 local neighbourhoods (2026-11-23, tested on 12 games; `experiments/three_local_identity.py`)
+In the interior of the band below the diagonal, the six values at `Q−2u, Q−u−v, Q−2v, Q−2u−v, Q−u−2v, Q−2u−2v` take only 20 of
+the 4096 possible combinations. The local shift rule is consistent with the mex rule on all 20, and inconsistent on 375 of the
+4096 that do not occur. A proof that only these 20 occur would give T2a–T2c for all `a, b` in the linear regimes.
