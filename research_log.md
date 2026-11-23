@@ -165,3 +165,9 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
 - All three rules (T2a, T2b, T2c) hold on 105 pairs (m=2,3,4; a<=7), 1500^2 tables. Recorded as conjectures.
 - Stop-or-go: a proof needs an explicit description of the band (a 2-parameter periodic pattern), not just a corner formula.
   That is a larger project than m=1 and its success is uncertain.
+- (later) Local rule found: below the diagonal the effect of the shift w1 is a function of the option pattern only (4 patterns
+  change, by a 1<->3 swap); uniform in a, b, m. Reflect-and-shift map rho(B) = B^T + w1 preserves 0 and 2 on the band.
+- Proof analysis: the band's first period is irreducible data (its area equals the fundamental domain of <w1,w2>), so a fully
+  parametric proof needs a closed form for it (not found). But (A) translation and (B) band period propagate by induction from a
+  finite window: (A) at P with 0<=d<c follows from (A) at P-(q,q) plus (B); (B) follows by option matching from (A),(B).
+  Plan: prove this reduction parametrically in Lean, then certify instances by finite computation.

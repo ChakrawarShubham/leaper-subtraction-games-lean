@@ -77,3 +77,11 @@ unchanged. (iv) Outside a wedge around the diagonal bounded by lines in directio
 with `g` the 1-D game `{a,b,a+b}` (`experiments/three_vs_1d.py`). (v) On the strip `x < 2ma+b`, `y ≥ x`, the value is the
 Sprague–Grundy value of a king-step game (moves `(1,0),(0,1),(1,1)`) on the 3-row lattice staircase
 `{(I,J) : aI+bJ ≤ x, bI+aJ ≤ y}`; no closed form has been extracted.
+
+### Local shift rule below the diagonal (2026-11-23, tested; `experiments/three_subband_rule.py`, 16 pairs, `m = 2,3,4`)
+Write the option pattern of `Q` as `(g; g_u, g_v, g_s) = (G(Q); G(Q−u), G(Q−v), G(Q−s))`. For `Q` with `−W ≤ y−x < 0`, away
+from the walls, `G(Q+w₁)` is a function of the pattern alone:
+`(1;2,0,3) → 3`, `(1;3,0,2) → 3`, `(3;0,1,2) → 1`, `(3;0,2,1) → 1`, and `G(Q+w₁) = G(Q)` for every other pattern.
+For `−W−c ≤ y−x < −W` the shift changes nothing. No ambiguous pattern was observed. Only 8–10 option patterns occur in each
+sub-band of width `c` (`experiments/three_tiles.py`). This refines T2c. Consequence used in the proof plan: at `P` with
+`0 ≤ y−x < c`, the mex is unchanged because the patterns of `P` are `(0;3,3,2)` or `(2;1,1,0)` whenever its `u`-option changes.
