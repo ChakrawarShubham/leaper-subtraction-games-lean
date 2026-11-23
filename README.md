@@ -24,7 +24,8 @@ papers) found nothing. But given DET's lemma the proof is short. Assessment: **p
 ## Update (2026-11-23): three-move game
 Adding the move `(a+b, a+b)` gives the game `T(a,b)`. For `a ≤ b ≤ 2a` its nim-values are now Lean-verified
 (`ThreeMove.threeMove_main` in `lean/src/Three*.lean`): they equal an explicit threshold count `Lr` near the origin and are
-invariant under the shift `(2a+b, a+2b)` on and above the diagonal band, giving diagonal period `3(a+b)`. See the addenda in
+invariant under the shift `(2a+b, a+2b)` on and above the diagonal band, giving diagonal period `3(a+b)`. The two-move theorem is
+also proved in every finite dimension (`VecTwoMove.vecTwoMove_sg`). See the addenda in
 `results.md`, `conjectures.md`, `novelty_report.md`. `b > 2a` is conjectural. `scripts/verify_lean.sh` checks both parts.
 
 ## Files

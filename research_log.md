@@ -131,3 +131,11 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
 - Other checks: DET games are transfer games (not a superset); 42 saved papers grep 0 hits; S2/Crossref citations unchanged;
   arXiv 2026 sweep found only 1-D papers (incl. Larsson–Manabe 2603.10414, 1-D additive quadratic regime).
 - ℕⁿ: prior-work check first (DET Lemma 3.2, LSY Lemma 2 are dimension-free) -> routine. VecTwoMove.lean compiled first try.
+
+## 2026-11-23 ≈15:55–16:05 UTC — literature check for the three-move game; ℕⁿ two-move theorem (model: Opus 5.5)
+- LSY Prop. 47 already gives the P-positions of {(a,b),(b,a),(a+b,a+b)} for b <= 2a with the same update vectors
+  (2a+b, 2b+a), (2b+a, 2a+b); proof written for (1,2) only. Nim-values not found (details in novelty_report.md).
+- VecTwoMove.lean: two-move theorem for positions ι → ℕ, any finite ι. Compiled after two small fixes (findGreatest_spec
+  needed an explicit predicate; one rewrite direction). Φ_fin2 recovers TwoMove.Φ. verify_lean.sh passes.
+- A side agent resumed by the user edited GameProof.lean, setup.sh, verify_lean.sh and demo/VecAxioms.lean in parallel; its
+  changes were consistent and were kept.
