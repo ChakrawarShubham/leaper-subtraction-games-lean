@@ -128,7 +128,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <div class="box">
     <p><strong>Two-jump game.</strong> Only jumps A and B are allowed.</p>
     <p><strong>Easy three-jump game.</strong> Jumps A, B and C are allowed, and the big size is at most double the small size. Example: sizes 1 and 2.</p>
-    <p><strong>Hard three-jump game.</strong> Jumps A, B and C are allowed, and the big size is more than double the small size. Example: sizes 1 and 3. It is called hard because nobody had solved it.</p>
+    <p><strong>Hard three-jump game.</strong> Jumps A, B and C are allowed, and the big size is more than double the small size. Example: sizes 1 and 3. Part 5 explains why this one is so much harder.</p>
   </div>
 
   <h2>2. Who wins?</h2>
@@ -160,7 +160,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
       <span><i class="sw" style="background:var(--v1)"></i>1</span>
       <span><i class="sw" style="background:var(--v2)"></i>2</span>
       <span><i class="sw" style="background:var(--v3)"></i>3</span>
-      <span><i class="ring" style="box-shadow:0 0 0 3px var(--ok)"></i>the token's twin (see part 7)</span>
+      <span><i class="ring" style="box-shadow:0 0 0 3px var(--ok)"></i>the token's twin (see part 8)</span>
     </div>
     <p id="explain"></p>
   </div>
@@ -171,7 +171,17 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <p class="big">The grid never ends. Can you tell the winner from any square, even one a million steps away, without playing the game out?</p>
   <p>If you can, with a rule that always works, the game is <strong>solved</strong>.</p>
 
-  <h2>5. What people knew before</h2>
+  <h2>5. Why "double" is the dividing line</h2>
+  <p>You can see the difference yourself. On the board in part 3, press "Show the answer", then switch between "Easy three-jump · sizes 1, 2" and "Hard three-jump · sizes 1, 3".</p>
+  <ul>
+    <li><strong>Easy three-jump game.</strong> The board is one small picture, repeated the same way everywhere. One repeating pattern covers the whole board, and the same rule describes it for every pair of sizes. Find the rule once and you are done.</li>
+    <li><strong>Hard three-jump game.</strong> The board splits into three zones: above the diagonal, below it, and a stripe along it. Each zone repeats in its own way, and the stripe does not match the zones on either side. The stripe also changes shape when you change the sizes. So there is no single picture to find.</li>
+  </ul>
+  <p><strong>Why exactly double?</strong> In the easy game, the pattern above the diagonal and the pattern below it reach across the diagonal and overlap, so together they cover everything. As the big size grows compared with the small size, that overlap shrinks. When the big size passes double the small size, the overlap is gone and a gap opens along the diagonal. The stripe is what fills that gap.</p>
+  <p><span class="tagp pv">Proved</span> The overlap in the easy game. <span class="tagp ts">Tested</span> The gap and the stripe in the hard game, measured on 105 games where the big size is 3 to 4, 5 to 6, or 7 to 8 times the small size. For the other hard games (2 to 3 times, 4 to 5 times, and so on) we did not find even this much order.</p>
+  <p>That is why researchers solved the easy game's losing squares in 2024 but could only show pictures of the hard one.</p>
+
+  <h2>6. What people knew before</h2>
   <p>Mathematicians studied this game in a research paper in 2024. They found:</p>
   <ul>
     <li><strong>Two-jump game:</strong> which squares are losing, for every pair of sizes. Not the values.</li>
@@ -179,7 +189,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     <li><strong>Hard three-jump game</strong> (big size more than double the small size): nothing proved. They showed computer pictures of two boards and wrote that these are more complicated.</li>
   </ul>
 
-  <h2>6. What we found</h2>
+  <h2>7. What we found</h2>
   <p>Two labels are used from here on, and they mean different things:</p>
   <p class="key"><span><span class="tagp pv">Proved</span> A computer checked every step of the reasoning. It is certain.</span><span><span class="tagp ts">Tested</span> It was right every time we tried it, but nobody has proved it. It could still turn out wrong.</span></p>
   <div class="tiers">
@@ -201,7 +211,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
     </div>
   </div>
 
-  <h2>7. The patterns, on the board</h2>
+  <h2>8. The patterns, on the board</h2>
   <p>Go back to the board, choose "Hard three-jump · sizes 1, 3" and press "Show the answer". The line of squares from the corner going straight up-right, where across equals up, is called the <strong>diagonal</strong>.</p>
   <ul>
     <li><strong>Pattern 1: the twin.</strong> Take any square on the diagonal or above it. Go 7 right and 13 up. That square, outlined in green, has the same value. Always.</li>
@@ -211,7 +221,7 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <p>These three facts let you walk any far-away square back to a small area near the corner, where the values are known. That is how the game is solved.</p>
   <p>The numbers 7, 13, 6 and 20 belong to sizes 1 and 3. Other sizes have their own numbers, but the same two patterns.</p>
 
-  <h2>8. Five boards</h2>
+  <h2>9. Five boards</h2>
   <p>Divide the big size by the small size. Call the result the <strong>ratio</strong>. For sizes 2 and 7 the ratio is 3.5.</p>
   <p>For every game we looked at with ratio between 3 and 4, the board follows one of five layouts, and the ratio alone decides which:</p>
   <ul>
@@ -225,14 +235,24 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
   <p><span class="tagp pv">Proved</span> We proved the reason this can happen: a board only depends on how the two sizes compare with each other, not on how big they are.</p>
   <p><span class="tagp ts">Tested</span> That there are exactly five layouts is not proved. We found five in 166 games, and they predicted 33 more games perfectly.</p>
 
-  <h2>9. What is still unknown</h2>
+  <h2>10. Does this matter?</h2>
+  <p>Honestly: it matters a little, to a small group of people, and it is interesting for one bigger reason.</p>
+  <ul>
+    <li><strong>It is not useful in daily life.</strong> This game does not model anything in physics, engineering or money. It is a puzzle in pure mathematics.</li>
+    <li><strong>It answers questions that researchers left open.</strong> The 2024 paper could not solve any hard three-jump game. Now 60 are solved, with a method that solves more.</li>
+    <li><strong>It shows a surprise.</strong> A problem that looks endless and messy, infinitely many games on infinitely large boards, seems to come down to five pictures. Finding hidden order like that is what mathematicians work for.</li>
+    <li><strong>The bigger reason is how it was done.</strong> The computing, the guessing, the proofs and the checking were done by an AI system working with one person, in one day, with a second program checking every proof. That is a new way of doing mathematics, and this is a small, complete example of it.</li>
+  </ul>
+  <p>It is not a famous unsolved problem, and nobody will win a prize for it. It is a real piece of new mathematics, small and carefully checked.</p>
+
+  <h2>11. What is still unknown</h2>
   <ul>
     <li><strong>One proof for all hard three-jump games at once.</strong> We solve them one by one with a computer. One proof that covers every game in a range does not exist yet.</li>
     <li><strong>Hard three-jump games with ratio between 2 and 3, 4 and 5, or 6 and 7.</strong> These follow a different pattern. None of them is solved. Sizes 2 and 5 is one of them; you can see its board above.</li>
     <li><strong>Whether experts agree this is new.</strong> We read the research papers closest to this and did not find these results. No expert has checked our work yet.</li>
   </ul>
 
-  <h2>10. How we did it</h2>
+  <h2>12. How we did it</h2>
   <ol>
     <li><strong>Computed.</strong> A program filled in boards with hundreds of millions of squares, using only the rules of the game.</li>
     <li><strong>Guessed.</strong> We looked for patterns and wrote them down as exact rules. Several guesses were wrong.</li>
