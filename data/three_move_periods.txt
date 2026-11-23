@@ -1,0 +1,84 @@
+(1,2) p=3 diag periods=[9] (as mult of p: [3.0]) max pre=36 undetected=0
+(1,3) p=4 diag periods=[20] (as mult of p: [5.0]) max pre=19 undetected=0
+(1,4) p=5 diag periods=[25] (as mult of p: [5.0]) max pre=15 undetected=0
+(1,5) p=6 diag periods=[21, 42] (as mult of p: [3.5, 7.0]) max pre=11 undetected=0
+(1,6) p=7 diag periods=[49] (as mult of p: [7.0]) max pre=12 undetected=0
+(1,7) p=8 diag periods=[72] (as mult of p: [9.0]) max pre=13 undetected=0
+(2,3) p=5 diag periods=[15] (as mult of p: [3.0]) max pre=119 undetected=0
+(2,4) p=6 diag periods=[9, 18] (as mult of p: [1.5, 3.0]) max pre=80 undetected=0
+(2,5) p=7 diag periods=[56] (as mult of p: [8.0]) max pre=44 undetected=0
+(2,6) p=8 diag periods=[40] (as mult of p: [5.0]) max pre=38 undetected=0
+(2,7) p=9 diag periods=[45] (as mult of p: [5.0]) max pre=30 undetected=0
+(2,8) p=10 diag periods=[50] (as mult of p: [5.0]) max pre=32 undetected=0
+(2,9) p=11 diag periods=[132] (as mult of p: [12.0]) max pre=34 undetected=0
+(2,10) p=12 diag periods=[42, 84] (as mult of p: [3.5, 7.0]) max pre=22 undetected=0
+(3,4) p=7 diag periods=[21] (as mult of p: [3.0]) max pre=250 undetected=0
+(3,5) p=8 diag periods=[12, 24] (as mult of p: [1.5, 3.0]) max pre=154 undetected=0
+(3,6) p=9 diag periods=[27] (as mult of p: [3.0]) max pre=120 undetected=0
+(3,7) p=10 diag periods=[110] (as mult of p: [11.0]) max pre=87 undetected=0
+(3,8) p=11 diag periods=[143] (as mult of p: [13.0]) max pre=68 undetected=0
+(3,9) p=12 diag periods=[60] (as mult of p: [5.0]) max pre=57 undetected=0
+(3,10) p=13 diag periods=[65] (as mult of p: [5.0]) max pre=60 undetected=0
+(3,11) p=14 diag periods=[70] (as mult of p: [5.0]) max pre=46 undetected=0
+(3,12) p=15 diag periods=[75] (as mult of p: [5.0]) max pre=48 undetected=0
+(3,13) p=16 diag periods=[272] (as mult of p: [17.0]) max pre=50 undetected=0
+(4,5) p=9 diag periods=[27] (as mult of p: [3.0]) max pre=429 undetected=0
+(4,6) p=10 diag periods=[15, 30] (as mult of p: [1.5, 3.0]) max pre=252 undetected=0
+(4,7) p=11 diag periods=[33] (as mult of p: [3.0]) max pre=195 undetected=0
+(4,8) p=12 diag periods=[18, 36] (as mult of p: [1.5, 3.0]) max pre=160 undetected=0
+(4,9) p=13 diag periods=[182] (as mult of p: [14.0]) max pre=144 undetected=0
+(4,10) p=14 diag periods=[112] (as mult of p: [8.0]) max pre=106 undetected=0
+(4,11) p=15 diag periods=[270] (as mult of p: [18.0]) max pre=92 undetected=0
+(4,12) p=16 diag periods=[80] (as mult of p: [5.0]) max pre=76 undetected=0
+(4,13) p=17 diag periods=[85] (as mult of p: [5.0]) max pre=79 undetected=0
+(4,14) p=18 diag periods=[90] (as mult of p: [5.0]) max pre=60 undetected=0
+(4,15) p=19 diag periods=[95] (as mult of p: [5.0]) max pre=62 undetected=0
+(4,16) p=20 diag periods=[100] (as mult of p: [5.0]) max pre=64 undetected=0
+(5,6) p=11 diag periods=[33] (as mult of p: [3.0]) max pre=656 undetected=0
+(5,7) p=12 diag periods=[18, 36] (as mult of p: [1.5, 3.0]) max pre=374 undetected=0
+(5,8) p=13 diag periods=[39] (as mult of p: [3.0]) max pre=270 undetected=0
+(5,9) p=14 diag periods=[21, 42] (as mult of p: [1.5, 3.0]) max pre=228 undetected=0
+(5,10) p=15 diag periods=[45] (as mult of p: [3.0]) max pre=200 undetected=0
+(5,11) p=16 diag periods=[272] (as mult of p: [17.0]) max pre=178 undetected=0
+(5,12) p=17 diag periods=[323] (as mult of p: [19.0]) max pre=130 undetected=0
+(5,13) p=18 diag periods=[378] (as mult of p: [21.0]) max pre=112 undetected=0
+(5,14) p=19 diag periods=[437] (as mult of p: [23.0]) max pre=116 undetected=0
+(5,15) p=20 diag periods=[100] (as mult of p: [5.0]) max pre=95 undetected=0
+(5,16) p=21 diag periods=[105] (as mult of p: [5.0]) max pre=98 undetected=0
+(5,17) p=22 diag periods=[110] (as mult of p: [5.0]) max pre=101 undetected=0
+(5,18) p=23 diag periods=[115] (as mult of p: [5.0]) max pre=76 undetected=0
+(5,19) p=24 diag periods=[120] (as mult of p: [5.0]) max pre=78 undetected=0
+(6,7) p=13 diag periods=[39] (as mult of p: [3.0]) max pre=931 undetected=0
+(6,8) p=14 diag periods=[21, 42] (as mult of p: [1.5, 3.0]) max pre=520 undetected=0
+(6,9) p=15 diag periods=[45] (as mult of p: [3.0]) max pre=378 undetected=0
+(6,10) p=16 diag periods=[24, 48] (as mult of p: [1.5, 3.0]) max pre=308 undetected=0
+(6,11) p=17 diag periods=[51] (as mult of p: [3.0]) max pre=276 undetected=0
+(6,12) p=18 diag periods=[27, 54] (as mult of p: [1.5, 3.0]) max pre=240 undetected=0
+(6,13) p=19 diag periods=[380] (as mult of p: [20.0]) max pre=212 undetected=0
+(6,14) p=20 diag periods=[220] (as mult of p: [11.0]) max pre=174 undetected=0
+(6,15) p=21 diag periods=[168] (as mult of p: [8.0]) max pre=159 undetected=0
+(6,16) p=22 diag periods=[286] (as mult of p: [13.0]) max pre=136 undetected=0
+(6,17) p=23 diag periods=[644] (as mult of p: [28.0]) max pre=140 undetected=0
+(6,18) p=24 diag periods=[120] (as mult of p: [5.0]) max pre=114 undetected=0
+(6,19) p=25 diag periods=[125] (as mult of p: [5.0]) max pre=117 undetected=0
+(6,20) p=26 diag periods=[130] (as mult of p: [5.0]) max pre=120 undetected=0
+(6,21) p=27 diag periods=[135] (as mult of p: [5.0]) max pre=90 undetected=0
+(6,22) p=28 diag periods=[140] (as mult of p: [5.0]) max pre=92 undetected=0
+(7,8) p=15 diag periods=[45] (as mult of p: [3.0]) max pre=1254 undetected=0
+(7,9) p=16 diag periods=[24, 48] (as mult of p: [1.5, 3.0]) max pre=690 undetected=0
+(7,10) p=17 diag periods=[51] (as mult of p: [3.0]) max pre=504 undetected=0
+(7,11) p=18 diag periods=[27, 54] (as mult of p: [1.5, 3.0]) max pre=400 undetected=0
+(7,12) p=19 diag periods=[57] (as mult of p: [3.0]) max pre=338 undetected=0
+(7,13) p=20 diag periods=[30, 60] (as mult of p: [1.5, 3.0]) max pre=324 undetected=0
+(7,14) p=21 diag periods=[63] (as mult of p: [3.0]) max pre=280 undetected=0
+(7,15) p=22 diag periods=[506] (as mult of p: [23.0]) max pre=246 undetected=0
+(7,16) p=23 diag periods=[575] (as mult of p: [25.0]) max pre=231 undetected=0
+(7,17) p=24 diag periods=[648] (as mult of p: [27.0]) max pre=183 undetected=0
+(7,18) p=25 diag periods=[725] (as mult of p: [29.0]) max pre=156 undetected=0
+(7,19) p=26 diag periods=[806] (as mult of p: [31.0]) max pre=160 undetected=0
+(7,20) p=27 diag periods=[891] (as mult of p: [33.0]) max pre=164 undetected=0
+(7,21) p=28 diag periods=[140] (as mult of p: [5.0]) max pre=133 undetected=0
+(7,22) p=29 diag periods=[145] (as mult of p: [5.0]) max pre=136 undetected=0
+(7,23) p=30 diag periods=[150] (as mult of p: [5.0]) max pre=139 undetected=0
+(7,24) p=31 diag periods=[155] (as mult of p: [5.0]) max pre=142 undetected=0
+(7,25) p=32 diag periods=[160] (as mult of p: [5.0]) max pre=106 undetected=0

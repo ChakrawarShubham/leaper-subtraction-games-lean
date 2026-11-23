@@ -91,3 +91,13 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   Mistake: first arXiv sweep used too-broad queries (downloaded unrelated physics PDFs); stopped and narrowed. A `pkill -f`
   pattern also matched my own shell (exit 144); rewrote the script with the file tool.
 - Proof.lean regenerated (1,079 lines, all three files), re-verified (~18 s). Docs updated.
+
+## 06:59 — Phase 7 start: three-move game T(a,b) = {(a,b),(b,a),(a+b,a+b)}  (model switched to Fable 5.2)
+- State saved first: git commit b4a6fbb, tag v1-two-move.
+- experiments/three_move.py: no short pure diagonal period except a=b (period 1.5p) -> needed larger tables.
+- experiments/three_fast.py (row-vectorised DP, N=6000, 85 pairs a<=7): every diagonal x -> G(x,x+d), d<4p, is eventually periodic.
+  Observed period (p=a+b, g=gcd(a,b)); HYPOTHESIS from these 85 pairs only, not yet stress-tested:
+    (2k-2)a <= b <= (2k-1)... precisely: b<=2a -> 3p;  3a<=b<=4a -> 5p;  5a<=b<=6a -> 7p;  (1,7) -> 9p   ("linear" regimes)
+    2a<b<3a -> p(2b-a)/g;  4a<b<5a -> p(2b-3a)/g                                  ("quadratic" regimes)
+  Some diagonals have half that period when it is even. Pre-periods are long (e.g. 1254 for (7,8)), growing roughly quadratically.
+- Mirrors the linear/quadratic dichotomy known/conjectured for the 1-pile additive game {a,b,a+b}; LSY Prop 47 covers 2-D outcomes for b<=2a only.
