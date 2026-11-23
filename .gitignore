@@ -3,3 +3,6 @@ __pycache__/
 data/lit/citing/
 lean/GameProof
 data/lit/**/*.pdf
+paper/*.aux
+paper/*.log
+paper/*.out

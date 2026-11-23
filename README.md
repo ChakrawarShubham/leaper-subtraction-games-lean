@@ -50,6 +50,7 @@ build because the large ones need minutes and tens of GB each; re-check them wit
 | `Proof.lean` | standalone formal proof (1,079 lines) of items 1 and 3: leaper (`Leaper`), general two-move (`TwoMove`) |
 | `lean/src/` | the full Lake library (all six items) + toolchain/lakefile/manifest |
 | `demo/AllTheorems.lean` | statements and axioms of every main theorem in one file |
+| `paper/paper.tex`, `paper/paper.pdf` | draft paper (10 pages); figures from `paper/make_figures.py`; plain statement list in `paper/what_we_proved.md` |
 | `explainer.html` | plain-language explanation (published as an artifact) |
 | `discovery.py` | reproducible exploration, counterexample searches, terminal visualization |
 | `research_log.md` | chronological record, including failures |

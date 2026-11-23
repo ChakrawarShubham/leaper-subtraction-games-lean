@@ -1,0 +1,553 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\fl}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1 \right\rceil}
+
+\title[Nim-values of two- and three-move vector subtraction games]{Nim-values of two- and three-move vector subtraction games,\\ with machine-checked proofs}
+\author{Shubham Chakrawar}
+\date{November 2026. Draft.}
+
+\begin{document}
+
+\begin{abstract}
+A vector subtraction game is played with one token on $\N^n$; a move subtracts one of finitely many fixed vectors, and
+the player who cannot move loses. Larsson, Saha and Yokoo determined who wins every two-move game, and who wins the
+three-move game $\{(a,b),(b,a),(a+b,a+b)\}$ when $b\le 2a$. We determine the full Sprague--Grundy values in both
+cases: a three-case parity formula for every two-move game in every dimension, and corner values with a translation rule
+for the three-move game with $a\le b\le 2a$. For the three-move game with $b>2a$, where no solution of any single game
+appears to be in the literature, we prove a reduction theorem valid for all $a\le b$: two periodicity statements hold
+everywhere as soon as they hold on an explicit finite window. We use it to solve $60$ games with $b>2a$ ($33$ up to scaling).
+All theorems are formally verified in Lean~4 with Mathlib. We also report computational evidence for the general statement,
+for a local rule below the diagonal, and for a classification of the games with $3a<b<4a$ into five combinatorial shapes;
+these remain conjectures.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The games}
+Let $S\subset\N^n\setminus\{0\}$ be finite. In the \emph{vector subtraction game} with move set $S$, a position is a point
+$x\in\N^n$, a move replaces $x$ by $x-s$ for some $s\in S$ with $s\le x$ coordinatewise, and a player with no move loses.
+These games go back to Golomb~\cite{Golomb}; in dimension one they are the classical subtraction
+games~\cite{WW}. The \emph{Sprague--Grundy value} (or \emph{nim-value}) $\G(x)$ is defined by
+\[
+  \G(x)=\mex\{\G(x-s) : s\in S,\ s\le x\},
+\]
+where $\mex$ of a finite set of non-negative integers is the least non-negative integer not in it
+\cite{Sprague,Grundy}. The player to move loses exactly when $\G(x)=0$ (a \emph{$P$-position}), and the
+values, not only the $P$-positions, are what is needed to play sums of games~\cite{WW,Siegel}.
+
+We study two families:
+\begin{itemize}
+\item \emph{two-move games} $S=\{u,v\}$ in any dimension, with the \emph{leaper} $u=(a,b)$, $v=(b,a)$ in $\N^2$ as the
+      guiding example;
+\item the \emph{symmetric additive three-move game} $T(a,b)$ on $\N^2$, with $S=\{u,v,u+v\}$, $u=(a,b)$, $v=(b,a)$, $1\le a\le b$.
+\end{itemize}
+
+\subsection{What was known}\label{ss:known}
+Larsson, Saha and Yokoo~\cite{LSY} study the \emph{outcomes} ($P$-positions) of vector subtraction games. For two-move
+games they give a complete outcome solution, based on the principle that $x$ is a $P$-position if and only if $x+u+v$ is
+(their Lemma~2 and Theorem~31). For $T(a,b)$ with $b\le 2a$ they describe the $P$-positions by update rules along the
+vectors $(2a+b,2b+a)$ and $(2b+a,2a+b)$ (their Proposition~47); the proof is written for $(a,b)=(1,2)$ and the general case
+is left to the reader. For $b>2a$ they show pictures of $T(1,5)$ and $T(2,5)$ (their Figures~16 and~18), remark that these
+``have more complexity'' but appear to ``settle in periodic patterns'', and conjecture that every three-move game has an
+outcome segmentation (their Conjecture~49). They do not consider nim-values.
+
+Danai, Ellis and Thanatipanonda~\cite{DET} prove, as their Lemma~3.2, that the nim-values of a two-move vector
+subtraction game satisfy $\G(x+u+v)=\G(x)$. The rest of their paper concerns subtraction--transfer games, which do not
+include $T(a,b)$.
+
+In dimension one, the game with moves $\{a,b,a+b\}$ is treated in \emph{Winning Ways}~\cite{WW}, and Larsson and
+Manabe~\cite{LM} recently determined its nim-values in what they call the primitive quadratic regime.
+
+\subsection{Results}
+All results below are proved in Lean (Section~\ref{s:lean}). Write $c=b-a$.
+
+\begin{enumerate}
+\item \textbf{Two-move games (Theorem~\ref{t:two}).} For every $u,v\in\N^n\setminus\{0\}$ the value $\G(x)$ is given by a
+three-case parity rule. This adds the values $1$ and $2$ to the outcome solution of~\cite{LSY}; given the periodicity
+lemma of~\cite{DET} the proof is short.
+\item \textbf{The leaper (Corollary~\ref{c:leaper}, Theorem~\ref{t:band}).} A closed form in floors, and a sharp
+\emph{band-width law}: $\G(x,y)$ equals the value of the one-heap game $\{a,b\}$ at $\min(x,y)$ whenever
+$|x-y|\ge (b-a)\lceil b/a\rceil$, and this bound cannot be lowered.
+\item \textbf{$T(a,b)$ for $a\le b\le 2a$ (Theorem~\ref{t:three}).} Explicit values in the region where neither
+$(2a+b,a+2b)$ nor its mirror image fits; invariance of all values under translation by $(2a+b,a+2b)$ for
+$x\le y+2c$; and period $3(a+b)$ along the diagonal for $|x-y|\le 2c$. The case $\G=0$ recovers Proposition~47
+of~\cite{LSY}, now with a proof for all $a\le b\le 2a$.
+\item \textbf{$T(a,b)$ for all $a\le b$ (Theorems~\ref{t:class}--\ref{t:reduce}).} Values depend on a position only
+through the lattice combinations $aI+bJ$ below each coordinate; values are eventually constant along rows; and a
+translation statement (A) together with a diagonal-period statement (B) hold everywhere once they hold on a finite window.
+\item \textbf{Solved games with $b>2a$ (Theorem~\ref{t:inst}).} For $m\in\{2,3,4\}$, $a\le 5$ and
+$(2m-1)a\le b\le 2ma$, statements (A) and (B) hold with translation vector $(2ma+b,2mb+a)$ and diagonal period
+$(2m+1)(a+b)$. Each of these $60$ games ($33$ up to scaling) is thereby determined by a finite table. This includes $T(1,5)$,
+one of the two games pictured in~\cite{LSY}.
+\end{enumerate}
+
+Section~\ref{s:conj} states what we could \emph{not} prove: (A) and (B) for all $a,b$ with $(2m-1)a\le b\le 2ma$, a
+local rule describing how values change under the translation below the diagonal, a classification of the games with
+$3a<b<4a$ into five shapes, and a period formula for the remaining ranges $2ma<b<(2m+1)a$.
+
+\subsection{On novelty}\label{ss:novelty}
+We searched for the statements above in~\cite{LSY}, \cite{DET}, the papers citing them that we could find, and recent
+arXiv submissions on subtraction games (November 2026), and did not find them. The search was not exhaustive and no
+specialist has yet reviewed the claim. Items (1)--(3) are refinements of known outcome results, and item (1) in
+particular is a short step from~\cite{DET}. To our knowledge items (4) and (5) contain the first proved solutions of
+games $T(a,b)$ with $b>2a$. A formal proof establishes correctness, not novelty.
+
+\section{Preliminaries}
+
+For a game with move set $S$ on $\N^n$, a function $G:\N^n\to\N$ is a \emph{Sprague--Grundy function} if for every $x$:
+(i) $G(x-s)\ne G(x)$ for every $s\in S$ with $s\le x$, and (ii) for every $w<G(x)$ there is $s\in S$, $s\le x$, with
+$G(x-s)=w$. Since every move decreases the coordinate sum, induction shows that exactly one such function exists; we
+denote it by $\G$. We use the following two consequences repeatedly.
+
+\begin{lemma}[mex test]\label{l:mex}
+If a number $m$ satisfies {\rm (i)} and {\rm (ii)} at $x$ in place of $\G(x)$, then $\G(x)=m$.
+\end{lemma}
+
+\begin{lemma}[equal options]\label{l:opts}
+Let $x,x'$ be positions from which the same moves $s\in S$ are available. If $\G(x-s)=\G(x'-s)$ for each of them, then
+$\G(x)=\G(x')$.
+\end{lemma}
+
+For $T(a,b)$ the move set is symmetric under exchanging coordinates, hence $\G(x,y)=\G(y,x)$.
+Throughout, $u=(a,b)$, $v=(b,a)$, $s=u+v$ and $c=b-a$.
+
+\section{Two-move games}
+
+\begin{theorem}\label{t:two}
+Let $u,v\in\N^n\setminus\{0\}$ and $x\in\N^n$. Let $k$ be the largest integer with $k(u+v)\le x$, put $x_0=x-k(u+v)$, and
+let $m_u$ (resp.\ $m_v$) be the largest integer $j$ with $ju\le x_0$ (resp.\ $jv\le x_0$). Then
+\[
+  \G(x)=\begin{cases}
+   0 & \text{if $m_u$ and $m_v$ are both even},\\
+   2 & \text{if one of them is odd and the other is even and positive},\\
+   1 & \text{otherwise.}
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $\G(x+u+v)=\G(x)$.} This is Lemma~3.2 of~\cite{DET}; we include the argument, by induction on the coordinate
+sum of $x$. Values lie in $\{0,1,2\}$, since there are two moves. Put $z=x+u+v$; its options are $x+u$ and $x+v$, and $x$
+is an option of both.
+
+If $\G(x)=0$, both options of $z$ have positive value, so $\G(z)=0$.
+
+If $\G(x)=1$, some option of $x$ has value $0$, say $x-u$. Then $x+v-u$ is a position with the option $x-u$, so its value
+is not $0$; hence both options of $x+v$, namely $x$ and $x+v-u$, are non-zero, and $\G(x+v)=0$. Thus $\G(z)\ne 0$. Also
+$\G(x+u)\ne 1$ because $x$ is an option of $x+u$. So the options of $z$ have values $0$ and an element of $\{0,2\}$,
+and $\G(z)=1$.
+
+If $\G(x)=2$, both $x-u$ and $x-v$ exist and their values are $0$ and $1$ in some order. By induction
+$\G(x+v)=\G(x-u)$ and $\G(x+u)=\G(x-v)$, so the options of $z$ have values $0$ and $1$, and $\G(z)=2$.
+
+\emph{Step 2: the value at $x_0$.} By Step~1, $\G(x)=\G(x_0)$, and $u+v\not\le x_0$. Consider the positions $x_0-ju$,
+$1\le j\le m_u$. From none of them is $v$ available, since $ju+v\le x_0$ would give $u+v\le x_0$; and $u$ is available
+exactly when $j<m_u$. So play from $x_0-ju$ is forced and lasts $m_u-j$ moves, and $\G(x_0-ju)=(m_u-j)\bmod 2$. The same holds
+with $u$ and $v$ exchanged. Hence the options of $x_0$ have the values $(m_u-1)\bmod 2$ (present if $m_u\ge 1$) and
+$(m_v-1)\bmod 2$ (present if $m_v\ge 1$), and taking the mex gives the three cases.
+\end{proof}
+
+The set $\{\G=0\}$ is the outcome solution of~\cite{LSY}. The statement and proof do not depend on the dimension; in Lean,
+positions are functions $\iota\to\N$ for an arbitrary finite index type $\iota$.
+
+\subsection{The leaper}
+Now let $n=2$, $u=(a,b)$, $v=(b,a)$ with $1\le a\le b$. For a position $(x,y)$ put
+\[
+  r=\min(x,y)\bmod (a+b),\qquad d=|x-y|,\qquad Y=r+d,\qquad K=\min\bigl(\fl{r/a},\fl{Y/b}\bigr).
+\]
+
+\begin{corollary}[closed form]\label{c:leaper}
+$\G(x,y)=K\bmod 2$ if $r<b$, and $\G(x,y)=2-(K\bmod 2)$ if $r\ge b$.
+\end{corollary}
+
+\begin{proof}
+By symmetry let $x\le y$. Then $k=\fl{x/(a+b)}$ and $x_0=(r,Y)$, so $m_u=K$ and $m_v=\min(\fl{r/b},\fl{Y/a})$. Since
+$r<a+b\le 2b$, $\fl{r/b}\in\{0,1\}$. If $r<b$ then $m_v=0$ and Theorem~\ref{t:two} gives $K\bmod 2$. If $r\ge b$ then
+$Y\ge r\ge a$, so $m_v=1$, and $K\ge 1$; Theorem~\ref{t:two} gives $1$ for $K$ odd and $2$ for $K$ even.
+\end{proof}
+
+For $b\le 2a$ this can be rewritten as a sum of two thresholds,
+$\G(x,y)=[\,r+\min(d,c)\ge b\,]+[\,r+\min((d-c)^+,c)\ge a+b\,]$, where $[\cdot]$ is $1$ if the statement holds and $0$
+otherwise; this form is also verified in Lean, and it fails for every $b>2a$ we tested.
+
+Let $g$ be the Sprague--Grundy function of the one-heap subtraction game with moves $\{a,b\}$. By Theorem~\ref{t:two} in
+dimension one, $g(n)=t\bmod 2$ if $\rho<b$ and $g(n)=2-(t\bmod 2)$ if $\rho\ge b$, where $\rho=n\bmod(a+b)$ and $t=\fl{\rho/a}$.
+
+\begin{theorem}[band-width law]\label{t:band}
+Let $D_0=(b-a)\cl{b/a}$. If $|x-y|\ge D_0$ then $\G(x,y)=g(\min(x,y))$. If $a<b$, there is a position with
+$|x-y|=D_0-1$ and $\G(x,y)\ne g(\min(x,y))$.
+\end{theorem}
+
+\begin{proof}
+Compare Corollary~\ref{c:leaper} with the formula for $g$: both use the same case distinction on $r$, with $K$ in place
+of $t=\fl{r/a}$. So $\G(x,y)=g(\min(x,y))$ if and only if $K\equiv t\pmod 2$, which certainly holds when $\fl{Y/b}\ge t$,
+that is when $r+d\ge tb$. As $r\ge ta$, it suffices that $d\ge t(b-a)$, and $t\le\fl{(a+b-1)/a}=\cl{b/a}$.
+For sharpness take $x=a\cl{b/a}$, $y=x+D_0-1$. Then $x<a+b$, so $r=x$ and $t=\cl{b/a}$, while $Y=tb-1$ and $K=t-1$.
+\end{proof}
+
+Figure~\ref{f:leaper} shows the band for $(a,b)=(2,5)$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.46\textwidth]{figs/leaper.pdf}
+\caption{Nim-values of the two-move game $\{(2,5),(5,2)\}$. Outside the two lines $|x-y|=D_0=9$ the value depends only on
+$\min(x,y)$ (Theorem~\ref{t:band}).}\label{f:leaper}
+\end{figure}
+
+\section{The three-move game for \texorpdfstring{$a\le b\le 2a$}{a <= b <= 2a}}\label{s:easy}
+
+Let $w_1=2u+v=(2a+b,\,a+2b)$ and $w_2=u+2v$. For a position $(x,y)$ let $L(x,y)\in\{0,1,2,3\}$ be the number of true
+statements among
+\begin{enumerate}
+\item $u\le(x,y)$ or $v\le(x,y)$;
+\item $2u\le(x,y)$ or $u+v\le(x,y)$ or $2v\le(x,y)$;
+\item $3u\le(x,y)$ or $3v\le(x,y)$.
+\end{enumerate}
+
+\begin{theorem}\label{t:three}
+Let $1\le a\le b\le 2a$ and let $\G$ be the Sprague--Grundy function of $T(a,b)$.
+\begin{enumerate}
+\item[(a)] \emph{(corner values)} If neither $w_1\le(x,y)$ nor $w_2\le(x,y)$, then $\G(x,y)=L(x,y)$.
+\item[(b)] \emph{(translation)} If $x\le y+2c$, then $\G\bigl((x,y)+w_1\bigr)=\G(x,y)$. By symmetry, if $y\le x+2c$ then
+$\G\bigl((x,y)+w_2\bigr)=\G(x,y)$.
+\item[(c)] \emph{(diagonal period)} If $|x-y|\le 2c$, then $\G\bigl(x+3(a+b),\,y+3(a+b)\bigr)=\G(x,y)$.
+\item[(d)] \emph{(formula above the diagonal)} For $\rho<2a+b$, $\rho\le Y+2c$ and $k\ge 0$,
+$\G\bigl(\rho+k(2a+b),\,Y+k(a+2b)\bigr)=L(\rho,Y)$, and this equals $\fl{\rho/a}$ when $Y\ge 3b$.
+\end{enumerate}
+In particular {\rm (a)} and {\rm (b)} determine every value.
+\end{theorem}
+
+For $\G=0$ this is the description of the $P$-positions in Proposition~47 of~\cite{LSY}, with the same vectors $w_1,w_2$.
+Part~(d) says that far above the diagonal the game behaves like a one-heap game with period $2a+b$ in $x$.
+
+\begin{proof}[Proof outline]
+Parts (c) and (d) follow from (a) and (b): $w_1+w_2=3(a+b)(1,1)$, and in the band $|x-y|\le 2c$ one of the two
+translations applies to $(x,y)$ and the other to its translate; (d) is an induction on $k$.
+
+Parts (a) and (b) are proved together by strong induction on $x+y$, in the form
+\begin{itemize}
+\item[(R)] if neither $w_1$ nor $w_2$ fits in $(x,y)$, then $\G(x,y)=L(x,y)$;
+\item[(T)] if $w_1\le(x,y)$ and $x\le y+c$, then $\G(x,y)=\G\bigl((x,y)-w_1\bigr)$.
+\end{itemize}
+Statement (T) for all such positions is exactly (b), because the two coordinates of $w_1$ differ by $c$.
+
+\emph{Step {\rm (R)}.} By Lemma~\ref{l:mex} it suffices that $L$ satisfies the mex rule on the region: for each available
+move the option lies in the region and has a different $L$, and every smaller value is attained. Both are statements about
+finitely many linear inequalities in $a,b,x,y$.
+
+\emph{Step {\rm (T)}, on or above the diagonal.} Write the position as $Q+w_1$ with $Q=(q_1,q_2)$, $q_1\le q_2+c$. If
+$u+v\le Q$, all three moves are available at $Q$ and at $Q+w_1$, the options of $Q+w_1$ are the translates of the options of
+$Q$, each of these satisfies the hypothesis of (T), and Lemma~\ref{l:opts} applies. Otherwise $Q$ is near a wall; then
+$\G(Q)=L(Q)$ by (R), each option of $Q+w_1$ is reduced by (T), its mirror image, or (R) to an explicit value of $L$, and
+it remains to check the mex rule for these three values against $L(Q)$, again a finite case analysis.
+
+\emph{Step {\rm (T)}, below the diagonal} ($y<x\le y+c$). The mirror image of the position lies above the diagonal, so by
+the previous step $\G(x,y)=\G\bigl((x,y)-w_2\bigr)$. If $y\ge 3(a+b)$, applying (T) to $(x,y)-w_2$ and its mirror
+image to $(x,y)-w_1$ shows that both equal $\G\bigl((x,y)-w_1-w_2\bigr)$. If $y<3(a+b)$, both $(x,y)-w_1$ and
+$(x,y)-w_2$ lie in the region of (R), and the claim becomes the identity $L\bigl((x,y)-w_1\bigr)=L\bigl((x,y)-w_2\bigr)$.
+
+The three case analyses are carried out in Lean by linear integer arithmetic (the \lean{omega} decision procedure); the
+largest, the existence half of the mex rule in Step~(R), is split into $18$ cases. We do not reproduce them here.
+\end{proof}
+
+Figure~\ref{f:three} (left) shows $T(2,3)$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/three.pdf}
+\caption{Nim-values of $T(2,3)$ and $T(1,3)$. The arrows are the translation vector and its mirror image: $(7,8)$ on
+the left (Theorem~\ref{t:three}), $(7,13)$ on the right (Theorem~\ref{t:inst}). On the right the dashed lines bound the
+band $|x-y|<6$, in which the values have period $20$ along the diagonal.}\label{f:three}
+\end{figure}
+
+\section{The three-move game for all \texorpdfstring{$a\le b$}{a <= b}: structure and reduction}
+
+In this section $1\le a\le b$ is arbitrary.
+
+\begin{theorem}[class transfer]\label{t:class}
+Let $\G$ and $\G'$ be the Sprague--Grundy functions of $T(a,b)$ and $T(a',b')$. Suppose $x,x'$ satisfy
+$aI+bJ\le x\iff a'I+b'J\le x'$ for all $I,J\ge 0$, and that $y,y'$ satisfy the same condition. Then $\G(x,y)=\G'(x',y')$.
+\end{theorem}
+
+\begin{proof}
+Induction on $x+y$. The cases $(I,J)=(1,0),(0,1),(1,1)$ show that the same moves are available at $(x,y)$ and at
+$(x',y')$. The hypothesis is preserved when corresponding combinations are subtracted from $x$ and $x'$, so corresponding
+options again satisfy it, and Lemma~\ref{l:mex} applies.
+\end{proof}
+
+In particular $\G(x,y)$ depends on $x$ only through the set $\{(I,J):aI+bJ\le x\}$, and
+$\G_{ka,kb}(x,y)=\G_{a,b}(\fl{x/k},\fl{y/k})$ for every $k\ge 1$, so it is enough to study coprime $a,b$.
+
+\begin{theorem}[saturation]\label{t:sat}
+If $y\ge b\fl{x/a}$ and $y'\ge b\fl{x/a}$, then $\G(x,y)=\G(x,y')$.
+\end{theorem}
+
+\begin{proof}
+Induction on $x$. Under the hypothesis a move is available at $(x,y)$ exactly when its first coordinate fits in $x$, and
+likewise at $(x,y')$. For each of the three moves the options again satisfy the hypothesis, because
+$b\fl{(x-a)/a}=b\fl{x/a}-b$, $b\fl{(x-b)/a}\le b\fl{x/a}-b$ and $b\fl{(x-a-b)/a}\le b\fl{x/a}-2b$. Now use Lemma~\ref{l:opts}.
+\end{proof}
+
+Fix integers $p,r$ with
+\begin{equation}\label{e:pr}
+  p\ge a+b,\qquad r-p\ge 2c,
+\end{equation}
+and put $w=(p,r)$, $q=p+r$, $W=r-p$. Consider the statements
+\begin{itemize}
+\item[(A)] $\G(x+p,\,y+r)=\G(x,y)$ for all $y\ge x$;
+\item[(B)] $\G(x+q,\,y+q)=\G(x,y)$ for all $p\le x\le y<x+W$.
+\end{itemize}
+(A) is a translation on and above the diagonal; (B) is a period along the diagonal inside the band $0\le y-x<W$.
+
+\begin{theorem}[reduction to a finite window]\label{t:reduce}
+Assume \eqref{e:pr}. Suppose that
+\begin{itemize}
+\item[(H1)] {\rm (A)} holds for all $x<a+b$;
+\item[(H2)] {\rm (A)} holds whenever $a+b\le x<2p+r+a+b$ and $0\le y-x<c$;
+\item[(H3)] {\rm (B)} holds whenever $p\le x<2p+b$.
+\end{itemize}
+Then {\rm (A)} and {\rm (B)} hold in full.
+\end{theorem}
+
+\begin{proof}
+We prove (A) at $P=(x,y)$ and (B) at $P$ by strong induction on the coordinate sum of the larger of the two points
+involved, $P+w$ respectively $P+(q,q)$. ``By induction'' refers to instances with a smaller sum.
+
+\emph{{\rm (A)} at $P$, $y\ge x$.} If $x<a+b$ this is (H1). Let $x\ge a+b$; then all three moves are available at $P$ and at
+$P+w$.
+
+If $y-x\ge c$, the options $P-u$, $P-v$, $P-s$ all lie on or above the diagonal. The options of $P+w$ are their translates
+by $w$, so by induction they have the same values, and Lemma~\ref{l:opts} gives $\G(P+w)=\G(P)$.
+
+If $0\le y-x<c$ and $x<2p+r+a+b$, this is (H2).
+
+Let $0\le y-x<c$ and $x\ge 2p+r+a+b$. Here $P-u$ lies below the diagonal, where (A) is not available. Put $P'=P-(q,q)$.
+We show $\G(P+w)=\G(P'+w)$; then $\G(P'+w)=\G(P')$ by induction (A), and $\G(P')=\G(P)$ by induction (B), since $P'$ lies
+in the band with first coordinate at least $p$. To compare $P+w$ and $P'+w$ we compare options (Lemma~\ref{l:opts}).
+\begin{itemize}
+\item The $u$-options $P+w-u$ and $P'+w-u$ differ by $(q,q)$, and for both the difference of coordinates is
+$(y-x)+W-c\in[W-c,W)\subset[0,W)$. They are equal by induction (B).
+\item The $v$-options are $(P-v)+w$ and $(P'-v)+w$, with $P-v$ and $P'-v$ above the diagonal; by induction (A) their values
+are $\G(P-v)$ and $\G(P'-v)$. These points differ by $(q,q)$ and have coordinate difference $(y-x)+c\in[c,2c)\subset[0,W)$,
+so they are equal by induction (B).
+\item The $s$-options are treated like the $v$-options, with coordinate difference $y-x$.
+\end{itemize}
+
+\emph{{\rm (B)} at $P$, $p\le x\le y<x+W$.} If $x<2p+b$ this is (H3). Let $x\ge 2p+b$. We compare the options of $P+(q,q)$
+with those of $P$.
+\begin{itemize}
+\item $P-u$ has coordinate difference $(y-x)-c\in[-c,W-c)$. If it is non-negative, induction (B) applies to $P-u$. If it is
+negative, the mirror image of $P-u$ has difference in $(0,c]\subset[0,W)$, and induction (B) applies to the mirror image.
+\item $R=P-v$ has coordinate difference $(y-x)+c\in[c,W+c)$. If it is less than $W$, induction (B) applies. Otherwise $R$
+lies above the band; then $R-w$ has coordinate difference in $[0,c)$ and first coordinate $x-b-p\ge p$, and
+\[
+  \G\bigl(R+(q,q)\bigr)=\G\bigl((R-w)+(q,q)+w\bigr)=\G\bigl((R-w)+(q,q)\bigr)=\G(R-w)=\G(R),
+\]
+using induction (A), then (B), then (A).
+\item $P-s$ has the same coordinate difference as $P$, and induction (B) applies.
+\end{itemize}
+In each case the option values agree, and Lemma~\ref{l:opts} gives $\G(P+(q,q))=\G(P)$.
+\end{proof}
+
+\begin{remark}
+(H2) and (H3) concern finitely many positions. (H1) concerns the strip $x<a+b$, which is infinite, but by
+Theorem~\ref{t:sat} the values $\G(x,y)$ and $\G(x+p,y+r)$ are constant in $y$ from an explicit bound on, so (H1) is also
+a finite check.
+\end{remark}
+
+\section{Solved games with \texorpdfstring{$b>2a$}{b > 2a}}
+
+The intervals $(2m-1)a\le b\le 2ma$ and $2ma<b<(2m+1)a$, $m\ge 1$, partition the range $b\ge a$. We call the first kind
+\emph{linear} and the second \emph{quadratic}, by analogy with the one-heap game~\cite{LM} and because of the period lengths
+observed in Section~\ref{s:conj}. Theorem~\ref{t:three} is the linear range $m=1$.
+
+\begin{theorem}\label{t:inst}
+Let $m\in\{2,3,4\}$, $1\le a\le 5$ and $(2m-1)a\le b\le 2ma$. Put $p=2ma+b$ and $r=2mb+a$. Then in $T(a,b)$:
+\begin{itemize}
+\item[(A)] $\G(x+p,\,y+r)=\G(x,y)$ for all $y\ge x$;
+\item[(B)] $\G\bigl(x+(2m+1)(a+b),\,y+(2m+1)(a+b)\bigr)=\G(x,y)$ whenever $p\le x\le y<x+(2m-1)(b-a)$.
+\end{itemize}
+\end{theorem}
+
+These are $60$ pairs $(a,b)$; $33$ of them are coprime, and the others are multiples of coprime pairs in the list, hence
+equivalent to them by Theorem~\ref{t:class}. The vector $(p,r)$ equals $2m\,u+v$, and for $m=1$ it is the vector $w_1$
+of Section~\ref{s:easy}.
+
+\begin{corollary}
+Each game in Theorem~\ref{t:inst} is determined by a finite table: with $W=(2m-1)(b-a)$ and $q=(2m+1)(a+b)$, every position
+can be reduced, without changing its value, to a position $(x,y)$, $x\le y$, with either $x<p$ and $y\le b\fl{x/a}$, or
+$p\le x<p+q$ and $y<x+W$.
+\end{corollary}
+
+\begin{proof}
+By symmetry let $x\le y$. If $x\ge p$ and $y-x\ge W$, subtract $(p,r)$ by (A); repeat. Then $x<p$, or $y-x<W$. In the
+second case, if $x\ge p+q$ subtract $(q,q)$ by (B) and repeat. If $x<p$, Theorem~\ref{t:sat} allows us to lower $y$ to
+$b\fl{x/a}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:inst}]
+For each pair we apply Theorem~\ref{t:reduce}; conditions \eqref{e:pr} hold since $r-p=(2m-1)(b-a)$ and $m\ge 2$. The
+hypotheses are verified by a certificate. A table $D$ of candidate values on a rectangle $[0,X)\times[0,Y)$, with
+$X\ge 3p+r+a+b$ and $Y$ large enough to contain all positions occurring in (H1)--(H3) after saturation, is produced by a
+program outside Lean. Lean then checks, by evaluation in its kernel, (i) that $D$ satisfies the mex rule at every cell of
+the rectangle, which implies $D=\G$ there by induction, and (ii) that $D$ satisfies the equalities (H1)--(H3). The
+table is not trusted: if it were wrong, check (i) would fail. The rectangle is $38\times 46$ for $T(1,3)$ and
+$610\times 961$ for $T(5,40)$.
+\end{proof}
+
+Figure~\ref{f:three} (right) shows $T(1,3)$. Two differences from the case $b\le 2a$ are visible in the data and explain
+the form of Theorem~\ref{t:reduce}. First, for $m\ge 2$ the translation (A) fails just below the diagonal in every game
+we computed, whereas for $m=1$ it extends to $x\le y+2c$. Second, as a consequence, the translation by $w$ and its mirror
+image no longer overlap, so the diagonal period in the band does not follow from (A) and has to be established separately
+as (B).
+
+\section{Experiments and conjectures}\label{s:conj}
+
+Nothing in this section is proved. All computations use the mex recursion directly; the programs are in the repository.
+
+\begin{conjecture}\label{cj:AB}
+Statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold for all $m\ge 2$ and all $a\ge 1$, $(2m-1)a\le b\le 2ma$.
+\end{conjecture}
+
+Tested on $1500\times1500$ tables for the $105$ pairs with $m\in\{2,3,4\}$ and $a\le 7$, without exception. By
+Theorem~\ref{t:reduce} the conjecture is a finite statement for each pair, but the window grows with $a$ and $b$.
+
+\begin{conjecture}[local rule below the diagonal]\label{cj:swap}
+In the setting of Conjecture~\ref{cj:AB}, let $w=(2ma+b,2mb+a)$ and $W=(2m-1)(b-a)$, and let $Q=(x,y)$ with $-W\le y-x<0$,
+away from the coordinate axes. Then $\G(Q+w)=\G(Q)$, except that
+\begin{itemize}
+\item $\G(Q+w)=3$ if $\bigl(\G(Q);\G(Q-u),\G(Q-v),\G(Q-s)\bigr)$ is $(1;2,0,3)$ or $(1;3,0,2)$;
+\item $\G(Q+w)=1$ if it is $(3;0,1,2)$ or $(3;0,2,1)$.
+\end{itemize}
+\end{conjecture}
+
+Tested on $16$ pairs with $m\in\{2,3,4\}$; a weaker form (the values at $Q$ and $Q+w$ are equal or are $\{1,3\}$, for
+$-c\le y-x<0$) was tested on all $105$ pairs. We also observed, on $12$ games, that in the interior of this region the six
+values at $Q-2u$, $Q-u-v$, $Q-2v$, $Q-2u-v$, $Q-u-2v$, $Q-2u-2v$ take only $20$ of the $4^6$ possible combinations. A proof
+that only these occur would imply Conjectures~\ref{cj:AB} and~\ref{cj:swap}; we do not have one.
+
+\begin{conjecture}[five shapes]\label{cj:five}
+Let $3a<b<4a$ with $\gcd(a,b)=1$, and consider the table of values on the window of Theorem~\ref{t:reduce}, with equal
+consecutive rows and columns merged. Up to the positions of the breakpoints, this table takes exactly five forms, one for
+each of the intervals of $b/a$ cut out by $13/4$, $10/3$, $7/2$ and $11/3$; within an interval every breakpoint is a fixed
+integer combination of $\alpha=b-3a$ and $\beta=4a-b$.
+\end{conjecture}
+
+Observed for all $166$ coprime pairs with $5\le a\le 23$. As a test of the description, symbolic tables extracted from
+games with $7\le a\le 19$ reproduce the full window tables of the $33$ games with $24\le a\le 29$ exactly.
+Figure~\ref{f:shapes} shows two games in the same interval and one in another. Theorem~\ref{t:class} explains why the
+shape can only change when the order of two combinations $aI+bJ$ changes; it does not bound the number of shapes. A
+checker for symbolic tables, verifying the hypotheses of Theorem~\ref{t:reduce} for all $\alpha,\beta$ in each interval at
+once, would prove Conjecture~\ref{cj:AB} for $m=2$; we have not built it.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/shapes.pdf}
+\caption{Nim-values of three games with $3a<b<4a$. The first two have $b/a$ in the same interval $(10/3,7/2)$ and the
+same combinatorial shape; the third has $b/a\in(11/3,4)$.}\label{f:shapes}
+\end{figure}
+
+\begin{conjecture}[quadratic ranges]\label{cj:quad}
+Let $m\ge 1$ and $2ma<b<(2m+1)a$. For every $d\ge 0$ the sequence $x\mapsto\G(x,x+d)$ is eventually periodic, and the
+least common multiple of the periods over all $d$ is $(a+b)\bigl(2b-(2m-1)a\bigr)/\gcd(a,b)$.
+\end{conjecture}
+
+Observed on $134$ pairs, on a selection of diagonals $d\le 5(a+b)$. For $(a,b)=(2,5)$, the second game pictured
+in~\cite{LSY}, the predicted period is $56$. We have no proved statement in these ranges, and the method of
+Theorem~\ref{t:reduce} does not apply as it stands, since we did not find a translation of the form (A) there.
+
+\section{Formalization}\label{s:lean}
+
+All theorems of Sections~3--6 are verified in Lean~4~\cite{Lean4} (version 4.36.0) with Mathlib~\cite{Mathlib}
+(v4.36.0). The development contains no \lean{sorry}, no additional axioms and no \lean{native\_decide}; the theorems
+depend only on Lean's standard axioms. In each case the statement is about an arbitrary function satisfying the
+Sprague--Grundy property, and existence and uniqueness of such a function are proved separately, so the results are not
+vacuous. We did not use a library of combinatorial game theory; the definitions are self-contained and short.
+
+The certificates of Theorem~\ref{t:inst} store the table as base-$4$ digits of natural numbers and are checked by kernel
+evaluation; the largest takes about nine minutes and $80$~GB of memory. Table~\ref{tab:lean} lists the Lean names.
+The repository, with the scripts that reproduce every number in Section~\ref{s:conj}, is available from the author.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean name \\
+\midrule
+Theorem~\ref{t:two}, $n=2$ & \lean{TwoMove.twoMove\_sg} \\
+Theorem~\ref{t:two}, any dimension & \lean{VecTwoMove.vecTwoMove\_sg} \\
+Corollary~\ref{c:leaper} & \lean{Leaper.leaper\_sg\_general}, \lean{leaper\_sg\_closed\_form} \\
+Theorem~\ref{t:band} & \lean{Leaper.band\_outside}, \lean{band\_sharp} \\
+Theorem~\ref{t:three} & \lean{ThreeMove.threeMove\_main}, \lean{value\_small}, \lean{translation}, \\
+ & \lean{diag\_period}, \lean{upper\_formula}, \lean{far\_value} \\
+Theorem~\ref{t:class} & \lean{ThreeMove.class\_transfer} \\
+Theorem~\ref{t:sat} & \lean{ThreeMove.sat} \\
+Theorem~\ref{t:reduce} & \lean{ThreeMove.reduce}, \lean{certifiedD} \\
+Theorem~\ref{t:inst} & \lean{ThreeMove.three\_$a$\_$b$}, one per game \\
+\bottomrule
+\end{tabular}
+\caption{Lean names of the main statements.}\label{tab:lean}
+\end{table}
+
+\section*{Use of AI and acknowledgements}
+The computational exploration, the formulation of the conjectures, the Lean proofs and the first draft of this text were
+produced by an AI system (Claude, Anthropic) working under the author's direction. Correctness of the theorems rests on
+the Lean kernel, not on the AI system or on the author's reading of the proofs. The literature search was also carried
+out with the system and is limited as described in Section~\ref{ss:novelty}.
+
+\begin{thebibliography}{99}
+
+\bibitem{WW} E.~R. Berlekamp, J.~H. Conway and R.~K. Guy, \emph{Winning Ways for Your Mathematical Plays}, 2nd ed.,
+A~K~Peters, 2001--2004 (1st ed.\ Academic Press, 1982).
+
+\bibitem{DET} A.~Danai, P.~Ellis and T.~A. Thanatipanonda, Two dimensional subtraction--transfer games, preprint,
+arXiv:2602.14325v2, 2026.
+
+\bibitem{Golomb} S.~W. Golomb, A mathematical investigation of games of ``take-away'', \emph{J.~Combinatorial Theory}
+\textbf{1} (1966), 443--458.
+
+\bibitem{Grundy} P.~M. Grundy, Mathematics and games, \emph{Eureka} \textbf{2} (1939), 6--8.
+
+\bibitem{LM} U.~Larsson and H.~Manabe, Additive subtraction games, preprint, arXiv:2603.10414v2, 2026.
+
+\bibitem{LSY} U.~Larsson, I.~Saha and M.~Yokoo, Subtraction games in more than one dimension, \emph{Theoret.\ Comput.\
+Sci.}\ \textbf{1016} (2024), 114775; arXiv:2307.12458.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on
+Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381.
+
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in \emph{Automated
+Deduction -- CADE 28}, Lecture Notes in Comput.\ Sci.\ 12699, Springer, 2021, 625--635.
+
+\bibitem{Siegel} A.~N. Siegel, \emph{Combinatorial Game Theory}, Graduate Studies in Mathematics 146, Amer.\ Math.\ Soc.,
+2013.
+
+\bibitem{Sprague} R.~P. Sprague, \"Uber mathematische Kampfspiele, \emph{T\^ohoku Math.~J.}\ \textbf{41} (1935--36),
+438--444.
+
+\end{thebibliography}
+
+\end{document}
