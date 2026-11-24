@@ -1,11 +1,14 @@
 # Resuming this work on another machine
 
-Everything needed is in this repository:
+This repository holds the code, Lean proofs, paper, explainer, logs and data. Steps 1 and 2 are all that is needed to
+rebuild and re-check everything.
 
-| Branch | What it holds |
-|---|---|
-| `main` | code, Lean proofs, paper, explainer, logs, data |
-| `session-backup` | the Claude Code session (transcripts, memory notes) and three large data tables |
+The Claude Code session that produced the work (transcripts and memory notes) is not public. The author keeps it on the
+branch `session-backup` of a separate private repository; steps 3 and 4 are for the author and need access to it:
+
+```
+git remote add backup <url of the private repository>
+```
 
 ## 1. Clone
 
@@ -60,7 +63,7 @@ claude --resume cb458d96-dd92-4ec9-817a-1d20984ea3c5
 The session is also named `leaper-games-math` (set with `/rename`), so it can be picked by name from the list that
 plain `claude --resume` shows.
 
-`restore_session.sh` copies the session files to `~/.claude/projects/<folder>` and unpacks the tables for
+`restore_session.sh` fetches the backup from the remote `backup`, copies the session files to `~/.claude/projects/<folder>` and unpacks the tables for
 m = 8, 9, 10 into `data/`. `<folder>` is the absolute path of the clone with every character other than a letter or
 digit replaced by `-`; the script computes it from where the clone actually is.
 
@@ -79,18 +82,15 @@ The backup is a snapshot. Before shutting a machine down:
 
 ```
 git push                              # the work itself
-bash scripts/backup_session.sh        # the session (replaces the single commit on session-backup)
+bash scripts/backup_session.sh        # the session (replaces the single commit on session-backup of the remote `backup`)
 ```
 
 `backup_session.sh` refuses to push if the session files contain something that looks like an API key or private key.
 
-## Before making the repository public
-
-Delete the backup branch, since it contains the whole working conversation:
-`git push origin --delete session-backup`.
-
 ## Not in the repository
 
+- The symbolic tables for m = 8, 9, 10 (14-30 MB each): regenerate them with `bash scratch/run_symbolic.sh`, which
+  also re-runs the Z3 check; the log of the original run is `logs/symbolic.log`.
 - Downloaded literature PDFs (`data/lit/`): re-download from arXiv (identifiers are in `novelty_report.md` and the
   paper's references).
 - The Lean build cache and the Mathlib cache: rebuilt by `scripts/setup.sh`.

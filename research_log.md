@@ -1,6 +1,6 @@
 # Research Log
 
-- (Details of other services running on the machine are omitted from the public copy.)
+All times UTC. Machine: Ubuntu 24.04.5, 236 CPU cores.
 
 ## 2026-11-23T05:55 — Phase 1: environment
 - Root disk only 9.5 GB free -> heavy artifacts (elan, Mathlib cache, venv, HF models) live in `/mnt/gamedata2/test_math_work` (3.3 TB free). `env.sh` sets paths.

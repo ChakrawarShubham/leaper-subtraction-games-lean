@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Refresh the `session-backup` branch on GitHub with the current Claude Code session files of this clone and the
+# Refresh the `session-backup` branch of the private backup repository (git remote `backup`) with the current Claude Code session files of this clone and the
 # large symbolic tables.  The branch always holds ONE commit (it is replaced, not appended to).  See RESUME.md.
 # Usage: bash scripts/backup_session.sh [main-session-id]
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$HERE"
+R="${BACKUP_REMOTE:-backup}"      # git remote of the PRIVATE repository that holds the session backup
+git remote get-url "$R" >/dev/null 2>&1 || { echo "no git remote named $R: add the private backup repository with  git remote add $R <url>"; exit 1; }
 SLUG="$(printf '%s' "$HERE" | sed 's/[^A-Za-z0-9]/-/g')"
 SRC="$HOME/.claude/projects/$SLUG"
 [ -d "$SRC" ] || { echo "no session folder $SRC"; exit 1; }
@@ -27,7 +29,7 @@ Snapshot of $(date -u +%Y-%m-%dT%H:%MZ), taken at commit $(git rev-parse --short
 Claude Code session files (\`claude-project/\`, main session \`$MAIN\`) and the symbolic tables too large for
 \`main\` (\`large-data/\`).  To restore: check out \`main\` and follow \`RESUME.md\` (\`bash scripts/restore_session.sh\`).
 
-Delete this branch before making the repository public: \`git push origin --delete session-backup\`.
+This branch must stay in a private repository: it contains the whole working conversation.
 EOT
 git --work-tree="$W" add -A
 TREE="$(git write-tree)"
@@ -36,5 +38,5 @@ C="$(git commit-tree "$TREE" -m "Session backup $(date -u +%Y-%m-%dT%H:%MZ)
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>")"
 unset GIT_INDEX_FILE; rm -rf "$TMP"
 git update-ref refs/heads/session-backup "$C"
-git push -q --force origin session-backup
+git push -q --force "$R" session-backup
 echo "session-backup -> $C (main session $MAIN)"
