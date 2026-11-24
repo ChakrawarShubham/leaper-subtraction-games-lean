@@ -46,9 +46,19 @@ Building the paper additionally needs `pdflatex` (TeX Live): `cd paper && for i 
 Needs Claude Code installed and logged in (`claude`).
 
 ```
+bash scripts/resume.sh
+```
+
+That one command restores the session files if they are missing and opens the main session, so there is no id to
+remember. It is the same as:
+
+```
 bash scripts/restore_session.sh
 claude --resume cb458d96-dd92-4ec9-817a-1d20984ea3c5
 ```
+
+The session is also named `leaper-games-math` (set with `/rename`), so it can be picked by name from the list that
+plain `claude --resume` shows.
 
 `restore_session.sh` copies the session files to `~/.claude/projects/<folder>` and unpacks the tables for
 m = 8, 9, 10 into `data/`. `<folder>` is the absolute path of the clone with every character other than a letter or
