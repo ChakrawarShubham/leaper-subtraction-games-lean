@@ -65,6 +65,8 @@ build because the large ones need minutes and tens of GB each; re-check them wit
 | `training/README.md` | fine-tuning status (deferred) and next steps |
 
 ## Reproduce
+
+Setting up on a new machine, and resuming the Claude Code session that produced this work: see [RESUME.md](RESUME.md).
 ```bash
 cd /home/ubuntu/shubham/test_math
 bash scripts/setup.sh              # only on a fresh machine (elan, uv venv, Lean project, Mathlib cache)

@@ -2,6 +2,8 @@
 numpy==2.5.5
 sympy==1.14.0
 matplotlib==3.11.2
+z3-solver==5.4.1.0      # scripts/check_symbolic.py (symbolic certificates)
+esprima==4.0.1          # only to syntax-check the JavaScript of explainer.html
 # Optional, only for the deferred fine-tuning phase (ROCm wheels):
 #   uv pip install --index-url https://download.pytorch.org/whl/rocm7.2 torch==2.13.0
 #   uv pip install transformers peft accelerate datasets
