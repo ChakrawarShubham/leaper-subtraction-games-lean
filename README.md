@@ -80,6 +80,11 @@ python scripts/gen_three_cert.py 1 6 --rows && bash scripts/verify_three_instanc
 `lean/GameProof` is a symlink to `/mnt/gamedata2/test_math_work/lean/GameProof` (root disk had 9.5 GB free), so give
 `lake env lean` **absolute** paths, e.g. `(cd lean/GameProof && lake env lean /home/ubuntu/shubham/test_math/Proof.lean)`.
 
+Independent replay: `bash scripts/replay_leanchecker.sh` builds all 72 certificate modules and re-checks every module of
+the project with `leanchecker` (result in `logs/leanchecker.log`: 104 OK, 0 FAIL on 2026-11-24). The axioms of all 72
+single-game theorems are printed by `demo/AllInstancesAxioms.lean` (`logs/all_instances_axioms.log`: `propext`,
+`Quot.sound` only).
+
 ## Environment (as verified)
 - (Details of other services running on the machine are omitted from the public copy.)
 `v4.36.0` · Python 3.12 via `uv`; numpy 2.5.5, sympy 1.14.0 · torch 2.13.0+rocm7.2 (installed; GPU smoke test only).

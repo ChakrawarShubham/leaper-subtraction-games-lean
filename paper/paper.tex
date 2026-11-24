@@ -4,6 +4,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{alltt}
 \usepackage[margin=1.1in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
@@ -125,6 +126,27 @@ translation vector $2(b-ma)\,u+a\,v$, at distance at least $D$ above the diagona
 Section~\ref{s:conj} states what we could \emph{not} prove: the statements of items (5) and (7) for all $a,b$ in the
 respective ranges not covered by item (6), a local rule describing how values change under the translation below the diagonal, and a
 classification of the games with $3a<b<4a$ into five shapes.
+
+\subsection{Status of each claim}\label{ss:status}
+We separate four kinds of claim.
+
+\emph{Machine-checked in Lean.} Theorems~\ref{t:two}, \ref{t:band}, \ref{t:three}, \ref{t:class}, \ref{t:sat},
+\ref{t:reduce} and~\ref{t:reduceD}, Corollary~\ref{c:leaper}, Lemma~\ref{l:opts} for $T(a,b)$, the existence and uniqueness of the
+Sprague--Grundy function of each game, and Theorems~\ref{t:inst} and~\ref{t:quad} for each of the $60+12$ games
+separately. These depend on the axioms \lean{propext}, \lean{Quot.sound} and, for the two-move games and
+Theorem~\ref{t:three}, \lean{Classical.choice}, and on no others; the $72$ single-game theorems use only the first two.
+
+\emph{Computer-assisted, not in Lean.} Theorem~\ref{t:m2}. Its proof combines the Lean theorem \lean{certifiedD} with a
+verification by the SMT solver Z3 that is outside Lean.
+
+\emph{Proved on paper only.} The corollary following Theorem~\ref{t:inst} and the corresponding paragraph after
+Theorem~\ref{t:quad} (each game is determined by a finite table); the passage from the pairs listed in
+Theorems~\ref{t:inst} to their multiples and back via Theorem~\ref{t:class}; and Remark~\ref{r:king}. The proofs
+printed in Sections~3--5 are summaries of the Lean proofs; where they differ, the Lean proof is the authority.
+
+\emph{Checked numerically only.} Everything in Section~\ref{s:conj}, including Conjectures~\ref{cj:AB}--\ref{cj:quad};
+the statement in Section~6 that, in the games searched, the translation vectors are exactly the multiples of
+\eqref{e:wq}; and the remarks that statement~(A) fails just below the diagonal.
 
 \subsection{On novelty}\label{ss:novelty}
 We searched for the statements above in~\cite{LSY}, \cite{DET}, \cite{LM}, \cite{GKM}, the papers citing them that we could
@@ -628,7 +650,13 @@ vacuous. We did not use a library of combinatorial game theory; the definitions 
 
 The certificates of Theorems~\ref{t:inst} and~\ref{t:quad} store the table as base-$4$ digits of natural numbers and are checked by kernel
 evaluation; the largest takes about nine minutes and $80$~GB of memory. Table~\ref{tab:lean} lists the Lean names.
-The repository, with the scripts that reproduce every number in Section~\ref{s:conj}, is available from the author.
+The Lean sources, the symbolic tables of Theorem~\ref{t:m2} and the scripts that reproduce every number in
+Section~\ref{s:conj} are in the repository
+\begin{center}\url{https://github.com/ChakrawarShubham/leaper-subtraction-games-lean}.\end{center}
+The Lean sources referred to in this paper are the directory \lean{lean/src}, whose git tree hash is
+\lean{6477707cb7d2b04197bdfd15f96d519b51dd3857}.
+An independent replay of all $104$ modules of the development with \lean{leanchecker}, the stand-alone kernel checker
+distributed with Lean, passed on 24~November 2026 (Mathlib was taken from its compiled files, not replayed).
 
 \begin{table}[H]
 \centering
@@ -653,6 +681,71 @@ Theorem~\ref{t:quad} & \lean{ThreeMove.threeQ\_$a$\_$b$}, one per game \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{What a reader must trust}\label{s:trust}
+
+To trust the theorems of the first kind in Section~\ref{ss:status}, a reader needs to check that the Lean statements say
+what this paper says, and nothing else of ours. For the three-move game the statements use two definitions (file
+\lean{ThreeDefs.lean}; Unicode symbols are rendered as mathematics):
+
+\begin{alltt}\small
+def Move (a b x y x' y' : \(\N\)) : Prop :=
+  (a \(\le\) x \(\land\) b \(\le\) y \(\land\) x' = x - a \(\land\) y' = y - b) \(\lor\)
+  (b \(\le\) x \(\land\) a \(\le\) y \(\land\) x' = x - b \(\land\) y' = y - a) \(\lor\)
+  (a + b \(\le\) x \(\land\) a + b \(\le\) y \(\land\) x' = x - (a + b) \(\land\) y' = y - (a + b))
+
+def IsSG (a b : \(\N\)) (G : \(\N\) \(\to\) \(\N\) \(\to\) \(\N\)) : Prop :=
+  \(\forall\) x y, (\(\forall\) x' y', Move a b x y x' y' \(\to\) G x' y' \(\ne\) G x y) \(\land\)
+         (\(\forall\) w, w < G x y \(\to\) \(\exists\) x' y', Move a b x y x' y' \(\land\) G x' y' = w)
+\end{alltt}
+
+The statements for the two games pictured in~\cite{LSY} are, verbatim up to line breaks:
+
+\begin{alltt}\small
+theorem three_1_5 \symbol{123}G : \(\N\) \(\to\) \(\N\) \(\to\) \(\N\)\symbol{125} (hG : IsSG 1 5 G) :
+    (\(\forall\) x y, x \(\le\) y \(\to\) G (x + 11) (y + 31) = G x y) \(\land\)
+    (\(\forall\) x y, 11 \(\le\) x \(\to\) x \(\le\) y \(\to\) y < x + 20 \(\to\) G (x + 42) (y + 42) = G x y)
+
+theorem threeQ_2_5 \symbol{123}G : \(\N\) \(\to\) \(\N\) \(\to\) \(\N\)\symbol{125} (hG : IsSG 2 5 G) :
+    (\(\forall\) x y, x + 2 \(\le\) y \(\to\) G (x + 22) (y + 34) = G x y) \(\land\)
+    (\(\forall\) x y, 22 \(\le\) x \(\to\) x \(\le\) y \(\to\) y < x + 12 + 2 \(\to\) G (x + 56) (y + 56) = G x y)
+\end{alltt}
+
+The other $70$ statements have the same form with other constants, and the general theorems are stated in the same
+vocabulary; subtraction is truncated subtraction on $\N$, which is why each move carries its inequalities. That a
+function with property \lean{IsSG} exists and is unique is \lean{ThreeMove.sg\_isSG} and \lean{ThreeMove.IsSG.unique}.
+
+Behind the statements one trusts the Lean kernel and the three axioms named in Section~\ref{ss:status}. The certificates
+are checked by evaluation inside the kernel (\lean{decide +kernel}), so the kernel's built-in arithmetic on natural
+numbers is part of what is trusted; compiled code is not (\lean{native\_decide} is not used). The tables, the programs that
+produced them, Mathlib's proofs and the AI system that wrote the proofs are not trusted: they are checked.
+
+For Theorem~\ref{t:m2} one must trust more: the solver Z3, the checking script \lean{check\_symbolic.py} (under
+$200$ lines), and the correspondence, which is not machine-checked, between the conditions that the script verifies and
+the hypotheses of \lean{certifiedD}.
+
+\section{Limitations}\label{s:limits}
+
+\begin{itemize}
+\item \emph{No human expert has checked the work.} The Lean theorems are checked by the kernel. The rest, including the
+claim of novelty, the choice of what to state, and the paper-only arguments listed in Section~\ref{ss:status}, has not
+been reviewed by a specialist in combinatorial games.
+\item \emph{The general problem is open.} For $b>2a$ we prove the two statements for nine values of $m$ in the linear
+ranges and for twelve single games in the other ranges. We have no proof that is uniform in $m$, and in the ranges
+$2ma<b<(2m+1)a$ no result beyond the twelve games and their multiples; the formula \eqref{e:wq}, the margin $D$ and the start $X_0$ of the
+band are fitted to data.
+\item \emph{Theorem~\ref{t:m2} is weaker than the others.} It is not checked by the Lean kernel. The independent
+comparison of its tables with computed games covers $m\le 6$ only; for $7\le m\le 10$ the tables were checked by the
+solver alone.
+\item \emph{The proofs verify, they do not explain.} Theorems~\ref{t:inst}, \ref{t:m2} and~\ref{t:quad} are established
+by certificates. They show that the pattern holds and give no reason for the vector $2m\,u+v$ or for \eqref{e:wq}.
+\item \emph{Values, not strategies in closed form.} For $b>2a$ a game is ``solved'' in the sense that every value is
+found by reduction to a finite table (up to $610\times961$ entries); we give no closed formula for the table.
+\item \emph{Cost.} The largest Lean certificate needs about $80$~GB of memory. The $72$ certificates are checked one
+file at a time; only four of them are part of the default build of the library.
+\item \emph{A small area.} These games were introduced recently and few people work on them. The result should be read as
+a contribution to that topic, and as a test of how far computer search and formal proof reach in it.
+\end{itemize}
 
 \section*{Use of AI and acknowledgements}
 The computational exploration, the formulation of the conjectures, the Lean proofs and the first draft of this text were

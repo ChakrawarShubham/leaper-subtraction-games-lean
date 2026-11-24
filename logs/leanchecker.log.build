@@ -1,0 +1,435 @@
+⚠ [18250/18457] Replayed GameProof.Leaper
+warning: GameProof/Leaper.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GameProof/Leaper.lean:112:0: automatically included section variable(s) unused in theorem `Leaper.coreA1`:
+  ha
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit ha in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GameProof/Leaper.lean:122:0: automatically included section variable(s) unused in theorem `Leaper.zero1`:
+  hb
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hb in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18251/18457] Ran GameProof.Leaper:irArts
+warning: GameProof/Leaper.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18457] Replayed GameProof.LeaperGeneral
+warning: GameProof/LeaperGeneral.lean:42:74: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ne_eq, Option.some.injEq, reduceCtorEq, not_false_eq_true, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GameProof/LeaperGeneral.lean:51:28: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: GameProof/LeaperGeneral.lean:54:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: GameProof/LeaperGeneral.lean:55:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: GameProof/LeaperGeneral.lean:72:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GameProof/LeaperGeneral.lean:73:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GameProof/LeaperGeneral.lean:106:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GameProof/LeaperGeneral.lean:107:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GameProof/LeaperGeneral.lean:142:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: GameProof/LeaperGeneral.lean:185:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: GameProof/LeaperGeneral.lean:233:26: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/LeaperGeneral.lean:444:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GameProof/LeaperGeneral.lean:444:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [18254/18457] Replayed GameProof.ThreeDefs
+warning: GameProof/ThreeDefs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18457] Ran GameProof.ThreeDefs:irArts
+warning: GameProof/ThreeDefs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18457] Replayed GameProof.ThreeC1ne
+warning: GameProof/ThreeC1ne.lean:9:24: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18274/18457] Replayed GameProof.ThreeRMex0A
+warning: GameProof/ThreeRMex0A.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex0A.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18276/18457] Replayed GameProof.ThreeRMex0B
+warning: GameProof/ThreeRMex0B.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex0B.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18280/18457] Replayed GameProof.ThreeRMex0D
+warning: GameProof/ThreeRMex0D.lean:13:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex0D.lean:13:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18282/18457] Replayed GameProof.ThreeRMex0E
+warning: GameProof/ThreeRMex0E.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex0E.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18284/18457] Replayed GameProof.ThreeRMex0F
+warning: GameProof/ThreeRMex0F.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18286/18457] Replayed GameProof.ThreeRMex1A
+warning: GameProof/ThreeRMex1A.lean:9:0: automatically included section variable(s) unused in theorem `ThreeMove.RM_ex_1A`:
+  ha
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit ha in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GameProof/ThreeRMex1A.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex1A.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18288/18457] Replayed GameProof.ThreeRMex1B
+warning: GameProof/ThreeRMex1B.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex1B.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18292/18457] Replayed GameProof.ThreeRMex1D
+warning: GameProof/ThreeRMex1D.lean:9:0: automatically included section variable(s) unused in theorem `ThreeMove.RM_ex_1D`:
+  ha
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit ha in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GameProof/ThreeRMex1D.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex1D.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18294/18457] Replayed GameProof.ThreeRMex1E
+warning: GameProof/ThreeRMex1E.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex1E.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18296/18457] Replayed GameProof.ThreeRMex1F
+warning: GameProof/ThreeRMex1F.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18298/18457] Replayed GameProof.ThreeRMex2A
+warning: GameProof/ThreeRMex2A.lean:9:0: automatically included section variable(s) unused in theorem `ThreeMove.RM_ex_2A`:
+  ha
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit ha in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GameProof/ThreeRMex2A.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex2A.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18300/18457] Replayed GameProof.ThreeRMex2B
+warning: GameProof/ThreeRMex2B.lean:9:0: automatically included section variable(s) unused in theorem `ThreeMove.RM_ex_2B`:
+  ha
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit ha in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GameProof/ThreeRMex2B.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex2B.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18304/18457] Replayed GameProof.ThreeRMex2D
+warning: GameProof/ThreeRMex2D.lean:9:0: automatically included section variable(s) unused in theorem `ThreeMove.RM_ex_2D`:
+  ha
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit ha in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GameProof/ThreeRMex2D.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex2D.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18306/18457] Replayed GameProof.ThreeRMex2E
+warning: GameProof/ThreeRMex2E.lean:9:0: automatically included section variable(s) unused in theorem `ThreeMove.RM_ex_2E`:
+  ha
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit ha in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GameProof/ThreeRMex2E.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GameProof/ThreeRMex2E.lean:9:66: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18308/18457] Replayed GameProof.ThreeRMex2F
+warning: GameProof/ThreeRMex2F.lean:9:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18318/18457] Replayed GameProof.TwoMove
+warning: GameProof/TwoMove.lean:118:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GameProof/TwoMove.lean:119:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GameProof/TwoMove.lean:153:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: GameProof/TwoMove.lean:210:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [18320/18457] Replayed GameProof.VecTwoMove
+warning: GameProof/VecTwoMove.lean:63:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: GameProof/VecTwoMove.lean:212:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GameProof/VecTwoMove.lean:213:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GameProof/VecTwoMove.lean:241:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: GameProof/VecTwoMove.lean:298:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [18322/18457] Built GameProof.ThreeInst_2_6 (10s)
+✔ [18324/18457] Built GameProof.ThreeInst_1_6 (15s)
+✔ [18326/18457] Built GameProof.ThreeInst_2_7 (17s)
+✔ [18328/18457] Built GameProof.ThreeInst_2_8 (18s)
+✔ [18330/18457] Built GameProof.ThreeInst_3_9 (22s)
+✔ [18332/18457] Built GameProof.ThreeInst_1_7 (23s)
+✔ [18334/18457] Built GameProof.ThreeInst_3_10 (26s)
+✔ [18336/18457] Built GameProof.ThreeInst_3_11 (29s)
+✔ [18338/18457] Built GameProof.ThreeInst_1_8 (31s)
+✔ [18340/18457] Built GameProof.ThreeInst_3_12 (32s)
+✔ [18342/18457] Built GameProof.ThreeInst_2_10 (34s)
+✔ [18344/18457] Built GameProof.ThreeInst_4_12 (36s)
+✔ [18346/18457] Built GameProof.ThreeInst_2_11 (37s)
+✔ [18348/18457] Built GameProof.ThreeInst_4_13 (42s)
+✔ [18350/18457] Built GameProof.ThreeInst_4_14 (43s)
+✔ [18352/18457] Built GameProof.ThreeInst_2_12 (46s)
+✔ [18354/18457] Built GameProof.ThreeInst_4_15 (46s)
+✔ [18356/18457] Built GameProof.ThreeQInst_3_7 (54s)
+✔ [18358/18457] Built GameProof.ThreeInst_4_16 (54s)
+✔ [18360/18457] Built GameProof.ThreeInst_5_15 (56s)
+✔ [18362/18457] Built GameProof.ThreeQInst_2_9 (59s)
+✔ [18364/18457] Built GameProof.ThreeInst_5_16 (62s)
+✔ [18366/18457] Built GameProof.ThreeInst_5_17 (69s)
+✔ [18368/18457] Built GameProof.ThreeQInst_3_8 (77s)
+✔ [18370/18457] Built GameProof.ThreeInst_5_18 (80s)
+✔ [18372/18457] Built GameProof.ThreeInst_3_15 (84s)
+✔ [18374/18457] Built GameProof.ThreeInst_5_19 (85s)
+✔ [18376/18457] Built GameProof.ThreeInst_3_16 (101s)
+✔ [18378/18457] Built GameProof.ThreeInst_5_20 (104s)
+✔ [18380/18457] Built GameProof.ThreeInst_3_17 (113s)
+✔ [18382/18457] Built GameProof.ThreeInst_2_14 (116s)
+✔ [18384/18457] Built GameProof.ThreeInst_2_15 (129s)
+✔ [18386/18457] Built GameProof.ThreeInst_3_18 (131s)
+✔ [18388/18457] Built GameProof.ThreeQInst_4_9 (165s)
+✔ [18390/18457] Built GameProof.ThreeQInst_2_13 (184s)
+✔ [18392/18457] Built GameProof.ThreeInst_2_16 (184s)
+✔ [18394/18457] Built GameProof.ThreeInst_4_20 (203s)
+✔ [18396/18457] Built GameProof.ThreeInst_4_21 (242s)
+✔ [18398/18457] Built GameProof.ThreeQInst_3_13 (273s)
+✔ [18400/18457] Built GameProof.ThreeInst_4_22 (276s)
+✔ [18402/18457] Built GameProof.ThreeInst_4_23 (328s)
+✔ [18404/18457] Built GameProof.ThreeQInst_4_11 (336s)
+✔ [18406/18457] Built GameProof.ThreeInst_4_24 (340s)
+✔ [18408/18457] Built GameProof.ThreeQInst_3_14 (392s)
+✔ [18410/18457] Built GameProof.ThreeInst_3_21 (445s)
+✔ [18412/18457] Built GameProof.ThreeInst_5_25 (453s)
+✔ [18414/18457] Built GameProof.ThreeQInst_5_11 (482s)
+✔ [18416/18457] Built GameProof.ThreeInst_5_26 (540s)
+✔ [18418/18457] Built GameProof.ThreeInst_3_22 (543s)
+✔ [18420/18457] Built GameProof.ThreeQInst_5_12 (560s)
+✔ [18422/18457] Built GameProof.ThreeInst_5_35 (598s)
+✔ [18424/18457] Built GameProof.ThreeInst_5_27 (604s)
+✔ [18426/18457] Built GameProof.ThreeInst_5_28 (631s)
+✔ [18428/18457] Built GameProof.ThreeInst_5_37 (655s)
+✔ [18430/18457] Built GameProof.ThreeInst_3_23 (667s)
+✔ [18432/18457] Built GameProof.ThreeInst_5_38 (672s)
+✔ [18434/18457] Built GameProof.ThreeInst_5_36 (697s)
+✔ [18436/18457] Built GameProof.ThreeInst_3_24 (724s)
+✔ [18438/18457] Built GameProof.ThreeInst_5_29 (733s)
+✔ [18440/18457] Built GameProof.ThreeInst_5_39 (776s)
+✔ [18442/18457] Built GameProof.ThreeInst_5_30 (779s)
+✔ [18444/18457] Built GameProof.ThreeQInst_5_13 (843s)
+✔ [18446/18457] Built GameProof.ThreeInst_5_40 (862s)
+✔ [18448/18457] Built GameProof.ThreeInst_4_28 (1197s)
+✔ [18450/18457] Built GameProof.ThreeInst_4_29 (1457s)
+✔ [18452/18457] Built GameProof.ThreeInst_4_30 (1592s)
+✔ [18454/18457] Built GameProof.ThreeInst_4_31 (2013s)
+✔ [18456/18457] Built GameProof.ThreeInst_4_32 (2309s)
+Build completed successfully (18457 jobs).
