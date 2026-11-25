@@ -1,0 +1,7 @@
+corruption test: change the value of one band-tree leaf, expect a counterexample each time
+mex rule, region band, all even b >= 8: sat (11.7s)
+  counterexample: b = 10 x = 120 y = 121 F = 3 mex of options = 2 options: [1, 1, 0]
+mex rule, region band, all even b >= 8: sat (44.6s)
+  counterexample: b = 32 x = 1121 y = 1665 F = 3 mex of options = 2 options: [1, 1, 0]
+mex rule, region band, all even b >= 8: sat (67.8s)
+  counterexample: b = 208 x = 44516 y = 46179 F = 0 mex of options = 3 options: [1, 2, 0]

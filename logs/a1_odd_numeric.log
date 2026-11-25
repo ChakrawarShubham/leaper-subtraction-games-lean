@@ -1,0 +1,8 @@
+odd b=9: window 158 x 253 = 39974 squares; candidate differs from the true table on 0
+odd b=11: window 214 x 375 = 80250 squares; candidate differs from the true table on 0
+odd b=13: window 278 x 521 = 144838 squares; candidate differs from the true table on 0
+odd b=21: window 614 x 1345 = 825830 squares; candidate differs from the true table on 0
+odd b=29: window 1078 x 2553 = 2752134 squares; candidate differs from the true table on 0
+odd b=39: window 1838 x 4603 = 8460314 squares; candidate differs from the true table on 0
+odd b=53: window 3238 x 8481 = 27461478 squares; candidate differs from the true table on 0
+odd b=67: window 5030 x 13535 = 68081050 squares; candidate differs from the true table on 0

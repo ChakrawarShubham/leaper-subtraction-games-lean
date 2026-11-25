@@ -1,0 +1,2 @@
+x-conversion can fail for some 0 <= kx <= b+7: unsat
+d-conversion can fail for some point on or above the diagonal with ky <= 3b+1: unsat

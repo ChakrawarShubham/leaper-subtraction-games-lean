@@ -1,0 +1,8 @@
+a2_far band round 0: 1475 leaves, depth 23; wrong squares on whole regions: {25: 639, 29: 762, 33: 930, 37: 1151, 41: 1640, 45: 2073, 49: 3467, 53: 25610, 57: 85732}
+a2_far band round 1: 1658 leaves, depth 21; wrong squares on whole regions: {25: 377, 29: 468, 33: 690, 37: 904, 41: 1188, 45: 1835, 49: 3636, 53: 532020, 57: 1057425}
+a2_far band round 2: 1560 leaves, depth 26; wrong squares on whole regions: {25: 304, 29: 370, 33: 376, 37: 500, 41: 664, 45: 1072, 49: 1761, 53: 61526, 57: 281524}
+a2_far band round 3: 1552 leaves, depth 22; wrong squares on whole regions: {25: 137, 29: 143, 33: 189, 37: 290, 41: 500, 45: 851, 49: 2064, 53: 19832, 57: 866386}
+a2_far band round 4: 1500 leaves, depth 22; wrong squares on whole regions: {25: 134, 29: 149, 33: 223, 37: 337, 41: 568, 45: 766, 49: 1162, 53: 6707, 57: 31218}
+a2_far band round 5: 1364 leaves, depth 22; wrong squares on whole regions: {25: 59, 29: 87, 33: 116, 37: 170, 41: 226, 45: 292, 49: 530, 53: 2700, 57: 27782}
+a2_far band round 6: 1370 leaves, depth 22; wrong squares on whole regions: {25: 77, 29: 126, 33: 146, 37: 190, 41: 228, 45: 412, 49: 758, 53: 1791, 57: 2451}
+a2_far band round 7: 1322 leaves, depth 22; wrong squares on whole regions: {25: 61, 29: 82, 33: 122, 37: 143, 41: 222, 45: 331, 49: 844, 53: 2025, 57: 4118}

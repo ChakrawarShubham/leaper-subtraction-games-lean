@@ -64,6 +64,9 @@ button.preset:focus-visible, .cell:focus-visible, summary:focus-visible { outlin
 .axis { width: 1.5rem; height: 1.5rem; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .68rem; }
 .legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .86rem; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.readkey { display: flex; flex-direction: column; gap: .55rem; font-size: .95rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.readkey[hidden] { display: none; }
+.readkey .sw, .readkey .ring { margin-right: .35rem; vertical-align: -.12em; }
 .sw { width: .95rem; height: .95rem; border-radius: 3px; display: inline-block; }
 .ring { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; background: var(--surface); }
 #explain { min-height: 3.2rem; font-size: .95rem; color: var(--muted); }
@@ -99,11 +102,14 @@ footer { color: var(--muted); font-size: .86rem; margin-top: 1.5rem; }
 .tagp.pv { background: var(--ok); color: var(--bg); } .tagp.ts { background: var(--warn); color: var(--bg); }
 .key { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .9rem; color: var(--muted); }
 
-.mini { display: grid; gap: 1px; width: max-content; font-family: var(--mono); font-size: .68rem; }
-.mc { width: 1.12rem; height: 1.12rem; display: flex; align-items: center; justify-content: center; border-radius: 2px; color: var(--cell-fg); }
+.mini { --mcs: clamp(.95rem, calc((100vw - 5.5rem) / 24), 1.55rem); display: grid; gap: 2px; width: max-content; font-family: var(--mono); font-size: calc(var(--mcs) * .52); font-weight: 600; }
+.mc { width: var(--mcs); height: var(--mcs); display: flex; align-items: center; justify-content: center; border-radius: 2px; color: var(--cell-fg); }
 .mc.v0 { background: var(--v0); color: var(--v0fg); } .mc.v1 { background: var(--v1); } .mc.v2 { background: var(--v2); } .mc.v3 { background: var(--v3); }
 .mc.dg { outline: 1px dashed var(--fg); outline-offset: -2px; }
-.mc.bxr { box-shadow: 0 0 0 2px var(--sel); z-index: 1; } .mc.bxg { box-shadow: 0 0 0 2px var(--ok); z-index: 1; }
+button.mc { border: 0; padding: 0; font: inherit; cursor: pointer; position: relative; }
+button.mc:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#twinMsg { min-height: 3rem; }
+.mc.bxr { box-shadow: 0 0 0 4px var(--sel); z-index: 1; } .mc.bxg { box-shadow: 0 0 0 4px var(--ok); z-index: 1; }
 .dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; vertical-align: -.08em; margin-right: .25rem; }
 .dot.r { box-shadow: inset 0 0 0 2px var(--sel); } .dot.g { box-shadow: inset 0 0 0 2px var(--ok); }
 .pics { display: flex; flex-wrap: wrap; gap: 1rem; }
@@ -115,7 +121,7 @@ table.cmp td, table.cmp th { vertical-align: top; }
 <main>
   <p class="kicker">A maths puzzle, partly solved</p>
   <h1>Who wins the jumping game?</h1>
-  <p class="lede">Two players, one token, a grid that never ends. We worked out who wins, and found that a board which looks like chaos is really a small picture copied over and over.</p>
+  <p class="lede">Two players, one token, a grid that never ends. We worked out who wins, and found that a board which looks like chaos really repeats, like the pattern on wallpaper.</p>
 
   <h2>1. The game</h2>
   <div class="box fig">
@@ -137,30 +143,45 @@ table.cmp td, table.cmp th { vertical-align: top; }
     </svg>
     <div class="cap">
       <p>The red dot is the token. Players take turns jumping it toward the bottom-left corner.</p>
-      <p><strong>Jump A:</strong> 1 left and 2 down.<br><strong>Jump B:</strong> 2 left and 1 down.<br><strong>Jump C:</strong> 3 left and 3 down.</p>
+      <p><strong>Jump A:</strong> 1 left and 2 down.<br><strong>Jump B:</strong> 2 left and 1 down.<br><strong>Jump C:</strong> 3 left and 3 down. It is A and B done together in one turn: 1 + 2 = 3 left, and 2 + 1 = 3 down.</p>
       <p>The token must stay on the grid. <strong>If it is your turn and no jump fits, you lose.</strong></p>
     </div>
   </div>
-  <p>The numbers 1 and 2 are the <strong>jump sizes</strong>. Pick two other numbers, say 1 and 3, and you get a different game. We call them the small size and the big size.</p>
+  <p>That is the whole game. The rest of this page is about one question: who wins?</p>
 
-  <h2>2. Who wins?</h2>
+  <h2>2. One game for every pair of numbers</h2>
+  <p>The game in the picture is built from two numbers, 1 and 2. We call them its <strong>jump numbers</strong>. Any two numbers, a small one and a big one, make a game. They fix its three jumps exactly:</p>
+  <div class="tablewrap"><table class="cmp">
+    <thead><tr><th>Jump</th><th>Rule</th><th>Jump numbers 1 and 2</th><th>Jump numbers 2 and 5</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>the small number left, the big number down</td><td>1 left, 2 down</td><td>2 left, 5 down</td></tr>
+      <tr><td><strong>B</strong></td><td>the big number left, the small number down</td><td>2 left, 1 down</td><td>5 left, 2 down</td></tr>
+      <tr><td><strong>C</strong></td><td>A and B together in one turn: add the two numbers, and go that far left and that far down</td><td>1 + 2 = 3, so 3 left, 3 down</td><td>2 + 5 = 7, so 7 left, 7 down</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>These three are the only jumps.</strong> The token never goes right or up. And a jump cannot be split up another way: with jump numbers 1 and 2, "3 down" or "3 left" is not a jump.</p>
+  <p>So "the game with jump numbers 2 and 5" means: the game whose three jumps are the last column of the table.</p>
+
+  <h2>3. Who wins?</h2>
   <p>There are no dice and nothing is hidden. So if both players play perfectly, the winner is decided by where the token starts. Every square is one of two kinds:</p>
   <ul>
     <li>a <strong>winning square</strong>: whoever has to move from here can win;</li>
     <li>a <strong>losing square</strong>: whoever has to move from here will lose.</li>
   </ul>
-  <p><strong>Example,</strong> with jumps A and B only. The token is on (3, 3): 3 across, 3 up. You can jump to (2, 1) or to (1, 2). Either way your opponent jumps to the corner (0, 0), and you are stuck. So (3, 3) is a losing square.</p>
+  <p>Two examples in the game with jump numbers 1 and 2. A square is written (across, up), so (4, 5) means 4 across and 5 up.</p>
+  <ul>
+    <li><strong>(3, 3) is a winning square.</strong> Use jump C, 3 left and 3 down. The token lands on the corner (0, 0), your opponent has no jump, and you win.</li>
+    <li><strong>(4, 5) is a losing square.</strong> Your three jumps lead to (3, 3), (2, 4) and (1, 2). From each of those your opponent has a jump after which you are stuck: from (3, 3) to (0, 0), from (2, 4) to (0, 3), from (1, 2) to (0, 0). Whatever you do, you lose.</li>
+  </ul>
 
-  <h2>3. Play it</h2>
-  <p>You go first, the computer goes second. <strong>Tap a blue-edged square to jump there.</strong></p>
+  <h2>4. Play it</h2>
+  <p>Here are three games to try. They differ only in their jump numbers, so each has its own three jumps, listed under the buttons. You go first, the computer goes second. <strong>Tap a blue-edged square to jump there.</strong></p>
   <div class="box">
     <div class="controls" role="group" aria-label="Choose a game">
-      <button class="preset" id="p1" data-a="1" data-b="2" data-g="2" aria-pressed="true">Two-jump · sizes 1, 2</button>
-      <button class="preset" id="p2" data-a="1" data-b="2" data-g="3" aria-pressed="false">Easy three-jump · sizes 1, 2</button>
-      <button class="preset" id="p3" data-a="1" data-b="3" data-g="3" aria-pressed="false">Hard three-jump · sizes 1, 3</button>
-      <button class="preset" id="p4" data-a="2" data-b="5" data-g="3" aria-pressed="false">Hardest three-jump · sizes 2, 5</button>
+      <button class="preset" id="p2" data-a="1" data-b="2" data-g="3" aria-pressed="true">Game with numbers 1 and 2</button>
+      <button class="preset" id="p3" data-a="1" data-b="3" data-g="3" aria-pressed="false">Game with numbers 1 and 3</button>
+      <button class="preset" id="p4" data-a="2" data-b="5" data-g="3" aria-pressed="false">Game with numbers 2 and 5</button>
     </div>
-    <p style="margin:.3rem 0 .4rem"><strong>What "easy" and "hard" mean here.</strong> They are not about how hard it is to win a round. A game is <strong>easy</strong> if there is a short rule that tells you who wins from <em>any</em> square, even one a million steps away, without filling in the board. A game is <strong>hard</strong> if the rule is long and messy, or if nobody has found one.</p>
     <p id="why" style="margin:.3rem 0 .7rem"></p>
     <p id="status" class="status" aria-live="polite"></p>
     <div class="boardwrap"><div id="board" role="grid" aria-label="Game board"></div></div>
@@ -168,122 +189,160 @@ table.cmp td, table.cmp th { vertical-align: top; }
       <button class="preset" id="again">New game</button>
       <button class="preset" id="reveal" aria-pressed="false">Show the answer</button>
     </div>
-    <div class="legend" id="legend" hidden>
-      <span><i class="sw" style="background:var(--v0)"></i>losing square for whoever must move (value 0)</span>
-      <span><i class="sw" style="background:var(--v1)"></i>1</span>
-      <span><i class="sw" style="background:var(--v2)"></i>2</span>
-      <span><i class="sw" style="background:var(--v3)"></i>3</span>
-      <span><i class="ring" style="box-shadow:0 0 0 3px var(--ok)"></i>the token's copy (see part 5)</span>
+    <div class="readkey" id="legend" hidden>
+      <p><strong>How to read the answer</strong></p>
+      <p><i class="sw" style="background:var(--v0)"></i><strong>Dark square (number 0) = losing square.</strong> If the token is here and it is your turn, you lose, as long as the other player makes no mistake.</p>
+      <p><i class="sw" style="background:var(--v1)"></i><i class="sw" style="background:var(--v2)"></i><i class="sw" style="background:var(--v3)"></i><strong>Coloured square (number 1, 2 or 3) = winning square.</strong> If the token is here and it is your turn, you can win.</p>
+      <p><strong>How to win:</strong> on your turn, jump onto a dark square. Then the other player is the one sitting on a losing square. From a coloured square there is always at least one dark square to jump to. From a dark square there is none.</p>
+      <p><strong>Why three colours?</strong> For playing on one board, the three colours all mean the same thing: winning. The number 1, 2 or 3 only matters if you play several boards at the same time.</p>
+      <p><i class="ring" style="box-shadow:0 0 0 3px var(--ok)"></i><strong>Green outline:</strong> a square further away that shows the same number as the token's square (explained in part 6).</p>
     </div>
     <p id="explain"></p>
   </div>
-  <p>The computer never loses a game it can win. Press <strong>Show the answer</strong> to see how: dark squares are losing squares. Always jump onto a dark square and your opponent is the one in trouble.</p>
-  <p>The other squares carry a number, 1, 2 or 3. Think of it as a finer score for winning squares. Losing squares have the number 0. These numbers are called <strong>values</strong>, and they are much harder to work out than just win or lose.</p>
+  <p>The computer never loses a game it can win. Press <strong>Show the answer</strong> to see how it does it: every square gets a colour and a number, and a short guide under the board says what they mean.</p>
+  <p>The numbers 0, 1, 2 and 3 on the squares are called <strong>values</strong>. They say more than just win or lose, and they are much harder to work out.</p>
 
-  <h2>4. The question</h2>
+  <h2>5. The question</h2>
   <p class="big">The grid never ends. Can you know the value of any square, even one a million steps away, without filling in the whole board?</p>
   <p>If you can, the game is <strong>solved</strong>.</p>
 
-  <h2>5. The trick: far-away squares are copies</h2>
-  <p>Here is a real board. The game uses jumps A, B, C with sizes 1 and 3. Every number was worked out by the rules, nothing else.</p>
+  <h2>6. The trick: the board repeats</h2>
+  <p>Here is the board for the game with jump numbers 1 and 3. The numbers look random. They are not.</p>
   <div class="box">
+    <p><strong>Tap a square near the bottom left.</strong> It turns red, and one or two other squares turn green. Look at their numbers.</p>
     <div class="boardwrap"><div class="mini" id="miniHard"></div></div>
-    <p><span class="dot r"></span>Look at the nine numbers in the red box. <span class="dot g"></span>Now look at the green box, which is 7 squares to the right and 13 squares up. <strong>The same nine numbers.</strong></p>
+    <p id="twinMsg" aria-live="polite"></p>
   </div>
-  <p>That is not luck. In this game, every square on or above the dashed line has an exact copy 7 right and 13 up. The dashed line, where across equals up, is called the <strong>diagonal</strong>.</p>
-  <p>So you never need the far-away part of the board. Any square up there is a copy of a copy of a copy of a square near the corner.</p>
-  <p><strong>Below the dashed line</strong> the board is a mirror image of the part above it. Fold along the dashed line and the two halves match.</p>
-  <p><strong>One catch.</strong> In a narrow stripe right next to the diagonal, this copying is not enough. The stripe has its own rule: its numbers repeat every 20 squares as you walk along the diagonal. Copying, mirroring and the stripe rule together reach every square on the board.</p>
+  <p>Try a few more. The numbers are the same every time. And the green squares are always in the same place: 7 right and 13 up from the red one, then 7 right and 13 up again.</p>
+  <p class="big">Go 7 right and 13 up, and you find the same number again.</p>
+  <p>It is like wallpaper, where one small pattern is printed over and over. Once you know a small piece of the board, you know all of it.</p>
+  <p>One limit. The board has a dashed line running up from the bottom-left corner, through the squares where across equals up. The rule holds on that line and everywhere above it. Below the line, the board is the same picture flipped over.</p>
 
-  <h2>6. Three kinds of game</h2>
-  <p>What kind of board you get depends on one number, the <strong>ratio</strong>: the big size divided by the small size. Sizes 1 and 3 have ratio 3. Sizes 2 and 5 have ratio 2.5.</p>
-  <div class="tablewrap"><table class="cmp">
-    <thead><tr><th>Ratio</th><th>Kind</th><th>Example</th><th>What the copying does</th></tr></thead>
-    <tbody>
-      <tr><td>1 to 2</td><td><strong>Easy</strong></td><td>sizes 1 and 2</td><td>Copying and mirroring cover the whole board. No stripe is left over.</td></tr>
-      <tr><td>3 to 4, 5 to 6, 7 to 8, …</td><td><strong>Hard</strong></td><td>sizes 1 and 3</td><td>Copying works on and above the diagonal. A stripe next to the diagonal is left over.</td></tr>
-      <tr><td>2 to 3, 4 to 5, 6 to 7, …</td><td><strong>Hardest</strong> (the in-between games)</td><td>sizes 2 and 5</td><td>Copying only starts a few squares above the diagonal, and the copies are far apart.</td></tr>
-    </tbody>
-  </table></div>
-  <p><strong>Why only the ratio matters.</strong> Double both sizes and you get the same game with every distance doubled: sizes 2 and 6 play exactly like sizes 1 and 3. We proved this.</p>
-  <p>The first change happens exactly at ratio 2, where the big size is double the small one. We can prove the easy rule works up to there and see it stop working after. We do not have a simple reason why 2 is the exact spot.</p>
-
-  <h2>7. The formula: where is the copy?</h2>
-  <p>Part 5 showed that a far-away square is a copy of a nearer one. The main thing we found is a recipe that says <strong>how far away the copy is</strong>, for every game.</p>
-  <p>Two building blocks. An <strong>A-step</strong> goes the small size to the right and the big size up. A <strong>B-step</strong> goes the big size to the right and the small size up.</p>
-  <div class="tablewrap"><table class="cmp">
-    <thead><tr><th>Kind of game</th><th>Recipe for the copy</th><th>Example</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Easy and hard</strong></td><td>Round the ratio up to the next even number. Take that many A-steps, then one B-step.</td><td>Sizes 1 and 3: ratio 3, so 4 A-steps and 1 B-step. That is <strong>7 right, 13 up</strong>.</td></tr>
-      <tr><td><strong>Hardest</strong> (in-between)</td><td>Many more steps. How many depends on both sizes; the exact rule is in the notes at the end.</td><td>Sizes 2 and 5: 6 A-steps and 2 B-steps. That is <strong>22 right, 34 up</strong>.</td></tr>
-    </tbody>
-  </table></div>
-  <p>At the ratios where one kind of game turns into the next (2, 3, 4, 5, …) the in-between recipe turns into the other recipe repeated a few times. So it is really one pattern, not two.</p>
-  <p><strong>What it is good for.</strong> Take sizes 1 and 3 and the square 707 across, 1313 up. Is it a winning square?</p>
+  <h2>7. Why that answers the question</h2>
+  <p>The question was: what is the number on a square very far away?</p>
+  <p class="big">Go 7 left and 13 down. The number stays the same. Keep going until you are near the corner.</p>
+  <p>Near the corner the numbers are quick to work out, so you have your answer.</p>
+  <p><strong>Example.</strong> Take the square 707 across and 1313 up. Is it a winning square or a losing square?</p>
   <ul>
-    <li><strong>Without the formula:</strong> fill in about 900,000 squares, one by one, from the corner outwards.</li>
-    <li><strong>With the formula:</strong> 707 is 101 × 7 and 1313 is 101 × 13. So stepping back by "7 left, 13 down" 101 times lands exactly on the corner. The corner is a losing square, so (707, 1313) is a losing square too. One division, done.</li>
+    <li><strong>The slow way:</strong> fill in about 900,000 squares, one by one, starting from the corner.</li>
+    <li><strong>The short way:</strong> 707 is 101 × 7, and 1313 is 101 × 13. So going "7 left, 13 down" 101 times lands exactly on the corner. The corner is a losing square. So (707, 1313) is a losing square too.</li>
   </ul>
-  <p>The stripe next to the diagonal follows from the same two numbers: it repeats after 7 + 13 = 20 squares for sizes 1 and 3, and after 22 + 34 = 56 squares for sizes 2 and 5.</p>
-  <p><span class="tagp pv">Proved</span> for all easy games, for all hard games with ratio up to 20, and for 12 of the hardest games. <span class="tagp ts">Tested</span> on 95 more of the hardest games, with no failure.</p>
 
-  <h2>8. What was known, and what we added</h2>
-  <p>Two labels are used below. <span class="tagp pv">Proved</span> means a computer checked every step, so it is certain. <span class="tagp ts">Tested</span> means it was right every time we tried, but there is no proof yet, so it could still be wrong.</p>
+  <h2>8. Where do 7 and 13 come from?</h2>
+  <p>From the jumps of the game. In this game, jump A is 1 left and 3 down, and jump B is 3 left and 1 down.</p>
+  <p class="big">Do jump A four times and jump B once. Count how far the token has gone.</p>
+  <ul>
+    <li>Left: 1 + 1 + 1 + 1 + 3 = 7.</li>
+    <li>Down: 3 + 3 + 3 + 3 + 1 = 13.</li>
+  </ul>
+  <p>So the rule can also be said like this: <strong>after the jumps A, A, A, A, B, the token is on a square with the same number as where it started.</strong></p>
+  <p>Written short, the recipe for this game is <strong>4 × A + B</strong>: four times jump A, plus one jump B.</p>
+
+  <h2>9. Two types of game: near-repeat and far-repeat</h2>
+  <p>In every game the same number comes back somewhere. What changes from game to game is <strong>how far away</strong>.</p>
+  <p>If it comes back close by, we call the game <strong>near-repeat</strong>. If it only comes back far away, we call the game <strong>far-repeat</strong>. Here are three games whose jump numbers are almost the same:</p>
   <div class="tablewrap"><table class="cmp">
-    <thead><tr><th>Game</th><th>Known before (2024 research paper)</th><th>What we added</th></tr></thead>
+    <thead><tr><th>Jump numbers</th><th>The same number comes back</th><th>Type</th></tr></thead>
     <tbody>
-      <tr><td><strong>Jumps A and B only</strong></td><td>Which squares are losing.</td><td><span class="tagp pv">Proved</span> The value of every square, for every pair of sizes.</td></tr>
-      <tr><td><strong>Jumps A, B, C, easy</strong></td><td>Which squares are losing.</td><td><span class="tagp pv">Proved</span> The value of every square, for every pair of sizes.</td></tr>
-      <tr><td><strong>Jumps A, B, C, hard</strong></td><td>Nothing proved. Two computer pictures, and a note that it looks more complicated.</td><td><span class="tagp pv">Proved</span> 72 of these games completely solved, including both games pictured in the 2024 paper. (45 are truly different; the other 27 are the same games with every distance doubled, tripled and so on.)<br><span class="tagp pv">Proved</span> <strong>Every</strong> game whose big size is 3 to 4 times the small size, all at once. The same for 5 to 6 times, 7 to 8 times, and so on up to 19 to 20 times. That is nine families, each with infinitely many games. (These proofs were checked by a different program, a solver called Z3, not by Lean.)<br><span class="tagp pv">Proved</span> A method that solves more of them by computer.<br><span class="tagp ts">Tested</span> One formula for the copy rule that fits every hard game (200 games tried, no failure).<br><span class="tagp ts">Tested</span> The five-pictures finding below.</td></tr>
+      <tr><td>2 and 4</td><td>8 right, 10 up</td><td><strong>near-repeat</strong></td></tr>
+      <tr><td>2 and 5</td><td>22 right, 34 up</td><td><strong>far-repeat</strong></td></tr>
+      <tr><td>2 and 6</td><td>14 right, 26 up</td><td><strong>near-repeat</strong></td></tr>
     </tbody>
   </table></div>
-  <p>60 of the solved games have a big size that is 3 to 4, 5 to 6, or 7 to 8 times the small size. The other 12 come from the ratios in between (2 to 3, 4 to 5, or 6 to 7 times). Those in-between games looked as if they had no copy rule. They do have one, but it only works a few squares above the diagonal, and the copies are much further apart. Sizes 2 and 5 is one of them.</p>
+  <p>The game in the middle is the odd one out: its repeat is much further away than the other two.</p>
+  <p>One number decides the type of a game. It is the <strong>ratio</strong>: the big jump number divided by the small one. For the three games above the ratios are 4 ÷ 2 = 2, then 5 ÷ 2 = 2.5, then 6 ÷ 2 = 3.</p>
+  <div class="box">
+    <svg viewBox="0 0 340 74" width="340" height="74" role="img" aria-label="A number line for the ratio, from 1 to 8, cut into bands one unit wide. The bands alternate: near, far, near, far, and so on, starting with near from 1 to 2."><rect class="r1" x="16" y="24" width="44" height="24"/><text class="g-txt" x="38" y="40" text-anchor="middle">near</text><rect class="r2" x="60" y="24" width="44" height="24"/><text class="g-txt" x="82" y="40" text-anchor="middle">far</text><rect class="r1" x="104" y="24" width="44" height="24"/><text class="g-txt" x="126" y="40" text-anchor="middle">near</text><rect class="r2" x="148" y="24" width="44" height="24"/><text class="g-txt" x="170" y="40" text-anchor="middle">far</text><rect class="r1" x="192" y="24" width="44" height="24"/><text class="g-txt" x="214" y="40" text-anchor="middle">near</text><rect class="r2" x="236" y="24" width="44" height="24"/><text class="g-txt" x="258" y="40" text-anchor="middle">far</text><rect class="r1" x="280" y="24" width="44" height="24"/><text class="g-txt" x="302" y="40" text-anchor="middle">near</text><path class="z-tick" d="M16 20V52M60 20V52M104 20V52M148 20V52M192 20V52M236 20V52M280 20V52M324 20V52"/><text class="g-mut" x="16" y="66" text-anchor="middle">1</text><text class="g-mut" x="60" y="66" text-anchor="middle">2</text><text class="g-mut" x="104" y="66" text-anchor="middle">3</text><text class="g-mut" x="148" y="66" text-anchor="middle">4</text><text class="g-mut" x="192" y="66" text-anchor="middle">5</text><text class="g-mut" x="236" y="66" text-anchor="middle">6</text><text class="g-mut" x="280" y="66" text-anchor="middle">7</text><text class="g-mut" x="324" y="66" text-anchor="middle">8</text><text class="g-mut" x="170" y="13" text-anchor="middle">ratio = big number ÷ small number</text><text class="g-mut" x="332" y="40" text-anchor="middle">…</text></svg>
+    <p><strong>What the picture shows.</strong> A line of all possible ratios, starting at 1. The line is cut at every whole number: 1, 2, 3, 4 and so on. Each piece between two cuts is called a <strong>band</strong>. So there is a band from 1 to 2, a band from 2 to 3, a band from 3 to 4, and it goes on forever.</p>
+    <p><strong>How to read it.</strong> Find your game's ratio on the line and see which band it is in. The word in that band, near or far, is the type of your game. The bands take turns: near, far, near, far. A ratio that is exactly a whole number counts as near.</p>
+  </div>
+  <p><strong>Why only the ratio matters.</strong> Double both jump numbers and you get the same game with every distance doubled. Jump numbers 2 and 6 play exactly like jump numbers 1 and 3.</p>
 
-  <h2>9. The surprise: endless games, five pictures</h2>
-  <p>Each pair of sizes is its own game, so you would expect each to have its own board. Here are three hard games.</p>
+  <h2>10. A recipe for every game</h2>
+  <p>In part 8 the recipe for one game was 4 × A + B. The main thing we found is a recipe like that for every game. Each type has its own.</p>
+  <div class="tablewrap"><table class="cmp">
+    <thead><tr><th>Type</th><th>Recipe</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Near-repeat</strong></td><td><strong>n × A + B</strong><br>where n is the ratio rounded up to the next even number.</td><td>Numbers 1 and 3: the ratio is 3, so n is 4. That gives 4 × A + B, which is <strong>7 right, 13 up</strong>.<br>Numbers 1 and 2: the ratio is 2, so n is 2. That gives 2 × A + B, which is <strong>4 right, 5 up</strong>.</td></tr>
+      <tr><td><strong>Far-repeat</strong></td><td><strong>k × A + s × B</strong><br>where s is the small jump number, and k is found in two steps.<br>Step 1: take the even number just below the ratio and halve it. Call the result m.<br>Step 2: k = 2 × (big number − m × small number).</td><td>Numbers 2 and 5: the ratio is 2.5. The even number just below is 2, so m is 1. Then k = 2 × (5 − 1 × 2) = 6, and s is 2. That gives 6 × A + 2 × B, which is <strong>22 right, 34 up</strong>.<br>Numbers 2 and 9: the ratio is 4.5. The even number just below is 4, so m is 2. Then k = 2 × (9 − 2 × 2) = 10. That gives 10 × A + 2 × B, which is <strong>38 right, 94 up</strong>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The two recipes are different formulas, but they fit together: at the exact ratio where a far band meets a near band, the far recipe gives the near recipe done several times over.</p>
+  <p><strong>What was known.</strong> A 2024 research paper had the recipe for games with ratio up to 2. For every game with a bigger ratio it showed pictures and gave no rule. As far as we can tell, the recipes for those games are new.</p>
+
+  <h2>11. Could there be a third type?</h2>
+  <p>Every game has a ratio, and every ratio lands in a near band or a far band. So every game has a recipe.</p>
+  <p>But a recipe is only a claim until it is proved. The real question is: <strong>does every game obey its recipe?</strong> Two words are needed for the answer.</p>
+  <ul>
+    <li><strong>Proved</strong> means a computer program has checked every step of the reasoning, so it is certain.</li>
+    <li><strong>Tested</strong> means it came out right every time we tried it. Nobody has shown that it must always come out right, so it could still be wrong.</li>
+  </ul>
+  <div class="tablewrap"><table class="cmp">
+    <thead><tr><th>Games</th><th>Does the recipe hold?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Small jump number 1, any big number</strong></td><td><strong>Yes, proved.</strong> One proof for all of these games at once, whatever the ratio.</td></tr>
+      <tr><td><strong>Near-repeat, ratio up to 28</strong></td><td><strong>Yes, proved.</strong> For every pair of jump numbers, however big.</td></tr>
+      <tr><td><strong>Near-repeat, ratio above 28</strong></td><td><strong>Proved for 870 games, one game at a time,</strong> with ratios up to 200. Not proved for all.</td></tr>
+      <tr><td><strong>Far-repeat</strong></td><td><strong>Proved for 862 games, one game at a time.</strong> Not proved for all.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>How one game is proved.</strong> One of our proved theorems says: if the rule holds on a certain finite piece of the board, it holds on the whole endless board. So for a single game, a program works out that piece and checks it. That settles the game for good.</p>
+  <p><strong>The first row is the new kind of result.</strong> Every other proof here stops at some ratio or covers one game. This one covers every game whose small jump number is 1: numbers 1 and 3, 1 and 4, 1 and 1,000, and so on without end. Their ratios are 3, 4, 1,000, so it reaches every band on the ratio line. It also settles every game whose big number is an exact multiple of the small one, such as 3 and 12, because that is the game 1 and 4 with every distance tripled.</p>
+  <p><strong>How it was done.</strong> For these games we found one description of the board that works for every big number: one to two hundred rules that look at a square's position counted in steps of the big number. A solver then checked that description against the rules of the game for all big numbers at once.</p>
+  <p><strong>The answer so far.</strong> We went looking for a game that breaks its recipe, in more than 1,700 single games and in the endless families above. We found none. But for games with small jump number 2 or more and a large ratio, and for far-repeat games in general, there is still no proof for all games at once. A game there that fits neither recipe cannot be ruled out. It would be a third type.</p>
+  <p><strong>Why we expect there is none.</strong> The recipe changes in a steady way from band to band: n is 2, then 4, then 6, then 8. And at the exact ratios where a far band meets a near band, the far recipe turns into the near recipe done several times over, so the two fit together. A pattern that steady rarely breaks. But "rarely" is not "never", so this stays on the list of things still unknown.</p>
+
+  <h2>12. A bonus surprise: different games, same board</h2>
+  <p>You can pick any two jump numbers, so there are endless games. You would expect endless different boards. Here are three boards drawn small, one coloured dot per square.</p>
   <div class="box">
     <div class="pics">
-      <figure><canvas id="pc1" width="180" height="180"></canvas><span>Sizes 5 and 17</span></figure>
-      <figure><canvas id="pc2" width="180" height="180"></canvas><span>Sizes 7 and 24</span></figure>
-      <figure><canvas id="pc3" width="180" height="180"></canvas><span>Sizes 5 and 19</span></figure>
+      <figure><canvas id="pc1" width="180" height="180"></canvas><span>Jump numbers 5 and 17</span></figure>
+      <figure><canvas id="pc2" width="180" height="180"></canvas><span>Jump numbers 7 and 24</span></figure>
+      <figure><canvas id="pc3" width="180" height="180"></canvas><span>Jump numbers 5 and 19</span></figure>
     </div>
-    <p>Each picture shows the corner of a board, one coloured dot per square. The first two are different games, yet they are the same picture, slightly stretched. The third is a different picture.</p>
+    <p>The first two are different games, but the boards show <strong>the same pattern</strong>, with the pieces stretched a little. The third board is clearly a different pattern.</p>
   </div>
-  <p>What decides the picture is the <strong>ratio</strong>: the big size divided by the small size. 17 ÷ 5 = 3.4 and 24 ÷ 7 = 3.43 are close, so those two games match. 19 ÷ 5 = 3.8 is further away.</p>
+  <p>The reason is the ratio again. 17 ÷ 5 is 3.4 and 24 ÷ 7 is about 3.43. Almost the same ratio, so the same pattern. 19 ÷ 5 is 3.8, which is further away, so a different pattern.</p>
+  <p class="big">For all the endless games with ratio between 3 and 4, there are only five patterns.</p>
   <div class="box">
-    <svg viewBox="0 0 340 86" width="340" height="86" role="img" aria-label="A number line from 3 to 4 cut into five coloured pieces at 3.25, 3.33, 3.5 and 3.67. Each piece is one board layout.">
+    <svg viewBox="0 0 340 86" width="340" height="86" role="img" aria-label="A number line from 3 to 4 cut into five coloured pieces at 3.25, 3.33, 3.5 and 3.67. Each piece is one board pattern.">
       <rect class="r1" x="20" y="24" width="75" height="22"/><rect class="r2" x="95" y="24" width="25" height="22"/><rect class="r3" x="120" y="24" width="50" height="22"/><rect class="r4" x="170" y="24" width="50" height="22"/><rect class="r5" x="220" y="24" width="100" height="22"/>
       <text class="g-txt" x="57" y="40" text-anchor="middle">1</text><text class="g-txt" x="107" y="40" text-anchor="middle">2</text><text class="g-txt" x="145" y="40" text-anchor="middle">3</text><text class="g-txt" x="195" y="40" text-anchor="middle">4</text><text class="g-txt" x="270" y="40" text-anchor="middle">5</text>
       <path class="z-tick" d="M20 20V52M95 20V52M120 20V52M170 20V52M220 20V52M320 20V52"/>
       <text class="g-mut" x="20" y="66" text-anchor="middle">3</text><text class="g-mut" x="91" y="66" text-anchor="middle">3.25</text><text class="g-mut" x="124" y="80" text-anchor="middle">3.33</text><text class="g-mut" x="170" y="66" text-anchor="middle">3.5</text><text class="g-mut" x="220" y="80" text-anchor="middle">3.67</text><text class="g-mut" x="320" y="66" text-anchor="middle">4</text>
-      <text class="g-mut" x="170" y="13" text-anchor="middle">ratio = big size ÷ small size</text>
+      <text class="g-mut" x="170" y="13" text-anchor="middle">ratio = big number ÷ small number</text>
     </svg>
-    <p>For every game with ratio between 3 and 4, find the ratio on this line. The piece it lands in tells you which of five pictures the board is.</p>
+    <p><strong>How to read it.</strong> Work out the ratio of your game and find it on the line. The numbered piece it lands in is the pattern your board has. The first two boards above have ratios 3.4 and 3.43, so both land in piece 3. The third has ratio 3.8 and lands in piece 5.</p>
   </div>
-  <p><span class="tagp pv">Proved</span> We first worked out the five pictures from 108 games and used them to predict 33 bigger games we had never computed. All 33 came out exactly right. Later a solver program checked the five pictures for every possible pair of sizes with ratio between 3 and 4, so this is no longer a guess.</p>
-  <p><span class="tagp pv">Proved</span> We did prove why two games can share a picture at all: a board only depends on how the two sizes compare with each other, not on how big they are.</p>
+  <p><strong>This is proved, not just observed.</strong> A computer program checked it for every possible game with ratio between 3 and 4, not only the three drawn here.</p>
 
-  <h2>10. Why "tested" findings still count</h2>
-  <ul>
-    <li><strong>They made a risky prediction and got it right.</strong> If the five-pictures idea were wrong, some of those 33 unseen boards would almost surely have come out different. That finding has since been proved.</li>
-    <li><strong>They tell the next person exactly what to prove.</strong> Before, the hard games were "complicated pictures". Now there is a short, exact list of statements waiting for a proof.</li>
-  </ul>
-  <p>But tested is not proved. One of our own early formulas passed every test on the easy sizes and then failed on all 1,260 harder ones we tried. Only a proof rules out that kind of surprise.</p>
+  <h2>13. What was known, and what we added</h2>
+  <p>The labels <span class="tagp pv">Proved</span> and <span class="tagp ts">Tested</span> mean what they meant in part 11: checked step by step and certain, or right every time we tried but not certain.</p>
+  <div class="tablewrap"><table class="cmp">
+    <thead><tr><th>Game</th><th>Known before (a 2024 research paper)</th><th>What we added</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A simpler version: only jumps A and B allowed</strong></td><td>Which squares are losing.</td><td><span class="tagp pv">Proved</span> The value of every square, for every pair of jump numbers.</td></tr>
+      <tr><td><strong>Games with ratio up to 2</strong></td><td>Which squares are losing.</td><td><span class="tagp pv">Proved</span> The value of every square, for every pair of jump numbers.</td></tr>
+      <tr><td><strong>Games with ratio above 2</strong></td><td>No rule. Two computer pictures, and a note that they look complicated.</td><td><span class="tagp pv">Proved</span> 72 games solved completely, including both games pictured in the 2024 paper.<br><span class="tagp pv">Proved</span> Every game whose small jump number is 1, for every ratio.<br><span class="tagp pv">Proved</span> Every near-repeat game with ratio up to 28, however big the jump numbers.<br><span class="tagp pv">Proved</span> One game at a time: 870 more near-repeat games, with ratios up to 200, and 862 far-repeat games.<br><span class="tagp ts">Tested</span> Not yet proved: the recipe for near-repeat games with small jump number 2 or more and ratio above 28, and for far-repeat games in general. No game has broken it; these are proved only one game at a time so far.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Why "tested" is not enough: one of our own early formulas passed every test on games with ratio up to 2 and then failed on all 1,260 games with a bigger ratio that we tried. Only a proof rules out that kind of surprise.</p>
 
-  <h2>11. Does this matter?</h2>
+  <h2>14. Does this matter?</h2>
   <ul>
     <li><strong>Not for daily life.</strong> It is a puzzle in pure mathematics. It does not help build or cure anything.</li>
-    <li><strong>It answers something researchers left open.</strong> No hard game was solved before. Now 72 are, plus nine whole families of them.</li>
-    <li><strong>It found hidden order.</strong> Boards that looked endless and messy follow one copy recipe, and for ratio 3 to 4 they come down to five pictures.</li>
-    <li><strong>How it was done is new.</strong> An AI system and one person did the computing, guessing and proving in one day, and a separate program checked every proof.</li>
+    <li><strong>It answers something researchers left open.</strong> No game with ratio above 2 had been solved before. Now more than 1,700 are, plus every near-repeat game with ratio up to 28, plus every game whose small jump number is 1.</li>
+    <li><strong>It found hidden order.</strong> Boards that looked endless and messy repeat, and one recipe says how.</li>
+    <li><strong>How it was done is new.</strong> An AI system and one person did the computing, guessing and proving in two days, and separate programs checked every proof.</li>
   </ul>
   <p>It is not a famous problem and there is no prize. It is a small, real piece of new mathematics, carefully checked.</p>
 
-  <h2>12. Still unknown</h2>
+  <h2>15. Still unknown</h2>
   <ul>
-    <li>One proof that covers all hard games at once. Today nine whole ranges of ratios (3 to 4, 5 to 6, up to 19 to 20) are each proved in one go. Ranges beyond 20, and the in-between ranges, are solved one game at a time.</li>
-    <li>Why the in-between games (ratio between 2 and 3, 4 and 5, or 6 and 7) need a gap above the diagonal before the copy rule works, and why their copies are so far apart.</li>
-    <li>Whether experts agree it is new. We searched the research and found nothing like it, but no expert has checked yet.</li>
+    <li><strong>Near-repeat games with ratio above 28 and small jump number 2 or more.</strong> Proved for 870 separate games, not for all. The proof for small jump number 1 covers every ratio; whether the same idea works for 2, 3 and so on is not known yet.</li>
+    <li><strong>A proof of the recipe for all far-repeat games.</strong> It is proved for 862 separate games, not for all.</li>
+    <li><strong>Why things change at ratio 2.</strong> Up to ratio 2 the repeat covers the whole board. Above it, a thin strip along the dashed line is left over and needs a second rule. We can prove that. We do not have a simple reason why 2 is the exact spot.</li>
+    <li><strong>Whether experts agree it is new.</strong> We searched the research and found nothing like it, but no expert has checked yet.</li>
   </ul>
 
   <h2>For the curious: exact rules and numbers</h2>
@@ -295,9 +354,23 @@ table.cmp td, table.cmp th { vertical-align: top; }
       <p>3. We tried to break each rule on much bigger boards. The wrong ones failed.</p>
       <p>4. We proved what survived in a language called Lean, where a computer checks every step. We also gave it a table with one wrong number on purpose, and it refused it.</p>
       <p>5. We read what others had done, to say honestly what was already known.</p>
+      <p><strong>Three different checkers.</strong> The general rules and 72 of the solved games were checked by Lean, the strictest checker. Two results were checked by a solver called Z3: "every near-repeat game with ratio up to 28", and "every game with small jump number 1". The other games proved one at a time (870 near-repeat and 862 far-repeat) were checked by a short Python program that works out the finite piece of the board named in our Lean theorem. Only the first group is at Lean level.</p>
+      <p><strong>The proof for small jump number 1.</strong> Write a square's position in "digits": how many whole steps of the big number fit, and what is left over. In those digits the board is the same for every big number: 96 rules when the big number is even, 174 when it is odd. Each rule is a simple comparison between digits. Because the jumps change the digits in a fixed way, checking the rules of the game becomes a problem the solver can settle for all big numbers at once. As a cross-check, the description was compared with the real board on every square for sixteen sizes up to 67, about 200 million squares, with no difference.</p>
+      <p><strong>The five patterns.</strong> We first worked them out from 108 games and used them to predict 33 bigger games we had never computed. All 33 came out exactly right. Only afterwards did the solver check them for every game with ratio between 3 and 4.</p>
+      <p><strong>Where one kind of game turns into the next</strong> (ratios 2, 3, 4, 5, …), the far-repeat recipe turns into the near-repeat recipe repeated a few times. So it is really one pattern, not two.</p>
+      <p><strong>The stripe next to the diagonal</strong> repeats after 7 + 13 = 20 squares for jump numbers 1 and 3, and after 22 + 34 = 56 squares for jump numbers 2 and 5: the two numbers of the repeat, added.</p>
     </div>
   </details>
-  <p>In these notes <span class="m">a</span> is the small size and <span class="m">b</span> is the big size.</p>
+  <details>
+    <summary>The small print of the repeat rule</summary>
+    <div>
+      <p>The dashed line on the board, where across equals up, is called the <strong>diagonal</strong>.</p>
+      <p><strong>Where the rule holds.</strong> "7 right and 13 up shows the same number" holds for every square on or above the diagonal. Below the diagonal the board is a mirror image: square (5, 2) shows the same number as square (2, 5).</p>
+      <p><strong>The thin strip.</strong> Going "7 left and 13 down" moves a square closer to the diagonal. A square that is already almost on the diagonal cannot do it without crossing over. For those squares there is a second rule: along the diagonal, the numbers come back every 20 squares. The first rule, the mirror and this second rule together reach every square on the board.</p>
+      <p><strong>In jumps.</strong> "After A, A, A, A, B the token is on a square with the same number" is true whenever the token ends on or above the diagonal.</p>
+    </div>
+  </details>
+  <p>In these notes <span class="m">a</span> is the small number and <span class="m">b</span> is the big number.</p>
   <details>
     <summary>How the value of a square is defined</summary>
     <div>
@@ -306,7 +379,7 @@ table.cmp td, table.cmp th { vertical-align: top; }
     </div>
   </details>
   <details>
-    <summary>The rule for the two-jump game</summary>
+    <summary>The rule for the simpler version (only jumps A and B)</summary>
     <div>
       <ol>
         <li>Subtract <span class="m">a + b</span> from both coordinates as many times as you can without going below 0.</li>
@@ -318,7 +391,7 @@ table.cmp td, table.cmp th { vertical-align: top; }
     </div>
   </details>
   <details>
-    <summary>The rule for the easy three-jump game</summary>
+    <summary>The rule for games with ratio up to 2</summary>
     <div>
       <p><strong>Shift.</strong> For any square on or above the diagonal, or below it by at most <span class="m">2(b − a)</span>, moving <span class="m">2a + b</span> right and <span class="m">a + 2b</span> up keeps the value. The mirror image holds below the diagonal.</p>
       <p><strong>Corner.</strong> Where that shift no longer fits, the value counts how many of these are possible: one A or B jump; two jumps in a row; three equal jumps in a row.</p>
@@ -326,27 +399,28 @@ table.cmp td, table.cmp th { vertical-align: top; }
     </div>
   </details>
   <details>
-    <summary>The exact statements proved for the 60 hard three-jump games</summary>
+    <summary>The exact statements proved for games with ratio above 2</summary>
     <div>
       <p>These are the games with <span class="m">a ≤ 5</span> where <span class="m">b</span> lies between an odd multiple of <span class="m">a</span> and the next even multiple, such as <span class="m">3a ≤ b ≤ 4a</span>. Write <span class="m">m</span> for half of that even multiple.</p>
       <p><strong>Shift.</strong> On or above the diagonal, moving <span class="m">2ma + b</span> right and <span class="m">2mb + a</span> up keeps the value.</p>
       <p><strong>Band.</strong> Within <span class="m">(2m − 1)(b − a)</span> of the diagonal, the values repeat along the diagonal every <span class="m">(2m + 1)(a + b)</span> squares.</p>
       <p>A general theorem, proved for all <span class="m">a ≤ b</span>, says these two statements hold everywhere once they hold on a specific finite region. Lean then checked that region itself for each of the 60 games.</p>
-      <p><strong>The 12 in-between games.</strong> When <span class="m">b</span> lies between an even multiple of <span class="m">a</span> and the next odd multiple, such as <span class="m">2a &lt; b &lt; 3a</span>, write <span class="m">m</span> for half of that even multiple. The shift is then <span class="m">2(b − ma)</span> A-jumps plus <span class="m">a</span> B-jumps, read backwards. It keeps the value for every square at least <span class="m">D</span> above the diagonal, where <span class="m">D</span> is a small number that depends on the game (2 for sizes 2 and 5). The band next to the diagonal repeats every <span class="m">(a + b)(2b − (2m − 1)a)</span> squares. Proved in Lean for 12 games; tested on 95 with no failure.</p>
+      <p><strong>The 12 far-repeat games.</strong> When <span class="m">b</span> lies between an even multiple of <span class="m">a</span> and the next odd multiple, such as <span class="m">2a &lt; b &lt; 3a</span>, write <span class="m">m</span> for half of that even multiple. The shift is then <span class="m">2(b − ma)</span> A-jumps plus <span class="m">a</span> B-jumps, read backwards. It keeps the value for every square at least <span class="m">D</span> above the diagonal, where <span class="m">D</span> is a small number that depends on the game (2 for jump numbers 2 and 5). The band next to the diagonal repeats every <span class="m">(a + b)(2b − (2m − 1)a)</span> squares. Proved in Lean for 12 games, and by a separate program for 862 games in all.</p>
     </div>
   </details>
   <details>
     <summary>The numbers</summary>
     <div class="tablewrap"><table>
-      <thead><tr><th>What</th><th>Size</th><th>Outcome</th></tr></thead>
+      <thead><tr><th>What</th><th>How many</th><th>Outcome</th></tr></thead>
       <tbody>
         <tr><td>Test of the A, B rule</td><td class="num">1,755 games; 667,597,889 squares</td><td>0 mismatches</td></tr>
         <tr><td>Test of the rule for any two jumps</td><td class="num">1,176 games in 2-D, 400 in 3-D</td><td>0 mismatches</td></tr>
         <tr><td>Test of the b ≤ 2a rules</td><td class="num">230 games</td><td>0 failures</td></tr>
         <tr><td>Test of the b &gt; 2a rules</td><td class="num">105 games; over 100 million squares</td><td>0 failures</td></tr>
-        <tr><td>Test of the rule for the in-between games</td><td class="num">95 games</td><td>0 failures</td></tr>
+        <tr><td>Far-repeat games proved one at a time</td><td class="num">862 games, jump numbers up to 25 and 163</td><td>0 failures</td></tr>
+        <tr><td>Near-repeat games with ratio 21 to 200 proved one at a time</td><td class="num">870 games</td><td>0 failures</td></tr>
         <tr><td>Five board layouts, ratio between 3 and 4</td><td class="num">166 games give 5 layouts; built from 108, predicted 33 new</td><td>33 of 33 exact</td></tr>
-        <tr><td>Games with b &gt; 2a solved in Lean</td><td class="num">72 (60 + 12 in-between)</td><td>all accepted</td></tr>
+        <tr><td>Games with b &gt; 2a solved in Lean</td><td class="num">72 (60 near-repeat, 12 far-repeat)</td><td>all accepted</td></tr>
         <tr><td>Lean proofs</td><td class="num">about 2,800 lines, plus one table per solved game</td><td>all accepted</td></tr>
       </tbody>
     </table></div>
@@ -354,13 +428,13 @@ table.cmp td, table.cmp th { vertical-align: top; }
   <details>
     <summary>Earlier research this builds on</summary>
     <div>
-      <p>Larsson, Saha and Yokoo (2024) found the losing squares for all two-jump games and, for A, B, C with <span class="m">b ≤ 2a</span>, described them using the same shift. They note that <span class="m">b &gt; 2a</span> is more complex and show pictures.</p>
-      <p>Danai, Ellis and Thanatipanonda (2026) proved that shifting by <span class="m">(a + b, a + b)</span> keeps the value in two-jump games, which our A, B rule uses.</p>
+      <p>Larsson, Saha and Yokoo (2024) found the losing squares for the simpler version with only jumps A and B and, for A, B, C with <span class="m">b ≤ 2a</span>, described them using the same shift. They note that <span class="m">b &gt; 2a</span> is more complex and show pictures.</p>
+      <p>Danai, Ellis and Thanatipanonda (2026) proved that shifting by <span class="m">(a + b, a + b)</span> keeps the value in the simpler version, which our rule for it uses.</p>
       <p>Larsson and Manabe (2026) solved a one-row version of the A, B, C game. Far from the diagonal, our board agrees with it.</p>
     </div>
   </details>
 
-  <footer>The board on this page is computed in your browser from the rules of the game alone. Test counts and proof results are from the project's own runs, 23 November 2026.</footer>
+  <footer>The board on this page is computed in your browser from the rules of the game alone. Test counts and proof results are from the project's own runs, 23 and 24 November 2026.</footer>
 </main>
 
 
@@ -384,7 +458,7 @@ table.cmp td, table.cmp th { vertical-align: top; }
   }
 
   /* ---------- the playable board ---------- */
-  var N = 20, a = 1, b = 2, g = 2, G = null, tok = [5, 4], show = false, over = false, busy = false;
+  var N = 20, a = 1, b = 2, g = 3, G = null, tok = [5, 4], show = false, over = false, busy = false;
   var board = document.getElementById('board'), explain = document.getElementById('explain'), status = document.getElementById('status');
   var legend = document.getElementById('legend'), revealBtn = document.getElementById('reveal');
   var presets = Array.prototype.slice.call(document.querySelectorAll('button.preset[data-a]'));
@@ -422,12 +496,16 @@ table.cmp td, table.cmp th { vertical-align: top; }
     cell(tok[0], tok[1]).classList.add('tok');
     var t = '';
     if (show) {
-      var v0 = G[tok[0]][tok[1]];
-      t = 'The token is on (' + tok[0] + ', ' + tok[1] + '). This is a ' + (v0 === 0 ? 'losing' : 'winning') + ' square for whoever must move. Its value is ' + v0 + '.';
+      var v0 = G[tok[0]][tok[1]], all = options(tok[0], tok[1]);
+      var dark = all.filter(function (o) { return G[o[0]][o[1]] === 0; }).map(function (o) { return '(' + o[0] + ', ' + o[1] + ')'; });
+      t = 'The token is on (' + tok[0] + ', ' + tok[1] + '). ';
+      if (!all.length) t += 'No jump fits from here, so whoever has to move has lost.';
+      else if (v0 === 0) t += 'This is a dark square, so whoever has to move from here will lose: every square the token can jump to is coloured, which is a winning square for the other player.';
+      else t += 'This is a coloured square (number ' + v0 + '), so whoever has to move from here can win. The winning jump is onto the dark square ' + dark.join(' or ') + '.';
       var s = shift(tok[0], tok[1]);
       if (s) { var tx = tok[0] + s[0], ty = tok[1] + s[1];
-        if (tx < N && ty < N) { cell(tx, ty).classList.add('twin'); t += ' Its copy, outlined in green at (' + tx + ', ' + ty + '), has the same value.'; } }
-      else if (g === 3 && b > 2 * a && Math.ceil(b / (2 * a)) * 2 * a - b > a) t += ' In this game the copy of a square is far away, off this small board.';
+        if (tx < N && ty < N) { cell(tx, ty).classList.add('twin'); t += ' The square outlined in green, (' + tx + ', ' + ty + '), shows the same number (see part 6).'; } }
+      else if (g === 3 && b > 2 * a && Math.ceil(b / (2 * a)) * 2 * a - b > a) t += ' In this game the square that shows the same number is far away, off this small board (see part 9).';
     } else t = 'Tap any other square to put the token there and start again.';
     explain.textContent = t;
   }
@@ -469,31 +547,43 @@ table.cmp td, table.cmp th { vertical-align: top; }
     show = !show; revealBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
     revealBtn.textContent = show ? 'Hide the answer' : 'Show the answer'; legend.hidden = !show; paint(); });
   var WHY = {
-    p1: '<strong>The two jumps allowed:</strong> (A) 1 square left and 2 squares down, or (B) 2 squares left and 1 square down. That is what "sizes 1, 2" means. <strong>Why a short rule exists:</strong> with just two jumps, the numbers repeat every 3 squares along the diagonal, and one short rule gives the number on every square.',
-    p2: '<strong>The three jumps allowed:</strong> (A) 1 left and 2 down, (B) 2 left and 1 down, and a new one, (C) 3 left and 3 down. Jump C is simply A and B done together in one turn. <strong>Why a short rule still exists:</strong> the big size (2) is not more than double the small size (1). When that is true, one small corner piece of the board is copied again and again, and the copies cover the whole board. Press <strong>Show the answer</strong>: you will see neat stripes that repeat every 9 squares along the diagonal.',
-    p3: '<strong>The three jumps allowed:</strong> (A) 1 left and 3 down, (B) 3 left and 1 down, (C) 4 left and 4 down, which is A and B together. The sizes are now 1 and 3, so the big size is <strong>more than double</strong> the small size. <strong>Why the rule gets long and messy:</strong> the corner piece is still copied, but the copies no longer meet in the middle. A stripe along the diagonal is left uncovered, and the numbers in it follow a different rule that has to be found separately. Press <strong>Show the answer</strong>: the neat stripes break up near the diagonal. We solved this game: the leftover stripe repeats every 20 squares. Nobody has a short reason why "double" is the exact tipping point.',
-    p4: '<strong>The three jumps allowed:</strong> (A) 2 left and 5 down, (B) 5 left and 2 down, (C) 7 left and 7 down, which is A and B together. The sizes are 2 and 5, so again the big size is more than double the small one. <strong>Why this was the hardest kind:</strong> at first this game seemed to have no copying rule at all. It has one, but it is hidden. Copies sit far apart, 22 squares right and 34 up, and the rule only works for squares at least 2 above the diagonal. The stripe left over next to the diagonal repeats every 56 squares. We found the rule by trying every possible jump on a computer, and then proved it. On this small board the copies are off the edge, so you cannot see them here.'
+    p2: '<strong>The three jumps in this game:</strong> A = 1 left and 2 down. B = 2 left and 1 down. C = A and B together, so 1 + 2 = 3 left and 3 down.',
+    p3: '<strong>The three jumps in this game:</strong> A = 1 left and 3 down. B = 3 left and 1 down. C = A and B together, so 1 + 3 = 4 left and 4 down.',
+    p4: '<strong>The three jumps in this game:</strong> A = 2 left and 5 down. B = 5 left and 2 down. C = A and B together, so 2 + 5 = 7 left and 7 down.'
   };
   function setWhy(id) { document.getElementById('why').innerHTML = WHY[id] || ''; }
-  setWhy('p1'); build(); newGame(5, 4);
+  setWhy('p2'); build(); start();
 
-  /* ---------- part 5: a real board with two matching boxes ---------- */
+  /* ---------- part 6: tap a square, see its twin (7 right, 13 up) ---------- */
   (function () {
-    var el = document.getElementById('miniHard'); if (!el) return;
-    var W = 16, H = 23, T = table(1, 3, 3, W, H), html = '';
-    function inBox(x, y, bx, by) { return x >= bx && x < bx + 3 && y >= by && y < by + 3; }
-    el.style.gridTemplateColumns = 'repeat(' + W + ', 1.12rem)';
-    for (var y = H - 1; y >= 0; y--) for (var x = 0; x < W; x++) {
-      var cls = 'mc v' + T[x][y];
-      if (x === y) cls += ' dg';
-      if (inBox(x, y, 4, 6)) cls += ' bxr';
-      if (inBox(x, y, 11, 19)) cls += ' bxg';
-      html += '<div class="' + cls + '">' + T[x][y] + '</div>';
-    }
+    var el = document.getElementById('miniHard'), msg = document.getElementById('twinMsg'); if (!el) return;
+    var W = 24, H = 36, DX = 7, DY = 13, T = table(1, 3, 3, W, H), html = '';
+    el.style.gridTemplateColumns = 'repeat(' + W + ', var(--mcs))';
+    for (var y = H - 1; y >= 0; y--) for (var x = 0; x < W; x++)
+      html += '<button class="mc v' + T[x][y] + (x === y ? ' dg' : '') + '" id="m' + x + '_' + y + '" data-x="' + x + '" data-y="' + y + '" aria-label="square ' + x + ', ' + y + ', number ' + T[x][y] + '">' + T[x][y] + '</button>';
     el.innerHTML = html;
+    function mc(x, y) { return document.getElementById('m' + x + '_' + y); }
+    function clear() { Array.prototype.forEach.call(el.querySelectorAll('.bxr, .bxg'), function (c) { c.classList.remove('bxr'); c.classList.remove('bxg'); }); }
+    function pair(x, y) {            // (x, y) on or above the dashed line; mark it red and every repeat on the board green
+      clear(); mc(x, y).classList.add('bxr');
+      var n = 0, gx = x + DX, gy = y + DY;
+      while (gx < W && gy < H) { mc(gx, gy).classList.add('bxg'); n++; gx += DX; gy += DY; }
+      msg.textContent = 'Red square: ' + T[x][y] + '. Green square' + (n > 1 ? 's: ' + T[x][y] + ' and ' + T[x][y] : ': ' + T[x][y]) + '. The same number. ' +
+        (n > 1 ? 'Each green square is 7 right and 13 up from the square before it.' : 'The green square is 7 right and 13 up from the red one.');
+    }
+    function pick(x, y) {
+      if (y >= x) {
+        while (x >= DX && y >= DY && y - DY >= x - DX) { x -= DX; y -= DY; }      // tapped a green one: go back to its first square
+        if (x + DX < W && y + DY < H) return pair(x, y);
+      }
+      clear(); mc(x, y).classList.add('bxr');
+      msg.textContent = 'The matching square for this one is off this small board. Tap a square near the bottom left, above the dashed line.';
+    }
+    el.addEventListener('click', function (e) { var c = e.target.closest('.mc'); if (c) pick(+c.dataset.x, +c.dataset.y); });
+    pick(4, 6);
   })();
 
-  /* ---------- part 9: three boards drawn as pictures ---------- */
+  /* ---------- part 10: three boards drawn as pictures ---------- */
   function picture(id, pa, pb) {
     var cv = document.getElementById(id); if (!cv || !cv.getContext) return;
     var L = 6 * (pa + pb), T = table(pa, pb, 3, L, L), ctx = cv.getContext('2d'), k = cv.width / L;

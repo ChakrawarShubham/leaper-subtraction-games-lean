@@ -1,0 +1,7 @@
+b=8: window 122 x 193, 23546 squares, candidate differs from the true table on 0
+b=10: window 172 x 301, 51772 squares, candidate differs from the true table on 0
+b=16: window 370 x 769, 284530 squares, candidate differs from the true table on 0
+b=26: window 860 x 2029, 1744940 squares, candidate differs from the true table on 0
+b=34: window 1396 x 3469, 4842724 squares, candidate differs from the true table on 0
+b=50: window 2852 x 7501, 21392852 squares, candidate differs from the true table on 0
+b=64: window 4546 x 12289, 55865794 squares, candidate differs from the true table on 0

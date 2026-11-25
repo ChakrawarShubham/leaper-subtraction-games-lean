@@ -166,3 +166,55 @@ Tested on large tables with no counterexample, and stated as conjectures in `con
 - For `T(a,b)` with `b > 2a`, the 2024 paper shows pictures of `(1,5)` and `(2,5)` and proves nothing. We found no proved
   solution of any such game in the literature. `(1,5)` is covered by Theorem 8 and `(2,5)` by Theorem 9.
 - Novelty has not been confirmed by a specialist. Search details: `novelty_report.md`.
+
+
+## 5d. Added 2026-11-24 (evening): more ratio bands and 1,732 further single games
+
+**Theorem 10, extended.** The symbolic Z3 certificates now cover `m = 2..12`: statements (A), (B) hold for every `a ≥ 1`
+with `(2m−1)a ≤ b ≤ 2ma`, i.e. every near-range ratio up to 24 (`logs/symbolic.log`). Not in Lean.
+
+**Proposition (computer-assisted, NOT Lean; `experiments/open_cases.py`, `logs/open_cases_*.log`,
+`data/open_cases_*.json`).** The program computes the table on the window of the reduction theorem and checks every
+hypothesis of the Lean theorem `certifiedQ` (H1–H3, saturation bounds, side conditions).
+- (i) Linear ranges: (A), (B) hold for the 870 coprime pairs with `11 ≤ m ≤ 40, a ≤ 8` or `41 ≤ m ≤ 100, a ≤ 2`
+  (ratios 21 to 200). 870/870.
+- (ii) Quadratic ranges: (A_D), (B_D) hold with the UNIFORM parameters of conjecture T5, `D = a((2m+1)a − b)`,
+  `X0 = p + q`, for the 862 coprime pairs with `m ≤ 10`, `2 ≤ a ≤ 25`, `q ≤ 30000`. 862/862. The 12 Lean games are among them.
+
+Trust: Python + NumPy + a 92-line script, plus the Lean reduction theorem. This is weaker than the Lean certificates.
+
+**Still not proved:** (A), (B) for all `a` when `m ≥ 13`; T5 for all coprime `a, b`; any statement uniform in `m`.
+No game examined (more than 1,700 with `b > 2a`) violates its translation rule.
+
+- 2026-11-24, later: Z3 certificates also verified for `m = 13` and `m = 14` (all `a`, ratios 25–26 and 27–28; `logs/symbolic.log`). The symbolic theorem now covers `m = 2..14`; the linear statement is open for `m ≥ 15`.
+
+
+## 5e. Added 2026-11-24 (night): the games T(1,b) for ALL b  (first result uniform in m)
+
+**Theorem (computer-assisted with Z3, NOT Lean).** For every `b ≥ 3`, statements (A) and (B) hold in `T(1,b)`, with
+`m = ⌈b/2⌉`:
+- `b` even: `(p, r) = (2b, b²+1)`, diagonal period `q = (b+1)²`, band width `W = (b−1)²`;
+- `b` odd: `(p, r) = (2b+1, b²+b+1)`, `q = (b+1)(b+2)`, `W = b(b−1)`.
+By class transfer the values of `T(k, kb)` are those of `T(1,b)` at `(⌊x/k⌋, ⌊y/k⌋)`, so every game with integer ratio
+`b/a` is determined.
+
+**How.** `b ≤ 8`: the Lean certificates `three_1_3 … three_1_8`. For even `b ≥ 8` and odd `b ≥ 9`: positions are written in
+base-`b` digits `x = kx·b + jx`, `y = ky·b + jy`. A candidate `F` on the window of the reduction theorem is given by two
+decision trees per parity (walls `x < p`: 21 / 23 leaves; band: 75 / 151 leaves; files `data/a1_{even,odd}_tree_*.json`),
+by `F(x,y) = F(x−p, y−r)` above the band, and by symmetry below the diagonal. Tree tests are linear inequalities or
+parities in the digits of `x`, `y` in base `b`, of `x` in base `b+1`, of `y−x` in base `b−1`, and in `b`. Moves and
+translations act on the digits with at most one borrow/carry, so "F satisfies the mex rule on the window" and H1–H3 are
+linear integer arithmetic with `b` free. `scripts/a1_uniform.py {even,odd} {conv,mex_walls,mex_rest,h1,h2,h3}`:
+all `unsat` (no counterexample); logs `logs/a1_*_z3_*.log`.
+
+**Checks of the check.** Conversions always solvable (`conv`: unsat). Candidate equals the true table on the whole window
+for 16 values of `b` up to 67 (2.06·10⁸ squares, 0 differences; `logs/a1_*_numeric.log`). Changing one leaf gives a
+counterexample (3/3; `logs/a1_even_corrupt.log`). Window bounds, side conditions and saturation bounds in digit form
+agree with the theorem's formulas for all `b < 400` of each parity.
+
+**Trust.** Z3, the 244-line script, the tree files, the hand-derived digit encodings of the window, plus the Lean
+reduction theorem. Weaker than the Lean certificates. The trees were found by fitting (scikit-learn) on `b ≤ 27`; that
+step is not trusted, only the Z3 verification of the result is.
+
+**Still open.** Linear ranges with `a ≥ 2` and `m ≥ 15` (single games only); all quadratic ranges in general (single
+games only). Whether the digit method extends to fixed `a ≥ 2` has not been tried.

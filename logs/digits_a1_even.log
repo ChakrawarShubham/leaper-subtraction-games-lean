@@ -1,0 +1,6 @@
+even b: train [8, 10, 12, 14, 16, 18, 20, 22, 24, 26] (4428595 squares), features 165
+exact tree: 658 leaves, depth 17, train accuracy 1.000000
+b=30: 2385796 squares, wrong 10157 (0.42573%) | walls 114/160290, band 3248/884732, above 6795/1340774
+b=36: 4827475 squares, wrong 36648 (0.75915%) | walls 376/277452, band 15472/1810550, above 20800/2739473
+b=44: 10525879 squares, wrong 88411 (0.83994%) | walls 990/507364, band 38018/3990142, above 49403/6028373
+top features: [('kx%2', 0.28), ('ky%2', 0.269), ('jy', 0.122), ('kd-kyp', 0.108), ('jx', 0.062), ('jx%2', 0.057), ('jx-ky', 0.02), ('kx-jy', 0.012), ('kxp-jy', 0.01), ('jd-jy', 0.009), ('jyp+jx-b', 0.007), ('jxp-kd', 0.005), ('jx-jy', 0.005), ('jy%2', 0.004), ('kd-ky', 0.004)]

@@ -1,0 +1,2 @@
+H3 for all even b >= 8: sat (1.0s)
+  counterexample: b = 26 x = 103 y = 3457 F there 3 F at the shifted point 0

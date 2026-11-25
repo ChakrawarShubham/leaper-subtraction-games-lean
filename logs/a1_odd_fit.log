@@ -1,0 +1,2 @@
+odd walls: fitted on b = [9, 11, 13, 15, 17, 19, 21, 23, 25, 27] (467920 squares): 23 leaves, depth 7 | b=31: 0 wrong of 181692 | b=37: 0 wrong of 308100 | b=45: 0 wrong of 552916
+odd band: fitted on b = [9, 11, 13, 15, 17, 19, 21, 23, 25, 27] (1887768 squares): 151 leaves, depth 10 | b=31: 0 wrong of 1070430 | b=37: 0 wrong of 2124540 | b=45: 0 wrong of 4552020

@@ -1,0 +1,8 @@
+even b=8: window 122 x 193 = 23546 squares; candidate differs from the true table on 0
+even b=10: window 172 x 301 = 51772 squares; candidate differs from the true table on 0
+even b=12: window 230 x 433 = 99590 squares; candidate differs from the true table on 0
+even b=20: window 542 x 1201 = 650942 squares; candidate differs from the true table on 0
+even b=28: window 982 x 2353 = 2310646 squares; candidate differs from the true table on 0
+even b=38: window 1712 x 4333 = 7418096 squares; candidate differs from the true table on 0
+even b=52: window 3070 x 8113 = 24906910 squares; candidate differs from the true table on 0
+even b=66: window 4820 x 13069 = 62992580 squares; candidate differs from the true table on 0

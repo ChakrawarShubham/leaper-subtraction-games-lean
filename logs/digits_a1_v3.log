@@ -1,0 +1,6 @@
+train [8, 10, 12, 14, 16, 18, 20, 22, 24] (2011305 squares), features 1076
+exact tree: 349 leaves, depth 19, train accuracy 1.000000
+b=30: 1500000 squares, wrong 2226 (0.14840%) | walls 1052/100800, band 0/556397, above 1174/842803
+b=36: 1500000 squares, wrong 2813 (0.18753%) | walls 1055/86641, band 0/562684, above 1758/850675
+b=44: 1500000 squares, wrong 3153 (0.21020%) | walls 967/72009, band 0/568448, above 2186/859543
+top features: [('kx%2', 0.273), ('(kx+ky)%2', 0.153), ('ky%2', 0.082), ('kd-ky', 0.08), ('jy', 0.073), ('jy+kxp-kx', 0.064), ('jx+kxp-kx', 0.057), ('jy+kd-ky', 0.029), ('jx%2', 0.018), ('(jx+ky)%2', 0.018), ('jx', 0.017), ('ky+kxp-kd', 0.012), ('jxp-kd+b', 0.011), ('jxp-kd', 0.009)]

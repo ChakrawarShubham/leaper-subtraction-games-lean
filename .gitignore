@@ -9,3 +9,4 @@ paper/*.out
 data/three_symbolic_m8.json
 data/three_symbolic_m9.json
 data/three_symbolic_m1[0-9].json
+data/digits_a1_tree_*.pkl

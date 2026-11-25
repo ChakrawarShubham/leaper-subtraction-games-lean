@@ -1,0 +1,6 @@
+a2_near b=15: window 232 x 346 = 80272 squares; candidate differs from the true table on 0
+a2_near b=19: window 330 x 552 = 182160 squares; candidate differs from the true table on 0
+a2_near b=31: window 720 x 1458 = 1049760 squares; candidate differs from the true table on 0
+a2_near b=67: window 2754 x 6768 = 18639072 squares; candidate differs from the true table on 0
+a2_near b=75: window 3382 x 8476 = 28665832 squares; candidate differs from the true table on 0
+a2_near b=91: window 4830 x 12468 = 60220440 squares; candidate differs from the true table on 0

@@ -1,0 +1,9 @@
+near_m41-100_a2: 180 games
+  25/180 done, 25 OK
+  50/180 done, 50 OK
+  75/180 done, 75 OK
+  100/180 done, 100 OK
+  125/180 done, 125 OK
+  150/180 done, 150 OK
+  175/180 done, 175 OK
+RESULT near_m41-100_a2: 180 of 180 games satisfy every hypothesis of the reduction theorem; 0 fail

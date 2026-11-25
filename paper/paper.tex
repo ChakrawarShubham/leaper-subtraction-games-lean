@@ -42,8 +42,11 @@ for the three-move game with $a\le b\le 2a$. For the three-move game with $b>2a$
 appears to be in the literature, we prove a reduction theorem valid for all $a\le b$: two periodicity statements hold
 everywhere as soon as they hold on an explicit finite window. We use it to solve $72$ games with $b>2a$ ($45$ up to scaling),
 including the two games that Larsson, Saha and Yokoo show in pictures without analysis.
-For each $m\le 10$ we prove the two statements for all $a,b$ with $(2m-1)a\le b\le 2ma$ at once, by symbolic certificates
-checked with an SMT solver.
+For each $m\le 14$ we prove the two statements for all $a,b$ with $(2m-1)a\le b\le 2ma$ at once, by symbolic certificates
+checked with an SMT solver. A program outside Lean verifies the hypotheses of the reduction theorem for $1732$ further games:
+$870$ with $(2m-1)a\le b\le 2ma$, $11\le m\le 100$, and $862$ with $2ma<b<(2m+1)a$, the latter with one uniform choice of parameters.
+For $a=1$ we obtain a statement uniform in $m$: the two statements hold in $T(1,b)$ for every $b\ge 3$; here the values on the window
+are described in base-$b$ digits and the verification is a problem of linear integer arithmetic with $b$ free.
 All other theorems are formally verified in Lean~4 with Mathlib. We also report computational evidence for a general statement: one formula for the translation vector, valid for every
 $b>2a$, together with a local rule below the diagonal and a classification of the games with $3a<b<4a$ into five
 combinatorial shapes. These remain conjectures.
@@ -94,7 +97,7 @@ Berlekamp) and for some staircases with square steps, and remark that general st
 diagrams arising from $T(a,b)$ are not among the families they treat.
 
 \subsection{Results}
-All results below except item (6) are proved in Lean (Section~\ref{s:lean}). Write $c=b-a$.
+All results below except items (6), (8) and (9) are proved in Lean (Section~\ref{s:lean}). Write $c=b-a$.
 
 \begin{enumerate}
 \item \textbf{Two-move games (Theorem~\ref{t:two}).} For every $u,v\in\N^n\setminus\{0\}$ the value $\G(x)$ is given by a
@@ -115,16 +118,19 @@ A variant allows the translation to fail in a strip of fixed width above the dia
 $(2m-1)a\le b\le 2ma$, statements (A) and (B) hold with translation vector $(2ma+b,2mb+a)$ and diagonal period
 $(2m+1)(a+b)$. Each of these $60$ games ($33$ up to scaling) is thereby determined by a finite table. This includes $T(1,5)$,
 one of the two games pictured in~\cite{LSY}.
-\item \textbf{All games with $(2m-1)a\le b\le 2ma$, $2\le m\le 10$ (Theorem~\ref{t:m2}).} Statements (A) and (B) hold for
-every such pair. This is the one result not formalized in Lean: its finite hypotheses are verified for all parameters by
-an SMT solver.
+\item \textbf{All games with $(2m-1)a\le b\le 2ma$, $2\le m\le 14$ (Theorem~\ref{t:m2}).} Statements (A) and (B) hold for
+every such pair. Its finite hypotheses are verified for all parameters by an SMT solver, not in Lean.
 \item \textbf{Solved games in the remaining ranges (Theorem~\ref{t:quad}).} For $12$ coprime pairs with
 $2ma<b<(2m+1)a$, including $T(2,5)$, the other game pictured in~\cite{LSY}, the analogous statements hold with the
 translation vector $2(b-ma)\,u+a\,v$, at distance at least $D$ above the diagonal for an explicit small $D$.
+\item \textbf{Further single games (Proposition~\ref{p:more}).} The statements of items (5) and (7) for $870$ and $862$ more
+coprime pairs, with $m$ up to $100$ in the first case; verified by a program, not in Lean.
+\item \textbf{All games $T(1,b)$ (Theorem~\ref{t:a1}).} Statements (A) and (B) for every $b\ge 3$, hence for every $m$; verified by an
+SMT solver, not in Lean. By item (4) this determines every game whose ratio $b/a$ is an integer.
 \end{enumerate}
 
 Section~\ref{s:conj} states what we could \emph{not} prove: the statements of items (5) and (7) for all $a,b$ in the
-respective ranges not covered by item (6), a local rule describing how values change under the translation below the diagonal, and a
+respective ranges not covered by items (6), (8) and (9), a local rule describing how values change under the translation below the diagonal, and a
 classification of the games with $3a<b<4a$ into five shapes.
 
 \subsection{Status of each claim}\label{ss:status}
@@ -136,8 +142,9 @@ Sprague--Grundy function of each game, and Theorems~\ref{t:inst} and~\ref{t:quad
 separately. These depend on the axioms \lean{propext}, \lean{Quot.sound} and, for the two-move games and
 Theorem~\ref{t:three}, \lean{Classical.choice}, and on no others; the $72$ single-game theorems use only the first two.
 
-\emph{Computer-assisted, not in Lean.} Theorem~\ref{t:m2}. Its proof combines the Lean theorem \lean{certifiedD} with a
-verification by the SMT solver Z3 that is outside Lean.
+\emph{Computer-assisted, not in Lean.} Theorems~\ref{t:m2} and~\ref{t:a1} and Proposition~\ref{p:more}. Each combines a Lean theorem
+(\lean{certifiedD}, \lean{certifiedQ}) with a verification outside Lean: by the SMT solver Z3 for the theorems, by a
+program using an array library for the proposition.
 
 \emph{Proved on paper only.} The corollary following Theorem~\ref{t:inst} and the corresponding paragraph after
 Theorem~\ref{t:quad} (each game is determined by a finite table); the passage from the pairs listed in
@@ -495,18 +502,18 @@ we computed, whereas for $m=1$ it extends to $x\le y+2c$. Second, as a consequen
 image no longer overlap, so the diagonal period in the band does not follow from (A) and has to be established separately
 as (B).
 
-\subsection{All games in the linear ranges with \texorpdfstring{$m\le 10$}{m <= 10}}
+\subsection{All games in the linear ranges with \texorpdfstring{$m\le 14$}{m <= 14}}
 For fixed $m$ the certificate can be made symbolic. Write $\alpha=b-(2m-1)a$ and $\beta=2ma-b$, so that $a=\alpha+\beta$ and
 $b=2m\alpha+(2m-1)\beta$.
 
 \begin{theorem}\label{t:m2}
-Let $2\le m\le 10$. For all $a\ge 1$ and $(2m-1)a\le b\le 2ma$, statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst}
+Let $2\le m\le 14$. For all $a\ge 1$ and $(2m-1)a\le b\le 2ma$, statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst}
 hold in $T(a,b)$, with $(p,r)=(2ma+b,2mb+a)$.
 \end{theorem}
 
 \begin{proof}[Proof (computer-assisted; not formalized in Lean)]
 Fix $m$. The interval $[2m-1,2m]$ of ratios $b/a$ is cut at $13/4$, $10/3$, $7/2$, $11/3$ for $m=2$, and at
-$2m-1+\tfrac13$, $2m-1+\tfrac12$, $2m-1+\tfrac23$ for $3\le m\le 10$; the end point $b=2ma$ is treated as a piece of its own.
+$2m-1+\tfrac13$, $2m-1+\tfrac12$, $2m-1+\tfrac23$ for $3\le m\le 14$; the end point $b=2ma$ is treated as a piece of its own.
 For each piece we give a \emph{symbolic table}: on each axis a list of breakpoints of the form $i\alpha+j\beta$ with fixed
 integers $i,j\ge 0$, and one value in $\{0,1,2,3\}$ for each cell between consecutive breakpoints. For every
 $\alpha,\beta$ in the piece this defines a function $D$ on the window $[0,3p+r+a+b)\times[0,Y)$, where $Y=2p+2r+2b$ for
@@ -520,8 +527,8 @@ reach, for some admissible $\alpha,\beta$, are found by feasibility queries to t
 reachable cells one checks the required property on the table values, and a combination that violates it must be
 infeasible. For $m=2$ no combination violates it; for larger $m$ some do, and all of them are infeasible. The breakpoint
 lists are also checked to be ordered and to start at $0$, and the pieces to cover $[2m-1,2m]$. The tables have about
-$135\times135$ cells per piece for $m=2$ and $1530\times1545$ for $m=10$; the check takes $3$ seconds for $m=2$ and under
-three minutes for $m=10$ on a large machine. Changing one table entry makes it fail. Independently, the tables for $m\le 6$
+$135\times135$ cells per piece for $m=2$ and $2810\times2833$ for $m=14$; the check takes $3$ seconds for $m=2$ and about
+eight minutes for $m=14$ on a large machine. Changing one table entry makes it fail. Independently, the tables for $m\le 6$
 were instantiated for $170$ games, including the end points of the pieces, and agree with directly computed values on the
 whole window.
 \end{proof}
@@ -580,18 +587,96 @@ As before, each of these games is determined by a finite table: positions with $
 game $T(2,5)$ is the second game pictured in~\cite{LSY}; its values are invariant under translation by $(22,34)$ for
 $y\ge x+2$, and have period $56$ along the diagonal for $x\ge 22$, $0\le y-x<14$.
 
+\subsection{Further single games, verified outside Lean}\label{ss:more}
+For a single game the hypotheses of Theorems~\ref{t:reduce} and~\ref{t:reduceD} form a finite computation. Besides
+the Lean certificates above we ran it, for many more games, with a short program that is not checked by Lean.
+
+\begin{proposition}[computer-assisted; not formalized in Lean]\label{p:more}
+\begin{itemize}
+\item[(i)] Statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst}, with $(p,r)=(2ma+b,2mb+a)$, hold for the $870$ coprime
+pairs with $(2m-1)a\le b\le 2ma$ and either $11\le m\le 40$, $a\le 8$, or $41\le m\le 100$, $a\le 2$.
+\item[(ii)] Statements {\rm (A$_D$)} and {\rm (B$_D$)}, with $(p,r)$ given by \eqref{e:wq}, $D=a\bigl((2m+1)a-b\bigr)$ and
+$X_0=p+q$, hold for the $862$ coprime pairs with $2ma<b<(2m+1)a$, $m\le 10$, $2\le a\le 25$ and $q=p+r\le 30000$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+For each pair the program \lean{experiments/open\_cases.py} computes the values on the window of the reduction theorem
+by the mex recursion and checks the hypotheses (H1)--(H3), the saturation bounds and the side conditions \eqref{e:pr}, in
+exactly the form of the Lean theorem \lean{certifiedQ} (with $D=0$, $X_0=p$ in case (i)). All $1732$ checks succeed; the
+largest window has $82600\times239002$ entries. Theorems~\ref{t:reduce} and~\ref{t:reduceD} then give the statements.
+\end{proof}
+
+In (ii) the parameters $D$ and $X_0$ are those of Conjecture~\ref{cj:quad} below, not values fitted game by game; the twelve
+games of Theorem~\ref{t:quad} are among the $862$, there with smaller, measured $D$ and $X_0$. The proposition rests on the
+correctness of the program and of the array library it uses.
+
+\subsection{The games \texorpdfstring{$T(1,b)$}{T(1,b)} for all \texorpdfstring{$b$}{b}}\label{ss:a1}
+For $a=1$ every $b\ge 3$ lies in a linear range, with $m=\lceil b/2\rceil$, and the statements can be proved for all $m$
+at once.
+
+\begin{theorem}[computer-assisted; not formalized in Lean]\label{t:a1}
+For every $b\ge 3$, statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold in $T(1,b)$. Explicitly:
+\begin{itemize}
+\item for even $b$: $(p,r)=(2b,\,b^2+1)$, diagonal period $q=(b+1)^2$, band width $W=(b-1)^2$;
+\item for odd $b$: $(p,r)=(2b+1,\,b^2+b+1)$, $q=(b+1)(b+2)$, $W=b(b-1)$.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}
+For all $k\ge 1$ and $b\ge 3$, the value of $(x,y)$ in $T(k,kb)$ is the value of $(\fl{x/k},\fl{y/k})$ in $T(1,b)$
+(Theorem~\ref{t:class}). So every game $T(a,b)$ whose ratio $b/a$ is an integer is determined by a finite table.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{t:a1}]
+For $3\le b\le 8$ this is Theorem~\ref{t:inst}. Let $b\ge 8$ be even or $b\ge 9$ odd, and write positions in base $b$:
+$x=k_xb+j_x$, $y=k_yb+j_y$ with $0\le j_x,j_y<b$. The window of Theorem~\ref{t:reduce} is $[0,X)\times[0,Y)$ with
+$X=b^2+7b+2$, $Y=3b^2+1$ for even $b$ and $X=b^2+8b+5$, $Y=3b^2+b+1$ for odd $b$. On it we define a candidate $F$:
+\begin{itemize}
+\item for $x<p$ (the walls) and for $x\ge p$, $0\le y-x<W$ (the band), $F$ is given by a decision tree. Each inner node tests
+a linear inequality, or a parity, in $b$, the digits $k_x,j_x,k_y,j_y$, the two digits of $x$ in base $b+1$ and the two
+digits of $y-x$ in base $b-1$; each leaf carries a value in $\{0,1,2,3\}$. The trees have $21$ and $75$ leaves for even
+$b$, and $23$ and $151$ leaves for odd $b$;
+\item for $x\ge p$ and $y-x\ge W$ we put $F(x,y)=F(x-p,y-r)$; inside the window this is applied at most twice;
+\item for $y<x$ we put $F(x,y)=F(y,x)$.
+\end{itemize}
+The three moves and the translations by $(p,r)$ and $(q,q)$ change the base-$b$ digits by fixed amounts with at most one
+borrow or carry; for even $b$, for instance, $p=2\cdot b$, $r=b\cdot b+1$ and $q=(b+2)\,b+1$. The digits in base $b\pm1$
+are obtained from those in base $b$ by a case distinction with a bounded number of cases, since
+$x=k_x(b+1)+(j_x-k_x)$ and $y-x=(k_y-k_x)(b-1)+(k_y-k_x+j_y-j_x)$ and all digits are at most $3b+2$ in the window. Therefore each of
+the statements ``$F$ satisfies the mex rule at every point of the window'' and ``$F$ satisfies (H1), (H2), (H3)'' is a
+formula of linear integer arithmetic in the five variables $b,k_x,j_x,k_y,j_y$. The SMT solver Z3 finds no
+counterexample with $b\ge 8$ even, and none with $b\ge 9$ odd. By induction the first statement gives $F=\G$ on the
+window. The remaining hypotheses of Theorem~\ref{t:reduce}, conditions \eqref{e:pr} and the saturation bounds, are
+inequalities between polynomials in $b$ (for instance $Y_1=2b^2-1$) and are checked directly.
+\end{proof}
+
+Since $F$ is defined above the band by the translation itself, (H1) and (H2) hold by construction; the content of the
+verification is the mex rule, in particular at the points above the band, and the diagonal period (H3). The choice of
+digits is suggested by the game: for even $b$ the diagonal period is $(b+1)^2$ and the band width $(b-1)^2$, and the
+moves change $y-x$ by multiples of $b-1$.
+
+The trees were obtained by fitting computed tables for $8\le b\le 27$; before the solver was run they reproduced the tables
+for $b\in\{30,36,44\}$ and $\{31,37,45\}$ without error. As independent checks, the candidate was afterwards compared with
+the computed table on the whole window for sixteen values of $b$ up to $67$ (up to $6.8\cdot10^7$ entries each), without
+a difference; the solver confirms that the digit conversions used in the encoding always have a solution; and changing
+the value of one leaf makes the solver return a counterexample. The proof relies on Z3, on a script of about $250$
+lines (\lean{scripts/a1\_uniform.py}) and on the tree files; it is not checked by the Lean kernel.
+
 \section{Experiments and conjectures}\label{s:conj}
 
 Nothing in this section is proved. All computations use the mex recursion directly; the programs are in the repository.
 
 \begin{conjecture}\label{cj:AB}
-Statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold for all $m\ge 11$ and all $a\ge 1$, $(2m-1)a\le b\le 2ma$.
+Statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold for all $m\ge 15$ and all $a\ge 1$, $(2m-1)a\le b\le 2ma$.
 \end{conjecture}
 
 Before Theorem~\ref{t:m2} was available we tested the statements on $1500\times1500$ tables for the $105$ pairs with
-$m\in\{2,3,4\}$ and $a\le 7$, without exception; for $m\ge 11$ the evidence is the pattern of Theorem~\ref{t:m2}. By
+$m\in\{2,3,4\}$ and $a\le 7$, without exception. For larger $m$ the evidence is the pattern of Theorem~\ref{t:m2} and the $870$
+games of Proposition~\ref{p:more}, which reach $m=100$. By
 Theorem~\ref{t:reduce} the conjecture is a finite statement for each pair, but the window grows with $a$ and $b$.
-The method of Theorem~\ref{t:m2} should apply to each fixed $m$, but not to all $m$ at once.
+The method of Theorem~\ref{t:m2} should apply to each fixed $m$, but not to all $m$ at once. For $a=1$ the conjecture is
+Theorem~\ref{t:a1}; whether its method (digits in base $b$, with $a$ fixed) extends to $a\ge 2$ is open.
 
 \begin{conjecture}[local rule below the diagonal]\label{cj:swap}
 In the setting of Conjecture~\ref{cj:AB}, let $w=(2ma+b,2mb+a)$ and $W=(2m-1)(b-a)$, and let $Q=(x,y)$ with $-W\le y-x<0$,
@@ -627,7 +712,8 @@ Let $m\ge 1$, $2ma<b<(2m+1)a$ and $\gcd(a,b)=1$, and let $(p,r)$ be given by \eq
 {\rm (A$_D$)} and {\rm (B$_D$)} hold with $D=a\bigl((2m+1)a-b\bigr)$ and $X_0=p+q$.
 \end{conjecture}
 
-Tested for the $95$ coprime pairs with $a\le 12$, $m\le 4$ and $q\le 3000$, on tables of side $3q+2p$, without exception.
+By Proposition~\ref{p:more} the conjecture holds for the $862$ coprime pairs with $a\le 25$, $m\le 10$ and $q\le 30000$; it
+was first tested for the $95$ of them with $a\le 12$, $m\le 4$ and $q\le 3000$, on tables of side $3q+2p$.
 The smallest admissible $D$ equals $a((2m+1)a-b)$ in $48$ of these games and is smaller in the others; the smallest
 admissible $X_0$ is $p$ in $61$ games and never exceeds $p+0.35\,q$. Here $q=(a+b)\bigl(2b-(2m-1)a\bigr)$ grows
 quadratically with the moves, in contrast to $(2m+1)(a+b)$ in the linear ranges; a similar contrast is known for the
@@ -722,7 +808,10 @@ produced them, Mathlib's proofs and the AI system that wrote the proofs are not 
 
 For Theorem~\ref{t:m2} one must trust more: the solver Z3, the checking script \lean{check\_symbolic.py} (under
 $200$ lines), and the correspondence, which is not machine-checked, between the conditions that the script verifies and
-the hypotheses of \lean{certifiedD}.
+the hypotheses of \lean{certifiedD}. For Proposition~\ref{p:more} one must trust the program \lean{open\_cases.py}
+(under $100$ lines), the Python interpreter and the NumPy library. For Theorem~\ref{t:a1} one must trust Z3, the script
+\lean{a1\_uniform.py} and its encoding of the window bounds in digits, which was compared with the bounds of the theorem
+numerically for $b<400$.
 
 \section{Limitations}\label{s:limits}
 
@@ -730,12 +819,12 @@ the hypotheses of \lean{certifiedD}.
 \item \emph{No human expert has checked the work.} The Lean theorems are checked by the kernel. The rest, including the
 claim of novelty, the choice of what to state, and the paper-only arguments listed in Section~\ref{ss:status}, has not
 been reviewed by a specialist in combinatorial games.
-\item \emph{The general problem is open.} For $b>2a$ we prove the two statements for nine values of $m$ in the linear
-ranges and for twelve single games in the other ranges. We have no proof that is uniform in $m$, and in the ranges
-$2ma<b<(2m+1)a$ no result beyond the twelve games and their multiples; the formula \eqref{e:wq}, the margin $D$ and the start $X_0$ of the
+\item \emph{The general problem is open.} For $b>2a$ we prove the two statements for thirteen values of $m$ in the linear
+ranges and, for $a=1$, for all $m$; otherwise only for single games. For $a\ge 2$ we have no proof that is uniform in $m$, and in the ranges
+$2ma<b<(2m+1)a$ no result beyond single games and their multiples; the formula \eqref{e:wq}, the margin $D$ and the start $X_0$ of the
 band are fitted to data.
 \item \emph{Theorem~\ref{t:m2} is weaker than the others.} It is not checked by the Lean kernel. The independent
-comparison of its tables with computed games covers $m\le 6$ only; for $7\le m\le 10$ the tables were checked by the
+comparison of its tables with computed games covers $m\le 6$ only; for $7\le m\le 14$ the tables were checked by the
 solver alone.
 \item \emph{The proofs verify, they do not explain.} Theorems~\ref{t:inst}, \ref{t:m2} and~\ref{t:quad} are established
 by certificates. They show that the pattern holds and give no reason for the vector $2m\,u+v$ or for \eqref{e:wq}.

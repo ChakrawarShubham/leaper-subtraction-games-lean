@@ -243,3 +243,49 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
   regular piece half-open. Then m = 2..10 all verified (m = 10: 10.1M cells, 143 s).
 - Independent instantiation check for m <= 6: 170 games, 188 table instantiations, 0 mismatches.
 - Quadratic regimes: not accessible to this method (non-linear parameters).
+
+
+## 2026-11-24 evening — "could there be a third type?" (user question)
+- Wrote `experiments/open_cases.py`: per game, compute the reduction window and check the hypotheses of `certifiedQ`.
+  Validated on (1,3), (1,5), (2,5), (3,7), then (1,21), (1,22).
+- Linear ranges: 870/870 games with m = 11..100 pass (m ≤ 40: a ≤ 8; m ≤ 100: a ≤ 2). First data above ratio 20.
+- Quadratic ranges: 862/862 games pass with the uniform T5 parameters (a ≤ 25, m ≤ 10, q ≤ 30000).
+- Z3 certificates: m = 11 (299 s) and m = 12 (380 s) verified for all a. m = 13, 14 started.
+- No violation anywhere; no uniform proof. Paper: new Proposition (computer-assisted), Theorem t:m2 now m ≤ 12.
+
+## 2026-11-24 late — attempt at a proof uniform in m (user request: "prove the last thing left as tested")
+- Target: Conjecture C-AB for all m, starting with the one-parameter family T(1,b).
+- Idea tested (`experiments/digits_a1.py`): write x, y in base b; if G on the reduction window were ONE piecewise-linear
+  function of the digits (kx, jx, ky, jy) and b, the window hypotheses would be a single linear-arithmetic statement for
+  all b, checkable by Z3.
+- Result: NEGATIVE with the feature set tried. A decision tree fitted exactly on b = 8..20 (2,260 leaves) scores only
+  96–98% on b = 24, 30, 40. So there is no small description of that form with those features; the window spans several
+  translation periods and the diagonal band, whose structure is not captured by digit comparisons alone.
+- Not attempted: a description that first reduces by the translation and treats the band by its diagonal period; a
+  "pumping" description of the Z3 tables in m. Either is a multi-day project. No proof obtained; the statement stays a
+  conjecture (now with 870 + 862 single-game proofs and Z3 certificates up to m = 13).
+
+- 2026-11-24, later: Z3 certificates also verified for `m = 13` and `m = 14` (all `a`, ratios 25–26 and 27–28; `logs/symbolic.log`). The symbolic theorem now covers `m = 2..14`; the linear statement is open for `m ≥ 15`.
+
+
+## 2026-11-24 night — uniform-in-m proof for a = 1 (after the user asked to keep trying)
+- First digit test (base b only): 96–98% on unseen b, 2,260 leaves. Not a description.
+- Key change: coordinates adapted to the game. For even b the diagonal period is (b+1)^2 and the band width (b-1)^2, and
+  the moves change y−x by multiples of b−1; so add digits of x in base b+1 and of y−x in base b−1, plus sums/differences of
+  up to three digits and parities. Then: band region EXACT on unseen b (0 errors), walls exact once fitted on whole regions.
+- The region above the band never fitted exactly (0.15–0.26% wrong). Resolved by not fitting it: define F there by the
+  translation F(x,y) = F(x−p, y−r) (at most twice inside the window). The mex rule at those points is then the real content.
+- Z3 (linear integer arithmetic, b free): mex rule on the whole window + H1–H3: unsat for even b ≥ 8 and odd b ≥ 9.
+  Bug found and fixed on the way: a region constraint referred to an unconstrained variable (`kd_1`), which made H3 report a
+  bogus counterexample outside the band; the mex queries were unaffected (they then covered a superset).
+- Validation: conversions always solvable; candidate = true table for 16 values of b up to 67; corrupted leaves caught.
+- `scripts/a1_uniform.py` supersedes the exploratory `experiments/digits_a1*.py` and the removed `scripts/check_a1*.py`.
+- NOT done: Lean version; a ≥ 2; quadratic ranges.
+
+## 2026-11-25 — fixed a = 2 (scripts/fam_uniform.py), status
+- Near family b = 4m−1: walls tree (52 leaves) and band tree (264 leaves, after 3 refinement rounds) exact on unseen b up
+  to 91 (1.07·10^8 squares). Z3, all m ≥ 4: conversions, mex rule on walls, H1, H2, H3 all unsat. The mex rule on band +
+  above was still running after 2.5 CPU hours (no result yet) — NOT proved until it returns unsat.
+- Far family b = 4m+1: walls tree (229 leaves) exact on unseen b, and its mex rule verified by Z3 for all m ≥ 6 (1,460 s).
+  Band tree does NOT converge: 8 refinement rounds, ~1,300 leaves, still thousands of wrong squares on b = 53, 57.
+  The feature set is missing something for the far band. `data/fam_a2_far_tree_band.json` is NOT a valid candidate.

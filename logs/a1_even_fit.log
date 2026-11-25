@@ -1,0 +1,2 @@
+even walls: fitted on b = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26] (389830 squares): 21 leaves, depth 7 | b=30: 0 wrong of 160290 | b=36: 0 wrong of 277452 | b=44: 0 wrong of 507364
+even band: fitted on b = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26] (1547298 squares): 75 leaves, depth 8 | b=30: 0 wrong of 884732 | b=36: 0 wrong of 1810550 | b=44: 0 wrong of 3990142

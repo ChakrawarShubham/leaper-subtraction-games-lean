@@ -187,3 +187,16 @@ Negative test: one corrupted table digit makes the check fail. `threeQ_2_5` is i
 
 **Totals:** 72 games with `b > 2a` solved in Lean (60 linear + 12 quadratic; 45 coprime).
 **Not proved:** T5 for all `a, b` (tested on 95 games).
+
+
+## Addendum 2026-11-24 (evening)
+
+- Z3 symbolic certificates extended to `m = 11, 12` (all `a`, ratios 21–22 and 23–24): all hypotheses verified.
+- `experiments/open_cases.py` (reduction-window check, NumPy, not Lean): 870/870 linear-range games with `11 ≤ m ≤ 100`
+  satisfy (A), (B); 862/862 quadratic-range games (`m ≤ 10`, `a ≤ 25`, `q ≤ 30000`) satisfy (A_D), (B_D) with the uniform
+  T5 parameters `D = a((2m+1)a − b)`, `X0 = p + q`. So T5 is now PROVED (computer-assisted) for 862 games, where it had been
+  tested on 95; in general it remains a conjecture, as does the linear statement for `m ≥ 13`.
+
+- 2026-11-24, later: Z3 certificates also verified for `m = 13` and `m = 14` (all `a`, ratios 25–26 and 27–28; `logs/symbolic.log`). The symbolic theorem now covers `m = 2..14`; the linear statement is open for `m ≥ 15`.
+
+- 2026-11-24, night: **T(1,b) proved for ALL b ≥ 3** (computer-assisted, Z3; `scripts/a1_uniform.py`, `paper/what_we_proved.md` §5e). First statement uniform in `m`. Conjecture C-AB is thereby settled for `a = 1`; it stays open for `a ≥ 2`, `m ≥ 15`.

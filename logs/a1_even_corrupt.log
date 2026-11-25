@@ -1,0 +1,6 @@
+  one band leaf changed from 3 to 0: even: mex rule violated somewhere in the window, band and above (unsat = never), all b >= 8: sat (31.7s)
+  counterexample: b = 22 x = 91 y = 110 F = 0 mex = 1
+  one band leaf changed from 2 to 3: even: mex rule violated somewhere in the window, band and above (unsat = never), all b >= 8: sat (82.6s)
+  counterexample: b = 606 x = 369055 y = 730837 F = 3 mex = 2
+  one band leaf changed from 2 to 3: even: mex rule violated somewhere in the window, band and above (unsat = never), all b >= 8: sat (64.5s)
+  counterexample: b = 184 x = 34960 y = 35698 F = 3 mex = 2

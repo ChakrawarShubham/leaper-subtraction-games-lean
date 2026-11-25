@@ -46,6 +46,15 @@ build because the large ones need minutes and tens of GB each; re-check them wit
 2026 Lemma 3.2). For items 5–6 no proved solution of any game with `b > 2a` was found. Not confirmed by a specialist. See
 `novelty_report.md`.
 
+**Added 2026-11-24.** The Z3 certificates now cover `m = 2..14` (ratios up to 28). In addition
+`experiments/open_cases.py` verifies the hypotheses of the reduction theorem, outside Lean, for 870 more linear-range games
+(`m` up to 100) and 862 quadratic-range games with the uniform parameters of conjecture T5: `logs/open_cases_*.log`,
+0 failures. Details: `paper/what_we_proved.md`, section 5d.
+
+**Added 2026-11-24 (night): all games `T(1,b)`.** Statements (A), (B) are proved for every `b ≥ 3` (computer-assisted with
+Z3, not Lean): `python scripts/a1_uniform.py even mex_rest` etc.; details in `paper/what_we_proved.md`, section 5e. This is
+the first result here that is uniform in `m`.
+
 ## Files
 | File | Contents |
 |---|---|
@@ -66,7 +75,13 @@ build because the large ones need minutes and tens of GB each; re-check them wit
 
 ## Reproduce
 
-Setting up on a new machine, and resuming the Claude Code session that produced this work: see [RESUME.md](RESUME.md).
+On a new machine (details in [RESUME.md](RESUME.md)):
+
+```
+git clone https://github.com/ChakrawarShubham/leaper-subtraction-games-lean.git /home/ubuntu/shubham/test_math
+cd /home/ubuntu/shubham/test_math
+bash scripts/setup.sh
+```
 ```bash
 cd /home/ubuntu/shubham/test_math
 bash scripts/setup.sh              # only on a fresh machine (elan, uv venv, Lean project, Mathlib cache)
