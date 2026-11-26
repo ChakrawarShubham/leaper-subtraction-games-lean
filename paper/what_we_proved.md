@@ -255,6 +255,6 @@ the last case of 6m−2 finished after about 12.5 hours).
 
 **Checks of the check.** Candidate equals the true table on the whole window for b = 82, 94, 106 and 83, 95, 107
 (2.1·10⁸ squares, 0 differences). Digit forms of window bounds and side conditions verified for m = 4..167
-(`logs/fam_a3_near_forms_check.log`). NO corruption test was run for the a = 3 trees (the switch `FAM_CORRUPT` exists).
+(`logs/fam_a3_near_forms_check.log`). Corruption tests (one leaf changed in memory, `scripts/run_corrupt_bg.sh`): all four a = 3 trees caught. Walls: 6 and 4 of 32 cases sat. Band: sat cases found for both families (e.g. b = 22, (337, 428); b = 29, (60, 166)); the band runs were stopped before all 32 cases finished because the machine was shut down. (The submitted paper v1 says only one of the four had finished.)
 
 **Not done.** Far (quadratic-range) families for a = 2, 3; a ≥ 4; Lean port.

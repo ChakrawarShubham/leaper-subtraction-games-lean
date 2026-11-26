@@ -34,28 +34,73 @@
 \begin{document}
 
 \begin{abstract}
-A vector subtraction game is played with one token on $\N^n$; a move subtracts one of finitely many fixed vectors, and
-the player who cannot move loses. Larsson, Saha and Yokoo determined who wins every two-move game, and who wins the
-three-move game $\{(a,b),(b,a),(a+b,a+b)\}$ when $b\le 2a$. We determine the full Sprague--Grundy values in both
-cases: a three-case parity formula for every two-move game in every dimension, and corner values with a translation rule
-for the three-move game with $a\le b\le 2a$. For the three-move game with $b>2a$, where no solution of any single game
-appears to be in the literature, we prove a reduction theorem valid for all $a\le b$: two periodicity statements hold
-everywhere as soon as they hold on an explicit finite window. We use it to solve $72$ games with $b>2a$ ($45$ up to scaling),
-including the two games that Larsson, Saha and Yokoo show in pictures without analysis.
-For each $m\le 14$ we prove the two statements for all $a,b$ with $(2m-1)a\le b\le 2ma$ at once, by symbolic certificates
-checked with an SMT solver. A program outside Lean verifies the hypotheses of the reduction theorem for $1732$ further games:
-$870$ with $(2m-1)a\le b\le 2ma$, $11\le m\le 100$, and $862$ with $2ma<b<(2m+1)a$, the latter with one uniform choice of parameters.
-For $a=1$ we obtain a statement uniform in $m$: the two statements hold in $T(1,b)$ for every $b\ge 3$; here the values on the window
-are described in base-$b$ digits and the verification is a problem of linear integer arithmetic with $b$ free.
-The same method gives every game with $a\le 3$ in these ranges, for all $m$.
-All other theorems are formally verified in Lean~4 with Mathlib. We also report computational evidence for a general statement: one formula for the translation vector, valid for every
-$b>2a$, together with a local rule below the diagonal and a classification of the games with $3a<b<4a$ into five
-combinatorial shapes. These remain conjectures.
+In a vector subtraction game a token sits at a point of $\N^n$, a move subtracts one of finitely many fixed vectors, and
+the player who cannot move loses. For the symmetric three-move game $T(a,b)$ with moves $(a,b)$, $(b,a)$,
+$(a+b,a+b)$, Larsson, Saha and Yokoo determined the winner when $b\le 2a$; for $b>2a$ they show pictures of two games and
+leave the analysis open, and we know of no solution of any such game in the literature. We show that these games are
+governed by a translation: for an explicit vector $w$ depending on $a$ and $b$, the Sprague--Grundy value is unchanged
+under translation by $w$ above the diagonal, and is periodic along the diagonal in a band next to it. A reduction
+theorem, proved for all $a\le b$, says that both statements hold everywhere once they hold on an explicit finite
+window, so that they determine the game from a finite table. We prove the two statements
+(i) for every $m\ge 2$ when $a\le 3$ and $(2m-1)a\le b\le 2ma$;
+(ii) for every $a$ when $2\le m\le 14$ and $(2m-1)a\le b\le 2ma$;
+(iii) for $1792$ individual games, of which $862$ lie in the complementary ranges $2ma<b<(2m+1)a$, where a single
+formula for $w$ fits every game tested and the general statement remains a conjecture.
+We also complete the known cases: the full Sprague--Grundy values of every two-move game in every dimension, by a
+three-case parity rule, and of $T(a,b)$ for $a\le b\le 2a$.
+The reduction theorem, the two complete cases and $72$ of the individual games are formally verified in Lean~4 with
+Mathlib. Results (i) and (ii) rest on an SMT solver and the other individual games on a short program; for each claim
+the paper states which check stands behind it.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
+
+Place a token on a square of the quarter-plane $\N^2$ and fix $1\le a\le b$. Two players alternately move the token by
+subtracting $(a,b)$, $(b,a)$ or $(a+b,a+b)$, staying inside the quarter-plane; whoever cannot move loses. This is the
+symmetric three-move game $T(a,b)$ of Larsson, Saha and Yokoo~\cite{LSY}. They determined its losing positions for
+$b\le 2a$. For $b>2a$ they print the computed boards of $T(1,5)$ and $T(2,5)$ and remark that these games ``have more
+complexity''; no rule is given, and we have found no solution of any game $T(a,b)$ with $b>2a$ in the literature.
+
+Figure~\ref{f:intro} shows one of those two boards, now with all Sprague--Grundy values. The picture looks irregular, but
+the two framed windows are identical. This is the phenomenon the paper is about: \emph{above the diagonal the board
+repeats under one translation vector $w$, and next to the diagonal it repeats along the diagonal with period the sum of
+the two coordinates of $w$.} Together with the symmetry $x\leftrightarrow y$ these two statements, called (A) and (B)
+below, reduce the whole infinite board to a finite table.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.50\textwidth]{figs/intro.pdf}
+\caption{Sprague--Grundy values of $T(2,5)$, one of the two games shown without analysis in~\cite{LSY}. The two framed
+$22\times22$ windows differ by the translation $w=(22,34)$ and carry the same values; by Theorem~\ref{t:quad} this holds
+for every position with $y\ge x+2$. The dotted line is the diagonal.}\label{f:intro}
+\end{figure}
+
+\smallskip\noindent\textbf{Main results.} The vector $w$ is explicit. Write $u=(a,b)$ and $v=(b,a)$. Every $b\ge a$ satisfies exactly one of
+$(2m-1)a\le b\le 2ma$ (the \emph{linear ranges}) and $2ma<b<(2m+1)a$ (the \emph{quadratic ranges}) for an integer
+$m\ge 1$. In the first case $w=2m\,u+v$; in the second $w=2(b-ma)\,u+a\,v$, and the translation is valid from a small
+distance above the diagonal on.
+\begin{itemize}
+\item \emph{A finite check suffices} (Theorem~\ref{t:reduce}, in Lean). For all $a\le b$, statements (A) and (B) hold on
+the whole board as soon as they hold on an explicit finite window.
+\item \emph{All ratios, small $a$} (Corollary~\ref{c:a3}). For $a\le 3$, (A) and (B) hold in every linear range, for all
+$m$. In particular every game $T(1,b)$ is solved, and with it every game in which $a$ divides $b$.
+\item \emph{All $a$, bounded ratio} (Theorem~\ref{t:m2}). For $2\le m\le 14$, that is for $3a\le b\le 28a$ within the
+linear ranges, (A) and (B) hold for every $a$.
+\item \emph{Individual games} (Theorems~\ref{t:inst} and~\ref{t:quad}, Proposition~\ref{p:more}). (A) and (B), or their
+analogues with a margin in the quadratic ranges, hold in $1792$ individual games with $b>2a$, $862$ of them in quadratic ranges. One
+formula for $w$ fits all of them; that it does so for every $b>2a$ is Conjecture~\ref{cj:quad} and
+Conjecture~\ref{cj:AB}.
+\end{itemize}
+We also complete the cases that were known at the level of winning and losing: every two-move game in every dimension
+(Theorem~\ref{t:two}) and $T(a,b)$ for $a\le b\le 2a$ (Theorem~\ref{t:three}), both with full Sprague--Grundy values
+and both in Lean.
+
+The reduction theorem, the two completed cases and $72$ of the individual games are checked by the Lean
+kernel. The results for small $a$ and for bounded ratio rest on an SMT solver, and the remaining individual games on a short program. Sections~\ref{ss:status},
+\ref{s:lean} and~\ref{s:limits} say precisely what has to be trusted for each claim, and Section~\ref{ss:novelty} what
+we do and do not know about novelty.
 
 \subsection{The games}
 Let $S\subset\N^n\setminus\{0\}$ be finite. In the \emph{vector subtraction game} with move set $S$, a position is a point
@@ -97,7 +142,7 @@ Mur\v{s}i\v{c}~\cite{GKM} study king moves on Young diagrams; they give the nim-
 Berlekamp) and for some staircases with square steps, and remark that general staircases may be out of reach. The
 diagrams arising from $T(a,b)$ are not among the families they treat.
 
-\subsection{Results}
+\subsection{Results in detail}
 All results below except items (6) and (8)--(11) are proved in Lean (Section~\ref{s:lean}). Write $c=b-a$.
 
 \begin{enumerate}
@@ -124,8 +169,7 @@ every such pair. Its finite hypotheses are verified for all parameters by an SMT
 \item \textbf{Solved games in the remaining ranges (Theorem~\ref{t:quad}).} For $12$ coprime pairs with
 $2ma<b<(2m+1)a$, including $T(2,5)$, the other game pictured in~\cite{LSY}, the analogous statements hold with the
 translation vector $2(b-ma)\,u+a\,v$, at distance at least $D$ above the diagonal for an explicit small $D$.
-\item \textbf{Further single games (Proposition~\ref{p:more}).} The statements of items (5) and (7) for $870$ and $862$ more
-coprime pairs, with $m$ up to $100$ in the first case; verified by a program, not in Lean.
+\item \textbf{Further single games (Proposition~\ref{p:more}).} The statements of item (5) for $870$ more coprime pairs, with $m$ up to $100$, and those of item (7) for $862$ coprime pairs in all (the twelve of item (7) among them); verified by a program, not in Lean.
 \item \textbf{All games $T(1,b)$ (Theorem~\ref{t:a1}).} Statements (A) and (B) for every $b\ge 3$, hence for every $m$; verified by an
 SMT solver, not in Lean. By item (4) this determines every game whose ratio $b/a$ is an integer.
 \item \textbf{All games $T(2,4m-1)$ (Theorem~\ref{t:a2}).} Statements (A) and (B) for every $m\ge 2$; verified by an SMT solver, not in Lean.
@@ -606,7 +650,7 @@ $X_0=p+q$, hold for the $862$ coprime pairs with $2ma<b<(2m+1)a$, $m\le 10$, $2\
 \begin{proof}
 For each pair the program \lean{experiments/open\_cases.py} computes the values on the window of the reduction theorem
 by the mex recursion and checks the hypotheses (H1)--(H3), the saturation bounds and the side conditions \eqref{e:pr}, in
-exactly the form of the Lean theorem \lean{certifiedQ} (with $D=0$, $X_0=p$ in case (i)). All $1732$ checks succeed; the
+exactly the form of the Lean theorem \lean{certifiedQ} (with $D=0$, $X_0=p$ in case (i)). All $1732$ checks succeed ($870$ and $862$); the
 largest window has $82600\times239002$ entries. Theorems~\ref{t:reduce} and~\ref{t:reduceD} then give the statements.
 \end{proof}
 

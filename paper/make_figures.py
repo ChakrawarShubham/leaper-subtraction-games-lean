@@ -106,6 +106,34 @@ def fig_three():
     plt.close(fig)
 
 
+def fig_intro():
+    """T(2,5), one of the two games pictured without analysis in Larsson-Saha-Yokoo: two windows that differ by the
+    translation vector (22, 34) carry the same values."""
+    a, b = 2, 5
+    N, M = 78, 100
+    G = sg([(a, b), (b, a), (a + b, a + b)], N, M)
+    p, r = 22, 34
+    for x in range(N - p):                      # the statement drawn is checked on the whole picture
+        for y in range(x + 2, M - r):
+            assert G[x + p, y + r] == G[x, y]
+    fig, ax = plt.subplots(1, 1, figsize=(4.3, 5.4))
+    show(ax, G, "$T(2,5)$")
+    x0, y0, s = 4, 28, 22
+    assert (G[x0:x0 + s, y0:y0 + s] == G[x0 + p:x0 + p + s, y0 + r:y0 + r + s]).all()
+    for (u, v) in ((x0, y0), (x0 + p, y0 + r)):
+        ax.add_patch(Rectangle((u - 0.5, v - 0.5), s, s, fill=False, edgecolor="#c0392b", linewidth=1.4))
+    ax.annotate("", xy=(x0 + p - 0.5, y0 + r - 0.5), xytext=(x0 - 0.5, y0 - 0.5),
+                arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.3))
+    t = np.array([0, N])
+    ax.plot(t, t, color="0.35", lw=0.8, ls=":")
+    ax.set_xlim(-0.5, N - 0.5)
+    ax.set_ylim(-0.5, M - 0.5)
+    legend(fig)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.savefig(os.path.join(OUT, "intro.pdf"))
+    plt.close(fig)
+
+
 def fig_shapes():
     games = [(5, 17), (7, 24), (5, 19)]
     fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.9))
@@ -124,5 +152,6 @@ def fig_shapes():
 if __name__ == "__main__":
     print("leaper band D0 =", fig_leaper())
     fig_three()
+    fig_intro()
     fig_shapes()
     print("figures written to", OUT)
