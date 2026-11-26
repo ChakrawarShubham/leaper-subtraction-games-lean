@@ -761,8 +761,8 @@ counterexample to the mex rule ($64$ cases per family) or to (H1), (H2), (H3).
 The trees were fitted on tables for $b\le 53$ and refined on tables up to $b=77$; afterwards the candidates agreed with the
 computed tables on the whole window for $b\in\{82,94,106\}$ and $b\in\{83,95,107\}$ (up to $5.3\cdot10^7$ entries each).
 The digit forms of the window bounds and the side conditions were checked for $4\le m\le 167$. The longest single solver
-case took about twelve hours. Changing one leaf of the walls tree for $b=6m-2$ makes the solver return a counterexample; the
-corresponding tests for the other three trees had not finished at the time of writing.
+case took about twelve hours. Changing one leaf of any of the four trees makes the solver return a counterexample
+(for the two band trees this test was stopped once counterexamples had been found, before all $32$ cases had finished).
 
 \begin{corollary}\label{c:a3}
 Statements {\rm (A)} and {\rm (B)}, transported by Theorem~\ref{t:class} where $a$ and $b$ are not coprime, hold for every
@@ -786,8 +786,8 @@ Before Theorem~\ref{t:m2} was available we tested the statements on $1500\times1
 $m\in\{2,3,4\}$ and $a\le 7$, without exception. For larger $m$ the evidence is the pattern of Theorem~\ref{t:m2} and the $870$
 games of Proposition~\ref{p:more}, which reach $m=100$. By
 Theorem~\ref{t:reduce} the conjecture is a finite statement for each pair, but the window grows with $a$ and $b$.
-The method of Theorem~\ref{t:m2} should apply to each fixed $m$, but not to all $m$ at once. For $a=1$ the conjecture is
-Theorem~\ref{t:a1}, and for $a\le 3$ it is Corollary~\ref{c:a3}; whether the digit method works for every fixed $a$ is open.
+The method of Theorem~\ref{t:m2} should apply to each fixed $m$, but not to all $m$ at once. For $a\le 3$ the same statement is
+Corollary~\ref{c:a3}; whether the digit method works for every fixed $a$ is open.
 
 \begin{conjecture}[local rule below the diagonal]\label{cj:swap}
 In the setting of Conjecture~\ref{cj:AB}, let $w=(2ma+b,2mb+a)$ and $W=(2m-1)(b-a)$, and let $Q=(x,y)$ with $-W\le y-x<0$,
@@ -839,7 +839,7 @@ We do not know why the margin $D$ appears.
 
 \section{Formalization}\label{s:lean}
 
-All theorems of Sections~3--6 except Theorem~\ref{t:m2} are verified in Lean~4~\cite{Lean4} (version 4.36.0) with Mathlib~\cite{Mathlib}
+The theorems of Sections~3--6 that are not marked ``computer-assisted'' (that is, all except Theorems~\ref{t:m2}, \ref{t:a1}, \ref{t:a2}, \ref{t:a3}, Proposition~\ref{p:more} and Corollary~\ref{c:a3}) are verified in Lean~4~\cite{Lean4} (version 4.36.0) with Mathlib~\cite{Mathlib}
 (v4.36.0). The development contains no \lean{sorry}, no additional axioms and no \lean{native\_decide}; the theorems
 depend only on Lean's standard axioms. In each case the statement is about an arbitrary function satisfying the
 Sprague--Grundy property, and existence and uniqueness of such a function are proved separately, so the results are not
@@ -922,7 +922,7 @@ $200$ lines), and the correspondence, which is not machine-checked, between the 
 the hypotheses of \lean{certifiedD}. For Proposition~\ref{p:more} one must trust the program \lean{open\_cases.py}
 (under $100$ lines), the Python interpreter and the NumPy library. For Theorem~\ref{t:a1} one must trust Z3, the script
 \lean{a1\_uniform.py} and its encoding of the window bounds in digits, which was compared with the bounds of the theorem
-numerically for $b<400$. The same holds for Theorems~\ref{t:a2} and~\ref{t:a3} with the script \lean{fam\_uniform.py}, where the comparison was made for $m\le 250$.
+numerically for $b<400$. The same holds for Theorems~\ref{t:a2} and~\ref{t:a3} with the script \lean{fam\_uniform.py}, where the comparison was made for $m\le 250$ and $m\le 167$ respectively.
 
 \section{Limitations}\label{s:limits}
 
@@ -950,7 +950,7 @@ a contribution to that topic, and as a test of how far computer search and forma
 \section*{Use of AI and acknowledgements}
 The computational exploration, the formulation of the conjectures, the Lean proofs and the first draft of this text were
 produced by an AI system (Claude, Anthropic) working under the author's direction. Correctness of the theorems rests on
-the Lean kernel, not on the AI system or on the author's reading of the proofs. The literature search was also carried
+the Lean kernel and, for the results marked computer-assisted, on the solver and the programs named in Section~\ref{s:trust}, not on the AI system or on the author's reading of the proofs. The literature search was also carried
 out with the system and is limited as described in Section~\ref{ss:novelty}.
 
 \begin{thebibliography}{99}
