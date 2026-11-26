@@ -1,0 +1,2 @@
+a2_near: mex rule violated in the window, walls [case 27 of 32] (unsat = never), all m >= 4: sat (194.3s)
+  counterexample: b = 67 x = 68 y = 6234

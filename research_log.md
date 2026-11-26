@@ -289,3 +289,9 @@ G(x,y) depends only on (x mod p, y mod p, sign(floor(x/p)-floor(y/p))), p = 1-he
 - Far family b = 4m+1: walls tree (229 leaves) exact on unseen b, and its mex rule verified by Z3 for all m ≥ 6 (1,460 s).
   Band tree does NOT converge: 8 refinement rounds, ~1,300 leaves, still thousands of wrong squares on b = 53, 57.
   The feature set is missing something for the far band. `data/fam_a2_far_tree_band.json` is NOT a valid candidate.
+
+## 2026-11-26
+- a2_near finished: band+above 32/32 unsat (2026-11-25), walls 32/32 unsat (split run, 6 minutes; the single-query run had been going for a day without a saved log). With conv, H1–H3 this proves T(2,4m−1) for all m ≥ 4; m = 2, 3 from Lean. Written into paper (Theorem t:a2, 17 pages), explainer, what_we_proved §5f.
+- Added FAM_CORRUPT sanity switch (in-memory leaf change): walls leaf 7 -> 8 of 32 cases sat.
+- Started fits for a3_near1 (b = 6m−2) and a3_near2 (b = 6m−1), m ≥ 4, via scripts/run_fit_bg.sh. Candidates only.
+- 2026-11-26, evening: **T(3,6m−2), T(3,6m−1) proved for ALL m ≥ 2** (Z3; `fam_uniform.py a3_near1/2`; `what_we_proved.md` §5g). Corollary: every linear range with a ≤ 3, all m. Paper Theorem `t:a3`, Corollary `c:a3`.

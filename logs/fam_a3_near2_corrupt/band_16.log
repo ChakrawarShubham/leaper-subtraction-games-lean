@@ -1,0 +1,2 @@
+a3_near2: mex rule violated in the window, band and above [case 16 of 32] (unsat = never), all m >= 4: sat (1791.6s)
+  counterexample: b = 9749 x = 26556277 y = 58377014

@@ -1,0 +1,8 @@
+a4_near1 band round 0: 403 leaves, depth 15; wrong squares on whole regions: {29: 0, 37: 2, 45: 18, 53: 39, 61: 503, 69: 777, 77: 1043, 85: 1299}
+a4_near1 band round 1: 395 leaves, depth 16; wrong squares on whole regions: {29: 0, 37: 0, 45: 1, 53: 10, 61: 43, 69: 113, 77: 196, 85: 315}
+a4_near1 band round 2: 391 leaves, depth 16; wrong squares on whole regions: {29: 0, 37: 0, 45: 0, 53: 12, 61: 66, 69: 88, 77: 114, 85: 144}
+a4_near1 band round 3: 397 leaves, depth 16; wrong squares on whole regions: {29: 0, 37: 0, 45: 2, 53: 2, 61: 445, 69: 644, 77: 1471, 85: 1951}
+a4_near1 band round 4: 386 leaves, depth 16; wrong squares on whole regions: {29: 0, 37: 0, 45: 0, 53: 0, 61: 5075, 69: 13330, 77: 20889, 85: 43760}
+a4_near1 band round 5: 440 leaves, depth 17; wrong squares on whole regions: {29: 0, 37: 0, 45: 4, 53: 4, 61: 38943, 69: 179002, 77: 499399, 85: 1069617}
+a4_near1 band round 6: 512 leaves, depth 23; wrong squares on whole regions: {29: 0, 37: 0, 45: 2, 53: 11, 61: 976, 69: 96321, 77: 332694, 85: 509934}
+a4_near1 band round 7: 429 leaves, depth 16; wrong squares on whole regions: {29: 0, 37: 0, 45: 4, 53: 5, 61: 5649, 69: 18172, 77: 50001, 85: 137798}

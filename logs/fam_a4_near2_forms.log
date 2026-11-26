@@ -1,0 +1,11 @@
+a4_near2 a=4, b=8m-1, m>=4: kind near, D=0; digit forms (k1, k0, c) meaning (k1*m+k0)*base + c:
+   p    = (0*m+2)*b + 1
+   r    = (2*m+0)*b + 4
+   q    = (2*m+2)*b + 5
+   X    = (2*m+7)*b + 11
+   Y    = (6*m+0)*b + 1
+   ab   = (0*m+1)*b + 4
+   H2   = (2*m+5)*b + 10
+   H3   = (0*m+5)*b + 2
+   Y1p  = (4*m+0)*b + -3
+   WD   = (2*m-1)*(b-a) + 0

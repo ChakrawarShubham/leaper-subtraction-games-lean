@@ -200,3 +200,5 @@ Negative test: one corrupted table digit makes the check fail. `threeQ_2_5` is i
 - 2026-11-24, later: Z3 certificates also verified for `m = 13` and `m = 14` (all `a`, ratios 25–26 and 27–28; `logs/symbolic.log`). The symbolic theorem now covers `m = 2..14`; the linear statement is open for `m ≥ 15`.
 
 - 2026-11-24, night: **T(1,b) proved for ALL b ≥ 3** (computer-assisted, Z3; `scripts/a1_uniform.py`, `paper/what_we_proved.md` §5e). First statement uniform in `m`. Conjecture C-AB is thereby settled for `a = 1`; it stays open for `a ≥ 2`, `m ≥ 15`.
+- 2026-11-26: **T(2,4m−1) proved for ALL m ≥ 2** (computer-assisted, Z3; `scripts/fam_uniform.py a2_near`, `paper/what_we_proved.md` §5f). Paper Theorem `t:a2`. The far family b = 4m+1 remains open (no band candidate).
+- 2026-11-26, evening: **T(3,6m−2), T(3,6m−1) proved for ALL m ≥ 2** (Z3; `fam_uniform.py a3_near1/2`; `what_we_proved.md` §5g). Corollary: every linear range with a ≤ 3, all m. Paper Theorem `t:a3`, Corollary `c:a3`.

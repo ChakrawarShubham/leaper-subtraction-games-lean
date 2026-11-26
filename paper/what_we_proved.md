@@ -218,3 +218,43 @@ step is not trusted, only the Z3 verification of the result is.
 
 **Still open.** Linear ranges with `a ≥ 2` and `m ≥ 15` (single games only); all quadratic ranges in general (single
 games only). Whether the digit method extends to fixed `a ≥ 2` has not been tried.
+
+## 5f. Added 2026-11-26: the games T(2, 4m−1) for ALL m  (digit method for a = 2)
+
+**Theorem (computer-assisted with Z3, NOT Lean).** For every `m ≥ 2`, statements (A) and (B) hold in `T(2,b)`, `b = 4m−1`
+(the odd `b` in linear ranges for `a = 2`): `(p, r) = (2b+1, (b²+b+4)/2)`, `q = (b+2)(b+3)/2`, `W = (b−1)(b−2)/2`.
+By class transfer this also gives `T(2k, (4m−1)k)`. For `m ≤ 14` it was already contained in §5c; new for `m ≥ 15`.
+
+**How.** `m = 2, 3`: Lean certificates `three_2_7`, `three_2_11`. `m ≥ 4`: as in §5e, with low digits split as `j = 2h + e`
+and tree tests that may compare a high digit with a multiple of `m`. Trees: walls 52 leaves, band 264 leaves
+(`data/fam_a2_near_tree_*.json`). `scripts/fam_uniform.py a2_near …`: `conv`, `h1`, `h2`, `h3` unsat
+(`logs/fam_a2_near_z3_*.log`); mex rule on the walls: 32 of 32 cases unsat (`logs/fam_a2_near_walls_split.log`); mex rule
+on band and above: 32 of 32 cases unsat (`logs/fam_a2_near_mex_split.log`, longest case about 90 minutes).
+
+**Checks of the check.** Candidate equals the true table on the whole window for b = 15, 19, 31, 67, 75, 91
+(1.09·10⁸ squares, 0 differences). Changing one leaf of the walls tree gives counterexamples (8 of the 32 cases sat;
+`logs/fam_a2_near_corrupt/`). The same test on a band leaf: 1 case(s) sat, for instance b = 75, (x, y) = (3306, 5930).
+Digit forms of the window bounds equal the directly computed bounds, and the side conditions hold, for m = 4..250
+(`logs/fam_a2_near_forms_check.log`); for larger m this rests on the forms being the right polynomials, not on a check.
+
+**Not done.** `a = 2`, `b = 4m+1` (quadratic ranges): no valid band candidate. `a = 3`: fits started 2026-11-26
+(`scripts/run_fit_bg.sh`), candidates only.
+
+## 5g. Added 2026-11-26 (evening): T(3, 6m−2) and T(3, 6m−1) for ALL m; hence all linear ranges with a ≤ 3
+
+**Theorem (computer-assisted with Z3, NOT Lean).** For every `m ≥ 2` and `b ∈ {6m−2, 6m−1}`, statements (A), (B) hold in
+`T(3,b)` with `(p, r) = (6m+b, 2mb+3)`, `q = p+r`, `W = (2m−1)(b−3)`.
+
+**Corollary.** (A), (B) (transported by class transfer when gcd > 1) hold for every pair with `a ≤ 3` in a linear range,
+every `m ≥ 2`: a = 1 is §5e; a = 2 is §5f or (b even) T(1, b/2); a = 3 is this theorem or (3 | b) T(1, b/3).
+
+**How.** `m = 2, 3`: Lean certificates `ThreeInst_3_10, _11, _16, _17`. `m ≥ 4`: `scripts/fam_uniform.py a3_near1 | a3_near2`,
+low digits split as `j = 3h + e`. Trees: 53 + 358 leaves (6m−2), 29 + 320 leaves (6m−1). `conv`, `h1`, `h2`, `h3` unsat;
+mex rule on walls 32/32 unsat and on band+above 32/32 unsat for each family (`logs/fam_a3_near*_{walls,mex}_split.log`;
+the last case of 6m−2 finished after about 12.5 hours).
+
+**Checks of the check.** Candidate equals the true table on the whole window for b = 82, 94, 106 and 83, 95, 107
+(2.1·10⁸ squares, 0 differences). Digit forms of window bounds and side conditions verified for m = 4..167
+(`logs/fam_a3_near_forms_check.log`). NO corruption test was run for the a = 3 trees (the switch `FAM_CORRUPT` exists).
+
+**Not done.** Far (quadratic-range) families for a = 2, 3; a ≥ 4; Lean port.

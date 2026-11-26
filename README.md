@@ -55,6 +55,12 @@ build because the large ones need minutes and tens of GB each; re-check them wit
 Z3, not Lean): `python scripts/a1_uniform.py even mex_rest` etc.; details in `paper/what_we_proved.md`, section 5e. This is
 the first result here that is uniform in `m`.
 
+**Added 2026-11-26: all games `T(2,4m−1)`.** Statements (A), (B) are proved for every `m ≥ 2` by the same digit method
+(computer-assisted with Z3, not Lean): `scripts/fam_uniform.py a2_near`, `paper/what_we_proved.md` §5f.
+
+**Added 2026-11-26 (evening): `T(3,6m−2)`, `T(3,6m−1)` for every `m ≥ 2`**, same method. Together with class transfer:
+statements (A), (B) hold in every linear range with `a ≤ 3`, for all `m` (`paper/what_we_proved.md` §5g).
+
 ## Files
 | File | Contents |
 |---|---|

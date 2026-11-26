@@ -1,0 +1,4 @@
+a3_near1: digit forms equal the directly computed bounds and side conditions hold for m = 4..167 (b up to 1000): mismatches 0; leaves walls 53, band 358
+   {'p': (0, 2, 2), 'r': (2, 0, 3), 'q': (2, 2, 5), 'X': (2, 7, 12), 'Y': (6, -1, 1), 'WD': (2, -1, 0)}
+a3_near2: digit forms equal the directly computed bounds and side conditions hold for m = 4..167 (b up to 1001): mismatches 0; leaves walls 29, band 320
+   {'p': (0, 2, 1), 'r': (2, 0, 3), 'q': (2, 2, 4), 'X': (2, 7, 9), 'Y': (6, 0, 1), 'WD': (2, -1, 0)}

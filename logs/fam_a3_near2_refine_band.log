@@ -1,0 +1,4 @@
+a3_near2 band round 0: 316 leaves, depth 14; wrong squares on whole regions: {23: 0, 29: 0, 35: 0, 41: 2, 47: 3, 53: 20, 59: 43, 65: 69, 71: 130, 77: 203}
+a3_near2 band round 1: 317 leaves, depth 15; wrong squares on whole regions: {23: 0, 29: 0, 35: 1, 41: 2, 47: 3, 53: 4, 59: 5, 65: 35, 71: 60, 77: 67}
+a3_near2 band round 2: 325 leaves, depth 14; wrong squares on whole regions: {23: 0, 29: 0, 35: 1, 41: 1, 47: 1, 53: 1, 59: 661, 65: 2511, 71: 6182, 77: 12453}
+a3_near2 band round 3: 320 leaves, depth 14; wrong squares on whole regions: {23: 0, 29: 0, 35: 0, 41: 0, 47: 0, 53: 0, 59: 0, 65: 0, 71: 0, 77: 0}

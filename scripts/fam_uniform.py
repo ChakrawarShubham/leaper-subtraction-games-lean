@@ -20,7 +20,8 @@ from open_cases import params
 FAMILIES = {            # name: (a, L, e, mmin)      b = L*m + e
     'a1_even': (1, 2, 0, 4), 'a1_odd': (1, 2, -1, 5),
     'a2_near': (2, 4, -1, 4), 'a2_far': (2, 4, 1, 6),
-    'a3_near1': (3, 6, -2, 3), 'a3_near2': (3, 6, -1, 3), 'a3_far1': (3, 6, 1, 3), 'a3_far2': (3, 6, 2, 3),
+    'a4_near1': (4, 8, -3, 4), 'a4_near2': (4, 8, -1, 4),
+    'a3_near1': (3, 6, -2, 4), 'a3_near2': (3, 6, -1, 4), 'a3_far1': (3, 6, 1, 3), 'a3_far2': (3, 6, 2, 3),
 }
 
 BASE = ['kx', 'hx', 'ky', 'hy', 'kxp', 'hxp', 'kd', 'hd']       # h* = (low digit) // a ;  e* = (low digit) % a
@@ -182,6 +183,12 @@ def z3_part(fam, what):
     a = fam.a; fm = fam.forms(); D = fm['D']
     import os
     trees = {w: (load(fam, w) if os.path.exists(f'data/fam_{fam.name}_tree_{w}.json') else 0) for w in ('walls', 'band')}
+    if os.environ.get('FAM_CORRUPT'):     # sanity test: FAM_CORRUPT=walls,7 changes leaf number 7 of the walls tree in memory only
+        cw, cn = os.environ['FAM_CORRUPT'].split(','); cnt = [int(cn)]
+        def flip(t):
+            if not isinstance(t, list): cnt[0] -= 1; return (t + 1) % 4 if cnt[0] == -1 else t
+            return [t[0], t[1], flip(t[2]), flip(t[3])]
+        trees[cw] = flip(trees[cw]); assert cnt[0] < 0, 'no such leaf'
     if trees['band'] == 0: assert what == 'mex_walls', 'band tree missing'      # wall positions only have wall options
     need = {w: tree_names(trees[w]) for w in trees}
     def tz(t, F): return IntVal(t) if not isinstance(t, list) else If(F[t[0]] <= t[1], tz(t[2], F), tz(t[3], F))

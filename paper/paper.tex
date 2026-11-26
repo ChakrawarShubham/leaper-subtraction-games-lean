@@ -25,9 +25,9 @@
 \newcommand{\fl}[1]{\left\lfloor #1 \right\rfloor}
 \newcommand{\cl}[1]{\left\lceil #1 \right\rceil}
 
-\title[Nim-values of two- and three-move vector subtraction games]{Nim-values of two- and three-move\\ vector subtraction games,\\ with machine-checked proofs}
-\author{Shubham Chakrawar}
-\date{November 2026. Draft.}
+\title[Nim-values of two-move and symmetric three-move vector subtraction games]{Nim-values of two-move and symmetric\\ three-move vector subtraction games,\\ with machine-checked proofs}
+\author{Shubham Hemant Chakrawar}
+\date{November 2026}
 
 \raggedbottom
 \emergencystretch=1.5em
@@ -47,6 +47,7 @@ checked with an SMT solver. A program outside Lean verifies the hypotheses of th
 $870$ with $(2m-1)a\le b\le 2ma$, $11\le m\le 100$, and $862$ with $2ma<b<(2m+1)a$, the latter with one uniform choice of parameters.
 For $a=1$ we obtain a statement uniform in $m$: the two statements hold in $T(1,b)$ for every $b\ge 3$; here the values on the window
 are described in base-$b$ digits and the verification is a problem of linear integer arithmetic with $b$ free.
+The same method gives every game with $a\le 3$ in these ranges, for all $m$.
 All other theorems are formally verified in Lean~4 with Mathlib. We also report computational evidence for a general statement: one formula for the translation vector, valid for every
 $b>2a$, together with a local rule below the diagonal and a classification of the games with $3a<b<4a$ into five
 combinatorial shapes. These remain conjectures.
@@ -97,7 +98,7 @@ Berlekamp) and for some staircases with square steps, and remark that general st
 diagrams arising from $T(a,b)$ are not among the families they treat.
 
 \subsection{Results}
-All results below except items (6), (8) and (9) are proved in Lean (Section~\ref{s:lean}). Write $c=b-a$.
+All results below except items (6) and (8)--(11) are proved in Lean (Section~\ref{s:lean}). Write $c=b-a$.
 
 \begin{enumerate}
 \item \textbf{Two-move games (Theorem~\ref{t:two}).} For every $u,v\in\N^n\setminus\{0\}$ the value $\G(x)$ is given by a
@@ -127,10 +128,12 @@ translation vector $2(b-ma)\,u+a\,v$, at distance at least $D$ above the diagona
 coprime pairs, with $m$ up to $100$ in the first case; verified by a program, not in Lean.
 \item \textbf{All games $T(1,b)$ (Theorem~\ref{t:a1}).} Statements (A) and (B) for every $b\ge 3$, hence for every $m$; verified by an
 SMT solver, not in Lean. By item (4) this determines every game whose ratio $b/a$ is an integer.
+\item \textbf{All games $T(2,4m-1)$ (Theorem~\ref{t:a2}).} Statements (A) and (B) for every $m\ge 2$; verified by an SMT solver, not in Lean.
+\item \textbf{All games $T(3,6m-2)$ and $T(3,6m-1)$ (Theorem~\ref{t:a3}).} Statements (A) and (B) for every $m\ge 2$; SMT solver, not in Lean. With items (9), (10) and (4) this settles every linear range with $a\le 3$ (Corollary~\ref{c:a3}).
 \end{enumerate}
 
 Section~\ref{s:conj} states what we could \emph{not} prove: the statements of items (5) and (7) for all $a,b$ in the
-respective ranges not covered by items (6), (8) and (9), a local rule describing how values change under the translation below the diagonal, and a
+respective ranges not covered by items (6) and (8)--(11), a local rule describing how values change under the translation below the diagonal, and a
 classification of the games with $3a<b<4a$ into five shapes.
 
 \subsection{Status of each claim}\label{ss:status}
@@ -142,7 +145,7 @@ Sprague--Grundy function of each game, and Theorems~\ref{t:inst} and~\ref{t:quad
 separately. These depend on the axioms \lean{propext}, \lean{Quot.sound} and, for the two-move games and
 Theorem~\ref{t:three}, \lean{Classical.choice}, and on no others; the $72$ single-game theorems use only the first two.
 
-\emph{Computer-assisted, not in Lean.} Theorems~\ref{t:m2} and~\ref{t:a1} and Proposition~\ref{p:more}. Each combines a Lean theorem
+\emph{Computer-assisted, not in Lean.} Theorems~\ref{t:m2}, \ref{t:a1}, \ref{t:a2} and~\ref{t:a3} and Proposition~\ref{p:more}. Each combines a Lean theorem
 (\lean{certifiedD}, \lean{certifiedQ}) with a verification outside Lean: by the SMT solver Z3 for the theorems, by a
 program using an array library for the proposition.
 
@@ -663,12 +666,76 @@ a difference; the solver confirms that the digit conversions used in the encodin
 the value of one leaf makes the solver return a counterexample. The proof relies on Z3, on a script of about $250$
 lines (\lean{scripts/a1\_uniform.py}) and on the tree files; it is not checked by the Lean kernel.
 
+\subsection{The games \texorpdfstring{$T(2,4m-1)$}{T(2,4m-1)} for all \texorpdfstring{$m$}{m}}\label{ss:a2}
+The method of Theorem~\ref{t:a1} is not limited to $a=1$. For $a=2$ the odd values of $b$ in linear ranges are $b=4m-1$.
+
+\begin{theorem}[computer-assisted; not formalized in Lean]\label{t:a2}
+For every $m\ge 2$, statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold in $T(2,b)$ with $b=4m-1$. Explicitly
+\[
+(p,r)=\Bigl(2b+1,\ \tfrac{b^2+b+4}{2}\Bigr),\qquad q=\tfrac{(b+2)(b+3)}{2},\qquad W=\tfrac{(b-1)(b-2)}{2}.
+\]
+\end{theorem}
+
+By Theorem~\ref{t:class} this also determines $T(2k,(4m-1)k)$ for every $k\ge 1$. For $m\le 14$ the statement is contained in
+Theorem~\ref{t:m2}; it is new for $m\ge 15$.
+
+\begin{proof}
+For $m=2,3$ this is Theorem~\ref{t:inst}. Let $m\ge 4$. The window is $[0,X)\times[0,Y)$ with $X=(2m+7)b+7$ and
+$Y=(6m-1)b+1$. We proceed as in the proof of Theorem~\ref{t:a1}, with two changes. First, a low digit $j$ in base $b$,
+$b+2$ or $b-2$ is split as $j=2h+e$ with $e\in\{0,1\}$, and the trees test $h$ and $e$ in place of $j$. Second, since $p$, $r$,
+$q$, $W$, $X$, $Y$ now have high digits that are linear in $m$ (for instance $r=2m\cdot b+2$), the tests may also compare a
+high digit with a multiple of $m$ plus a constant. The trees have $52$ leaves (walls) and $264$ leaves (band). With
+$b=4m-1$ substituted, the mex rule on the window and (H1), (H2), (H3) are formulas of linear integer arithmetic in
+$m$ and the digits. Z3 finds no counterexample with $m\ge 4$; the mex rule was submitted in $64$ cases, according to the
+parities of four digits, to whether the point lies in the band, and to whether it lies on the walls.
+\end{proof}
+
+The trees were fitted on computed tables for $15\le b\le 47$; the band tree needed three rounds in which every
+entry it got wrong on the tables up to $b=63$ was added to the training data. Afterwards the candidate agreed with the
+computed table on the whole window for $b\in\{15,19,31,67,75,91\}$ (up to $6.0\cdot 10^7$ entries). Changing one leaf of either tree makes the solver return a counterexample. The digit forms of the window bounds used in the encoding were
+compared with the bounds of Theorem~\ref{t:reduce}, and its side conditions were checked, for $4\le m\le 250$. The script is
+\lean{scripts/fam\_uniform.py} (about $290$ lines).
+
+For the other family with $a=2$ and $b$ odd, $b=4m+1$ in the quadratic ranges, the same fitting procedure did not
+produce a correct candidate for the band, so that case remains open (Conjecture~\ref{cj:quad}).
+
+\subsection{The games \texorpdfstring{$T(3,b)$}{T(3,b)} in the linear ranges, and all linear ranges with \texorpdfstring{$a\le 3$}{a<=3}}\label{ss:a3}
+For $a=3$ the values of $b$ in linear ranges that are not multiples of $3$ are $b=6m-2$ and $b=6m-1$.
+
+\begin{theorem}[computer-assisted; not formalized in Lean]\label{t:a3}
+For every $m\ge 2$ and $b\in\{6m-2,\,6m-1\}$, statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold in $T(3,b)$,
+with $(p,r)=(6m+b,\,2mb+3)$, $q=p+r$ and $W=(2m-1)(b-3)$.
+\end{theorem}
+
+\begin{proof}
+For $m=2,3$ this is Theorem~\ref{t:inst} ($b=10,11,16,17$). For $m\ge 4$ the proof is that of Theorem~\ref{t:a2} with low
+digits split as $j=3h+e$, $e\in\{0,1,2\}$. The windows are $X=(2m+7)b+12$, $Y=(6m-1)b+1$ for $b=6m-2$ and $X=(2m+7)b+9$,
+$Y=6mb+1$ for $b=6m-1$; the trees have $53$ and $358$ leaves, respectively $29$ and $320$ leaves. Z3 finds no
+counterexample to the mex rule ($64$ cases per family) or to (H1), (H2), (H3).
+\end{proof}
+
+The trees were fitted on tables for $b\le 53$ and refined on tables up to $b=77$; afterwards the candidates agreed with the
+computed tables on the whole window for $b\in\{82,94,106\}$ and $b\in\{83,95,107\}$ (up to $5.3\cdot10^7$ entries each).
+The digit forms of the window bounds and the side conditions were checked for $4\le m\le 167$. The longest single solver
+case took about twelve hours. Changing one leaf of the walls tree for $b=6m-2$ makes the solver return a counterexample; the
+corresponding tests for the other three trees had not finished at the time of writing.
+
+\begin{corollary}\label{c:a3}
+Statements {\rm (A)} and {\rm (B)}, transported by Theorem~\ref{t:class} where $a$ and $b$ are not coprime, hold for every
+pair with $a\le 3$ and $(2m-1)a\le b\le 2ma$, for every $m\ge 2$.
+\end{corollary}
+\begin{proof}
+For $a=1$ this is Theorem~\ref{t:a1}. For $a=2$, $b$ is either $4m-1$ (Theorem~\ref{t:a2}) or even, and then
+$T(2,b)$ is determined by $T(1,b/2)$. For $a=3$, $b$ is $6m-2$ or $6m-1$ (Theorem~\ref{t:a3}) or a multiple of $3$, and
+then $T(3,b)$ is determined by $T(1,b/3)$.
+\end{proof}
+
 \section{Experiments and conjectures}\label{s:conj}
 
 Nothing in this section is proved. All computations use the mex recursion directly; the programs are in the repository.
 
 \begin{conjecture}\label{cj:AB}
-Statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold for all $m\ge 15$ and all $a\ge 1$, $(2m-1)a\le b\le 2ma$.
+Statements {\rm (A)} and {\rm (B)} of Theorem~\ref{t:inst} hold for all $m\ge 15$ and all $a\ge 4$, $(2m-1)a\le b\le 2ma$.
 \end{conjecture}
 
 Before Theorem~\ref{t:m2} was available we tested the statements on $1500\times1500$ tables for the $105$ pairs with
@@ -676,7 +743,7 @@ $m\in\{2,3,4\}$ and $a\le 7$, without exception. For larger $m$ the evidence is 
 games of Proposition~\ref{p:more}, which reach $m=100$. By
 Theorem~\ref{t:reduce} the conjecture is a finite statement for each pair, but the window grows with $a$ and $b$.
 The method of Theorem~\ref{t:m2} should apply to each fixed $m$, but not to all $m$ at once. For $a=1$ the conjecture is
-Theorem~\ref{t:a1}; whether its method (digits in base $b$, with $a$ fixed) extends to $a\ge 2$ is open.
+Theorem~\ref{t:a1}, and for $a\le 3$ it is Corollary~\ref{c:a3}; whether the digit method works for every fixed $a$ is open.
 
 \begin{conjecture}[local rule below the diagonal]\label{cj:swap}
 In the setting of Conjecture~\ref{cj:AB}, let $w=(2ma+b,2mb+a)$ and $W=(2m-1)(b-a)$, and let $Q=(x,y)$ with $-W\le y-x<0$,
@@ -811,7 +878,7 @@ $200$ lines), and the correspondence, which is not machine-checked, between the 
 the hypotheses of \lean{certifiedD}. For Proposition~\ref{p:more} one must trust the program \lean{open\_cases.py}
 (under $100$ lines), the Python interpreter and the NumPy library. For Theorem~\ref{t:a1} one must trust Z3, the script
 \lean{a1\_uniform.py} and its encoding of the window bounds in digits, which was compared with the bounds of the theorem
-numerically for $b<400$.
+numerically for $b<400$. The same holds for Theorems~\ref{t:a2} and~\ref{t:a3} with the script \lean{fam\_uniform.py}, where the comparison was made for $m\le 250$.
 
 \section{Limitations}\label{s:limits}
 
@@ -820,7 +887,7 @@ numerically for $b<400$.
 claim of novelty, the choice of what to state, and the paper-only arguments listed in Section~\ref{ss:status}, has not
 been reviewed by a specialist in combinatorial games.
 \item \emph{The general problem is open.} For $b>2a$ we prove the two statements for thirteen values of $m$ in the linear
-ranges and, for $a=1$, for all $m$; otherwise only for single games. For $a\ge 2$ we have no proof that is uniform in $m$, and in the ranges
+ranges and, for $a\le 3$, for all $m$; otherwise only for single games. For $a\ge 4$ we have no proof that is uniform in $m$, and in the ranges
 $2ma<b<(2m+1)a$ no result beyond single games and their multiples; the formula \eqref{e:wq}, the margin $D$ and the start $X_0$ of the
 band are fitted to data.
 \item \emph{Theorem~\ref{t:m2} is weaker than the others.} It is not checked by the Lean kernel. The independent
